@@ -409,27 +409,16 @@ body { font-family:'Nunito',system-ui,sans-serif; background:var(--bg); color:va
 .vb-track.stress i.on{background:#D98A94;}
 .vb-track.focus i.on{background:#6FB6C4;}
 .vb-val{width:26px;text-align:right;font-size:11px;font-weight:900;color:var(--ink);}
-@media (prefers-reduced-motion:reduce){.rec-acc .acc-bd,.rec-acc .acc-chev,.act-cell,.mpill,.vitals-knob,.focus-cell,.focus-badge{transition:none !important;}.mt-tile{animation:none !important;}.page.active{animation:none !important;}}
-/* 復盤：心情地圖（純色塊 + 文字，不用表情圖） */
-.moodtree{display:flex;gap:6px;width:100%;height:150px;}
-.moodtree.one{height:84px;}
-.moodtree.one .mt-tile{flex-direction:row;align-items:center;justify-content:space-between;padding:0 16px;}
-.moodtree.one .mt-label{font-size:12px;}
-.moodtree.one .mt-day{font-size:26px;}
-.mt-node{display:flex;gap:6px;min-width:0;min-height:0;}
-.mt-node.row{flex-direction:row;}
-.mt-node.col{flex-direction:column;}
-.mt-tile{position:relative;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;border-radius:15px;padding:8px 10px;overflow:hidden;min-width:0;min-height:0;animation:mtIn .4s cubic-bezier(.22,1,.36,1) both;animation-delay:calc(var(--i,0) * 55ms);}
-.mt-tile.mq-energized{background:var(--c-ochre-l-bg);}
-.mt-tile.mq-calm{background:var(--c-sage-l-bg);}
-.mt-tile.mq-anxious{background:var(--c-clay-l-bg);}
-.mt-tile.mq-low{background:var(--c-azure-l-bg);}
-.mt-tile .mt-label{line-height:1.2;font-size:10.5px;font-weight:900;color:var(--ink);opacity:.7;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;}
-.mt-tile .mt-day{line-height:1;font-size:20px;font-weight:900;color:var(--ink);letter-spacing:-.02em;}
-.mt-tile .mt-day small{font-size:9.5px;font-weight:800;margin-left:2px;opacity:.55;}
-@keyframes mtIn{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:none}}
-.mood-ins{margin-top:9px;font-size:10.5px;font-weight:600;color:var(--ink);background:var(--soft);border-radius:12px;padding:9px 10px;line-height:1.6;}
-.mood-ins b{color:var(--primary);}
+@media (prefers-reduced-motion:reduce){.rec-acc .acc-bd,.rec-acc .acc-chev,.act-cell,.mpill,.vitals-knob,.focus-cell,.focus-badge{transition:none !important;}.mf-chart svg{animation:none !important;}.page.active{animation:none !important;}}
+/* 復盤：心情流向（每日情緒比例 · 河流圖） */
+.mf-chart{margin-top:2px}
+.mf-chart svg{display:block;width:100%;height:auto;overflow:visible;animation:mfIn .55s cubic-bezier(.22,1,.36,1) both}
+@keyframes mfIn{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
+.mf-leg{display:flex;flex-wrap:wrap;gap:7px 12px;margin-top:9px;padding-top:10px;border-top:1px solid #F4F2F8}
+.mf-leg span{display:inline-flex;align-items:center;gap:5px;font-size:9.5px;font-weight:800;color:#6F6880;letter-spacing:.01em;white-space:nowrap}
+.mf-leg i{width:7px;height:7px;border-radius:50%;flex:0 0 auto}
+@media (max-width:339px){.mf-leg{display:grid;grid-template-columns:1fr 1fr;gap:8px 6px}}
+.mf-empty{font-size:10.5px;font-weight:700;color:var(--muted);line-height:1.75;padding:2px 0 2px}
 /* ===== P44：飲品圖鑑 ===== */
 .drk-row { display:flex; align-items:center; gap:2px; overflow-x:auto; padding:1px 0 2px; scrollbar-width:none; }
 .drk-row::-webkit-scrollbar { display:none; }
@@ -1220,7 +1209,7 @@ body { font-family:'Nunito',system-ui,sans-serif; background:var(--bg); color:va
   box-shadow:0 0 0 1px rgba(58,53,71,.12); }
 
 /* ---------- P48：卡面「為什麼」——啟動動作退場，留完整三行給它 ---------- */
-.c2why { flex:1; min-height:0; display:flex; align-items:flex-start; gap:5px; margin-top:-1px;
+.c2why { flex:0 0 auto; display:flex; align-items:flex-start; gap:5px; margin-top:-1px;
   font-size:10.5px; font-weight:700; font-style:italic; line-height:1.45;
   color:var(--accent-quiet-ink); opacity:.95; }
 .c2why svg { width:12px; height:12px; flex:0 0 auto; margin-top:0;
@@ -1235,25 +1224,77 @@ body { font-family:'Nunito',system-ui,sans-serif; background:var(--bg); color:va
 .pk-why { font-size:9px; font-weight:700; font-style:italic; color:var(--accent-quiet-ink); opacity:.8;
   margin-left:auto; margin-right:6px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:42%; }
 
-/* ---------- P15：放鬆盲盒入口 + 彈窗 ---------- */
-.blind-btn { display:inline-flex; align-items:center; gap:6px; width:100%; justify-content:center;
-  border:1.5px dashed var(--accent); border-radius:13px; background:var(--accent-quiet);
-  color:var(--accent-quiet-ink); padding:10px 12px; margin-top:2px; cursor:pointer;
-  font-family:inherit; font-size:12px; font-weight:900; transition:transform .16s ease,background .16s ease; }
-.blind-btn:active { transform:scale(.98); background:var(--honey-s); }
-.blind-btn svg { width:15px; height:15px; }
-.blind-card { text-align:center; }
-.blind-emoji { font-size:44px; line-height:1; margin:6px 0 10px; }
-.blind-kicker { font-size:11px; font-weight:900; color:var(--muted); letter-spacing:.08em; }
-.blind-title { font-size:21px; font-weight:900; color:var(--ink); margin:6px 0 4px; }
-.blind-sub { font-size:12px; font-weight:700; color:var(--muted); line-height:1.5; }
-.blind-count { font-size:40px; font-weight:900; color:var(--primary); font-variant-numeric:tabular-nums;
-  margin:14px 0 4px; letter-spacing:-.02em; }
-.blind-count small { font-size:14px; color:var(--muted); font-weight:800; }
-.blind-bar { height:6px; border-radius:99px; background:var(--track); overflow:hidden; margin:8px 0 16px; }
-.blind-bar i { display:block; height:100%; width:100%; background:var(--primary); border-radius:99px;
-  transition:width .9s linear; }
-.blind-done { font-size:11px; font-weight:800; color:var(--green); margin-top:10px; min-height:15px; }
+/* ---------- P72：我需要休息（7 Types of Rest） ---------- */
+.rest-entry { display:flex; align-items:center; gap:10px; width:100%; margin-top:2px; padding:9px 11px;
+  border:1px solid #EAE8F5; border-radius:16px; background:var(--card); color:var(--ink);
+  font-family:inherit; text-align:left; cursor:pointer; box-shadow:var(--sh);
+  transition:transform .16s ease,background .16s ease,border-color .16s ease; }
+.rest-entry:active { transform:scale(.985); background:#FCFBFF; border-color:#DEDCF0; }
+.re-ic { width:32px; height:32px; border-radius:11px; background:var(--soft); color:var(--primary);
+  display:grid; place-items:center; flex:0 0 auto; }
+.re-ic svg { width:16px; height:16px; }
+.re-tx { display:flex; flex-direction:column; gap:2px; min-width:0; }
+.re-tx b { font-size:13px; font-weight:900; letter-spacing:.01em; line-height:1.25; }
+.re-tx small { font-size:10.5px; font-weight:700; color:var(--muted); line-height:1.3; }
+.re-go { margin-left:auto; color:var(--tab-ink); display:grid; place-items:center; flex:0 0 auto; }
+.re-go svg { width:15px; height:15px; }
+
+/* 彈窗：選一個最累的地方 */
+.rest-lead { font-size:11.5px; font-weight:700; color:var(--muted); line-height:1.6; margin:-4px 0 12px; }
+.rest-grid { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+.rest-tile { display:flex; align-items:center; gap:9px; min-height:60px; padding:9px 10px;
+  border:1px solid var(--bd); border-radius:15px; background:#fff; font-family:inherit; text-align:left;
+  cursor:pointer; transition:transform .14s ease,background .14s ease,border-color .14s ease; }
+.rest-tile:active { transform:scale(.97); background:var(--rt-bg); border-color:transparent; }
+.rest-tile.wide { grid-column:1/-1; }
+.rt-ic { width:34px; height:34px; border-radius:12px; background:var(--rt-bg); color:var(--rt-ink);
+  display:grid; place-items:center; flex:0 0 auto; }
+.rt-ic svg { width:17px; height:17px; }
+.rt-tx { display:flex; flex-direction:column; gap:2px; min-width:0; }
+.rt-tx b { font-size:12.5px; font-weight:900; color:var(--ink); line-height:1.2; }
+.rt-tx small { font-size:10px; font-weight:700; color:#8F899B; line-height:1.25; letter-spacing:.01em; }
+.rest-tile.t-sage,.rest-sug.t-sage { --rt-bg:#E8F3E9; --rt-ink:#618E70; }
+.rest-tile.t-mauve,.rest-sug.t-mauve { --rt-bg:#EFE9FA; --rt-ink:#7C69A3; }
+.rest-tile.t-azure,.rest-sug.t-azure { --rt-bg:#E5F1FB; --rt-ink:#5C85AB; }
+.rest-tile.t-slate,.rest-sug.t-slate { --rt-bg:#EDF0F5; --rt-ink:#6E7893; }
+.rest-tile.t-clay,.rest-sug.t-clay { --rt-bg:#FBE4EA; --rt-ink:#B67F93; }
+.rest-tile.t-ochre,.rest-sug.t-ochre { --rt-bg:#FDF6DC; --rt-ink:#AC9859; }
+.rest-tile.t-night,.rest-sug.t-night { --rt-bg:#E9E9F6; --rt-ink:#5F6396; }
+/* 窄機（≤340）：兩欄會讓副標折成三行，改成單欄更好讀 */
+@media (max-width:340px){
+  .rest-grid{grid-template-columns:1fr}
+  .rest-tile.wide{grid-column:auto}
+  .rest-tile{min-height:54px}
+}
+
+/* 彈窗：一條建議 + 極簡倒數 */
+.rest-hd { justify-content:space-between; margin-bottom:12px; }
+.rest-back { width:32px; height:32px; border-radius:50%; border:none; background:var(--bg); color:var(--muted);
+  display:grid; place-items:center; cursor:pointer; padding:0; flex:0 0 auto; }
+.rest-back svg { width:16px; height:16px; }
+.rest-crumb { font-size:11.5px; font-weight:900; color:var(--muted); letter-spacing:.02em; }
+.rest-sug { border-radius:18px; background:var(--rt-bg); padding:16px 16px 18px; text-align:center; }
+.rs-ic { width:52px; height:52px; border-radius:18px; margin:0 auto 10px; background:#fff; color:var(--rt-ink);
+  display:grid; place-items:center; box-shadow:0 10px 20px -14px rgba(58,53,71,.45); }
+.rs-ic svg { width:25px; height:25px; }
+.rs-move { display:inline-flex; align-items:center; gap:5px; font-size:10px; font-weight:900; color:var(--rt-ink);
+  background:rgba(255,255,255,.72); border-radius:99px; padding:3px 9px; margin-bottom:9px; }
+.rs-move svg { width:10px; height:10px; }
+.rs-title { font-size:18.5px; font-weight:900; color:var(--ink); line-height:1.38; letter-spacing:-.01em; }
+.rs-sub { font-size:11.5px; font-weight:700; color:#6E6880; line-height:1.6; margin-top:7px; }
+.rest-clock { text-align:center; margin:16px 0 0; }
+.rc-time { font-size:38px; font-weight:900; color:var(--ink); font-variant-numeric:tabular-nums;
+  letter-spacing:-.03em; line-height:1; }
+.rc-time.done { color:var(--green); }
+.rest-bar { height:5px; border-radius:99px; background:var(--track); overflow:hidden; margin:12px 2px 0; }
+.rest-bar i { display:block; height:100%; width:100%; background:var(--primary); border-radius:99px;
+  transition:width 1s linear; }
+.rest-acts { margin-top:16px; }
+.rest-links { display:flex; align-items:center; justify-content:center; gap:18px; margin-top:10px; }
+.rest-links button { border:none; background:none; font-family:inherit; font-size:11.5px; font-weight:900;
+  color:var(--muted); display:inline-flex; align-items:center; gap:4px; cursor:pointer; padding:6px 2px; }
+.rest-links button svg { width:13px; height:13px; }
+.rest-links button:active { color:var(--primary); }
 
 /* ---------- P15：管家情緒狀態化（電子寵物感） ---------- */
 .bt-av { position:relative; transition:filter .5s ease,opacity .5s ease; }
@@ -1286,7 +1327,7 @@ body { font-family:'Nunito',system-ui,sans-serif; background:var(--bg); color:va
 .bt-cheer .bc-av { width:28px; height:28px; border-radius:50%; overflow:hidden; flex:0 0 auto; background:var(--soft); }
 .bt-cheer .bc-av img { width:100%; height:100%; }
 @media (prefers-reduced-motion:reduce) {
-  .bt-av,.bt-av img,.bt-av .mush,.cl-opt,.blind-btn,.bt-mood,.bprog i,.blind-bar i { transition:none !important; animation:none !important; }
+  .bt-av,.bt-av img,.bt-av .mush,.cl-opt,.rest-entry,.rest-tile,.bt-mood,.bprog i,.rest-bar i { transition:none !important; animation:none !important; }
 }
 
 
@@ -1907,39 +1948,41 @@ body { font-family:'Nunito',system-ui,sans-serif; background:var(--bg); color:va
 
 /* ========== S2-P12：卡庫任務卡 2.0（去翻轉 / 堆疊錯開彩色邊角 + 編輯·拆分） ========== */
 /* ========== S2-P14：卡庫卡面精簡（資訊分層・膠囊統一・減擁擠） ========== */
-.cgrid > .c2card{position:relative;height:212px}
-.cgrid > .c2card.flat{height:196px}
-.c2card .c2ghost,.c2card .c2main{position:absolute;left:0;right:0;top:0;border-radius:18px;
-  border-left:5px solid var(--cb,var(--bd))}
-.c2card .c2ghost{height:196px;opacity:.96;box-shadow:0 4px 11px -10px rgba(80,72,60,.42)}
+.cgrid > .c2card{position:relative;display:flex;flex-direction:column;padding-bottom:16px}
+.c2card .c2ghost{position:absolute;left:0;right:0;top:0;bottom:16px;border-radius:18px;
+  border-left:5px solid var(--cb,var(--bd));opacity:.96;box-shadow:0 4px 11px -10px rgba(80,72,60,.42)}
 .c2card .c2ghost.g1{transform:translate(-2px,5px) rotate(-.3deg);z-index:1}
 .c2card .c2ghost.g2{transform:translate(-4px,10px) rotate(.5deg);z-index:2}
 .c2card .c2ghost.g3{transform:translate(-6px,15px) rotate(-.8deg);z-index:3}
-.c2card .c2main{height:196px;z-index:4;background:var(--card);display:flex;flex-direction:column;
-  gap:8px;padding:13px 13px 12px;box-shadow:0 13px 26px -14px rgba(80,72,60,.58)}
-.c2top{display:flex;align-items:flex-start;gap:10px}
-.c2top .ic-circle{width:44px;height:44px;border-radius:14px}
-.c2top .ic-circle svg{width:22px;height:22px}
-.c2head{flex:1;min-width:0}
-.c2head .cname{font-size:15px;font-weight:900;color:var(--ink);line-height:1.3;
-  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.c2card .c2main{position:relative;z-index:4;flex:1 1 auto;border-radius:18px;border-left:5px solid var(--cb,var(--bd));
+  background:var(--card);display:flex;flex-direction:column;
+  gap:8px;padding:12px 13px 12px;box-shadow:0 13px 26px -14px rgba(80,72,60,.58)}
+/* 圖標與狀態圖示單獨一行：標題不再被右側郵票擠成一行 4 個字 */
+.c2top{display:flex;align-items:center;gap:10px}
+.c2top .ic-circle{width:40px;height:40px;border-radius:13px}
+.c2top .ic-circle svg{width:20px;height:20px}
+.c2head{min-width:0;margin-top:-1px}
+.c2head .cname{font-size:15px;font-weight:900;color:var(--ink);line-height:1.32;letter-spacing:-.1px;
+  display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;word-break:break-word;text-wrap:pretty}
 .c2head .c2proj{font-size:10px;font-weight:700;color:var(--muted);line-height:1.3;margin-top:3px;
   display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.c2corner{display:flex;align-items:center;gap:4px;flex:0 0 auto}
+.c2corner{display:flex;align-items:center;gap:4px;flex:0 0 auto;margin-left:auto}
 .c2corner .ci-rep,.c2corner .ci-dl{width:18px;height:18px}
 .c2corner .ci-dl svg,.c2corner .ci-rep svg{width:10px;height:10px}
-/* 膠囊統一：時間 / 能量 / 步數 一律 10.5px・高 20px・同一幾何 */
+/* 膠囊統一：時間 / 截止日 一律 10.5px・高 20px・同一幾何 */
 .c2main .cpills{display:flex;align-items:center;gap:4px;flex-wrap:wrap;flex-shrink:0}
-.c2main .cpills .tpil,.c2main .cpills .epil,.c2main .cpills .step-chip{
+.c2main .cpills .tpil,.c2main .cpills .dlpil{
   height:20px;padding:0 6px;font-size:10.5px;font-weight:800;line-height:1;border-radius:99px;
   display:inline-flex;align-items:center;justify-content:center;gap:0;white-space:nowrap;flex:0 0 auto}
-.c2main .step-chip{border:none;cursor:pointer;background:var(--soft);color:var(--primary-dark)}
-/* 非完美啟動：1 分鐘草稿膠囊 */
-.c2main .draft-pil{height:20px;padding:0 6px;font-size:10.5px;font-weight:800;line-height:1;border-radius:99px;
-  display:inline-flex;align-items:center;justify-content:center;gap:2px;white-space:nowrap;flex:0 0 auto;
-  border:1px solid var(--bd);background:#fff;color:var(--primary-dark);cursor:pointer}
-.c2main .draft-pil svg{width:10px;height:10px}
-.c2main .draft-pil.started{border-color:var(--accent-quiet-ink);color:var(--accent-quiet-ink);background:var(--accent-quiet)}
+.c2main .cpills .dlpil{background:var(--soft);color:var(--muted);gap:3px}
+.c2main .cpills .dlpil svg{width:9.5px;height:9.5px;flex:0 0 auto}
+.c2main .cpills .dlpil.soon{background:#FCF0EE;color:var(--warn)}
+/* 角落：1 分鐘草稿（小月亮的左邊，只留圖標不佔膠囊行） */
+.c2corner .ci-draft{width:26px;height:26px;border:0;background:transparent;color:#8E88A6;
+  display:grid;place-items:center;border-radius:8px;padding:0;flex:0 0 auto}
+.c2corner .ci-draft svg{width:16px;height:16px}
+.c2corner .ci-draft:active{background:var(--soft);color:var(--primary)}
+.c2corner .ci-draft.started{background:var(--accent-quiet);color:var(--accent-quiet-ink)}
 /* 卡片標籤（只在表單與後台使用，絕對不出現在卡面） */
 .tag-field{display:flex;flex-direction:column;gap:8px}
 .tag-chips{display:flex;flex-wrap:wrap;gap:6px;min-height:4px}
@@ -1961,7 +2004,15 @@ body { font-family:'Nunito',system-ui,sans-serif; background:var(--bg); color:va
 /* 小螢幕（≤365）：膠囊勢必換行，why 收 2 行並收緊間距，避免文字被按鈕壓住 */
 @media (max-width:365px){
   .c2card .c2main{gap:6px;padding:12px 12px 11px}
-  .c2why span{-webkit-line-clamp:2}
+  /* 圖標圈 + 重複 + 草稿 + 休眠 在 320 也要排得下 */
+  .c2top{gap:6px}
+  .c2top .ic-circle{width:34px;height:34px;border-radius:12px}
+  .c2top .ic-circle svg{width:17px;height:17px}
+  .c2corner{gap:2px}
+  .c2corner .ci-rep{width:16px;height:16px}
+  .c2corner .ci-rep svg{width:9px;height:9px}
+  .c2card .c2corner .ci-draft,.c2card .c2corner .ci-sleep{width:24px;height:24px}
+  .c2card .c2corner .ci-draft svg,.c2card .c2corner .ci-sleep svg{width:15px;height:15px}
 }
 .c2acts{display:flex;gap:7px;margin-top:auto;flex-shrink:0;justify-content:flex-end}
 .c2btn{flex:0 0 auto;height:34px;padding:0 13px;border-radius:11px;font-family:inherit;font-size:12px;font-weight:900;
@@ -2703,7 +2754,11 @@ body.c2-dragmode .tabbar{pointer-events:none}
       <div id="themeStrip" class="duo"></div>
 
       <div id="drawEntry"></div>
-      <button type="button" class="blind-btn" id="blindBtn" aria-label="抽個五分鐘放鬆盲盒"><i data-lucide="sparkles"></i>無聊？抽個 5 分鐘放鬆盲盒</button>
+      <button type="button" class="rest-entry" id="restBtn" aria-label="我需要休息">
+        <span class="re-ic"><i data-lucide="bed"></i></span>
+        <span class="re-tx"><b>我需要休息</b><small>不是躺著，是換一種狀態 · 5 分鐘</small></span>
+        <span class="re-go"><i data-lucide="chevron-right"></i></span>
+      </button>
 
       <div class="wk-head">
         <div class="wk-month" id="wkMonth"></div>
@@ -2732,7 +2787,7 @@ body.c2-dragmode .tabbar{pointer-events:none}
       <div class="filter-row" id="filterRow"></div>
       <div class="c2-tipbar" id="c2TipBar" hidden>
         <i data-lucide="hand"></i>
-        <span>長按卡片：拖到另一張＝<b>變成它的步驟</b>，拖到下方＝<b>刪除</b>。點「N 步」翻開步驟卡。</span>
+        <span>長按卡片：拖到另一張＝<b>變成它的步驟</b>，拖到下方＝<b>刪除</b>。左右滑＝翻開步驟卡。</span>
         <button type="button" class="c2tip-x" id="c2TipX" aria-label="知道了">×</button>
       </div>
       <div class="cgrid" id="cardGrid"></div>
@@ -2877,9 +2932,9 @@ body.c2-dragmode .tabbar{pointer-events:none}
         <div id="s2Assoc"></div>
       </div>
       <div class="rv-card" id="moodMapCard">
-        <div class="rv-h"><span class="ic-circle c-butter"><i data-lucide="layout-grid"></i></span><b>心情地圖</b>
-          <span class="rv-right">這週，你過得怎樣？</span></div>
-        <div class="rv-sub">區塊越大，那種心情陪你越久</div>
+        <div class="rv-h"><span class="ic-circle c-butter"><i data-lucide="pie-chart"></i></span><b>心情流向</b>
+          <span class="rv-right" id="mfCount"></span></div>
+        <div class="rv-sub">一段一天，顏色就是那天的心情組成</div>
         <div id="s2MoodMap"></div>
       </div>
       <div id="reviewBody"></div>
@@ -3902,6 +3957,15 @@ function daysLeftOf(deadline) {
 /* <3 天或已過期 → 柔和紅 */
 function isSoon(deadline) { const n = daysLeftOf(deadline); return n != null && n <= 3; }
 function deadlineClass(deadline) { return isSoon(deadline) ? ' soon' : ''; }
+/* 卡面上的截止日文字：近的講「今天／明天／逾期」，遠的給月日 */
+function dlLabel(deadline) {
+  const n = daysLeftOf(deadline);
+  if (n == null) return '';
+  if (n === 0) return '今天';
+  if (n === 1) return '明天';
+  if (n < 0) return '逾期 ' + (-n) + ' 天';
+  return mdShort(deadline);
+}
 function mondayOf(dateInput) {
   const d = new Date(dateInput); d.setHours(0, 0, 0, 0);
   const diff = d.getDay() === 0 ? -6 : 1 - d.getDay();
@@ -4844,7 +4908,7 @@ function openModal(html) {
   $('#modalRoot').classList.add('show');
 }
 function closeModal() {
-  if (typeof blindTick !== 'undefined' && blindTick) { clearInterval(blindTick); blindTick = null; }
+  if (typeof restTick !== 'undefined' && restTick) { clearInterval(restTick); restTick = null; }
   $('#modalRoot').classList.remove('show');
 }
 
@@ -5051,59 +5115,179 @@ function renderDrawEntry() {
   const b = document.getElementById('deBtn');
   if (b) b.addEventListener('click', openTarot);
 }
-/* ---------------- P15：5 分鐘放鬆盲盒（不記錄任何數據） ----------------
-   纯粹的「替代滑手机」解压工具：随机抽一件小事 + 5 分钟倒计时，结束自动关闭。*/
-const BLIND_ITEMS = [
-  { e:'🌬️', t:'發呆 5 分鐘', s:'什麼都不做，看著空氣，讓腦子自己漫遊。' },
-  { e:'🎵', t:'聽一首歌', s:'戴上耳機，只聽這一首，不切歌。' },
-  { e:'🌿', t:'去陽台吹風', s:'站起來，走到有光的地方，深呼吸三口。' },
-  { e:'💧', t:'喝杯水', s:'慢慢喝，感受水走過喉嚨，順便舒展肩膀。' },
-  { e:'😌', t:'閉眼休息', s:'閉上眼睛，計時 5 分鐘，什麼都不想。' },
-  { e:'🧘', t:'深呼吸 10 次', s:'吸 4 秒、停 4 秒、吐 6 秒，重複十次。' },
-  { e:'🪟', t:'看看窗外', s:'找一個窗，看看遠方，讓眼睛放鬆。' },
-  { e:'🤸', t:'伸個懶腰', s:'站起來伸展四肢，轉轉脖子與手腕。' },
-  { e:'🍵', t:'泡杯茶', s:'用熱水泡一杯，等它慢慢變涼。' },
-  { e:'🫧', t:'揉揉肩頸', s:'用指尖按壓肩膀與後頸，慢慢來。' },
-  { e:'📖', t:'讀一頁書', s:'翻開手邊的書，只讀一頁，不求記住。' },
-  { e:'🤲', t:'活動手腳', s:'轉轉手腕、腳踝，慢慢伸展。' },
-  { e:'🌧️', t:'聽一段雨聲', s:'找段雨聲或白噪音，靜靜聽著。' },
-  { e:'🪴', t:'看看植物', s:'瞧瞧桌邊的綠意，摸摸葉子。' },
-  { e:'✏️', t:'隨手畫幾筆', s:'拿張紙亂畫，不為好看，只為放空。' },
+/* ---------------- P72：我需要休息（7 Types of Rest） ----------------
+   無條件的自我關懷：選最累的地方 → 隨機一條「相反」的微行動 → 5 分鐘倒數。
+   不記錄任務、不給星星、不扣能量，時間到就結束。*/
+const REST_KINDS = [
+  { key:'body', ic:'dumbbell', name:'身體累', sub:'久坐 · 僵硬', tone:'sage', from:'繃緊', to:'伸展', items:[
+    { t:'站起來，把手舉到最高', s:'停 10 秒，像剛睡醒的貓，把肩胛骨整個打開。' },
+    { t:'走去倒一杯水', s:'不急，順便繞屋子一圈，讓腿重新醒過來。' },
+    { t:'平躺，讓全身卸力', s:'躺到床上或地板，小腿、肩膀、下巴都不要用力。' },
+    { t:'靠牆站一分鐘', s:'後腦、肩、臀貼牆，把身體暫時交給牆壁。' },
+    { t:'慢慢轉腰十次', s:'像甩掉身上的重物，動作越慢越好。' },
+    { t:'扶著門框伸展胸口', s:'雙手扶門框往前傾，深呼吸三次，把背打開。' }
+  ]},
+  { key:'mind', ic:'loader-circle', name:'心理累', sub:'想太多 · 決策', tone:'mauve', from:'運轉', to:'空白', items:[
+    { t:'看著窗外發呆三分鐘', s:'不看手機，讓視線停在最遠的地方。' },
+    { t:'玩一局不用動腦的遊戲', s:'消除或連線都好，輸了也不用重來。' },
+    { t:'把腦中的事全寫下來', s:'寫在紙上，然後揉掉，或先收進抽屜。' },
+    { t:'只數呼吸，數到二十', s:'吸一口、吐一口，只照顧數字，不想別的。' },
+    { t:'寫下接下來唯一的一件事', s:'其餘的先放下，五分鐘後再回來。' },
+    { t:'盯著一個杯子看一分鐘', s:'讓念頭自己飄走，不用趕它。' }
+  ]},
+  { key:'sense', ic:'eye', name:'感官累', sub:'螢幕 · 噪音', tone:'azure', from:'過載', to:'安靜', items:[
+    { t:'關掉大燈，戴眼罩躺著', s:'讓眼睛完全沒有東西可看。' },
+    { t:'戴耳機聽白噪音', s:'音量只剛好蓋住環境，不用聽出旋律。' },
+    { t:'閉眼用冷水洗個臉', s:'洗完把掌心敷在眼睛上，停 30 秒。' },
+    { t:'看 20 秒很遠的地方', s:'把螢幕推遠一點，讓焦距鬆開。' },
+    { t:'找一個安靜的角落', s:'只聽自己的呼吸，不滑手機。' },
+    { t:'光腳踩一下地板', s:'感受溫度與粗糙，把注意力放回腳底。' }
+  ]},
+  { key:'social', ic:'users', name:'社交累', sub:'戴面具 · 共情', tone:'slate', from:'輸出', to:'獨處', items:[
+    { t:'這五分鐘不回任何訊息', s:'手機反面放下，讓它暫時不在你眼前。' },
+    { t:'戴上耳機，當作請勿打擾', s:'不用放音樂，也是一種溫柔的界線。' },
+    { t:'去一個沒人經過的地方', s:'樓梯間、陽台都好，站一會兒就回來。' },
+    { t:'允許自己暫時不講話', s:'在心裡說一次：我現在不想講話，是可以的。' },
+    { t:'把別人的情緒還回去', s:'在心裡說：這是他的，不是我的。' },
+    { t:'找個看得到外面卻沒人的位置', s:'坐一下，不用應付任何人的眼神。' }
+  ]},
+  { key:'feeling', ic:'heart', name:'情緒累', sub:'壓抑 · 內耗', tone:'clay', from:'憋著', to:'釋放', items:[
+    { t:'寫下一句沒說出口的話', s:'打在備忘錄裡就好，不用給任何人看。' },
+    { t:'允許自己哭一下', s:'不用理由，也不用趕快停下來。' },
+    { t:'看一段催淚或爆笑的短片', s:'讓情緒有一個安全的出口。' },
+    { t:'用力捏緊枕頭十秒', s:'再放開，重複三次，把力氣用完。' },
+    { t:'對著枕頭小聲罵一句', s:'罵完深呼吸一次，這件事就到這裡。' },
+    { t:'寫下「我現在感覺…」', s:'後面接什麼都可以，不用給自己答案。' }
+  ]},
+  { key:'create', ic:'palette', name:'創意累', sub:'死磕 · 沒靈感', tone:'ochre', from:'死磕', to:'發散', items:[
+    { t:'刷五分鐘無腦搞笑短片', s:'允許自己娛樂，這也算休息。' },
+    { t:'拿紙亂塗鴉', s:'不畫任何具體的東西，手動起來就好。' },
+    { t:'翻幾頁閒書或漫畫', s:'不求記住，看到哪算哪。' },
+    { t:'看別人的作品三分鐘', s:'只欣賞，不急著評價或比較。' },
+    { t:'替日常物品想五種沒用的用途', s:'越荒謬越好，不用可行。' },
+    { t:'換一個位置坐', s:'地板、窗邊、床上，讓視角鬆動。' }
+  ]},
+  { key:'spirit', ic:'compass', name:'精神累', sub:'麻木 · 沒意義', tone:'night', from:'目的', to:'體驗', items:[
+    { t:'看窗外的一片雲', s:'看它慢慢變形，不趕時間。' },
+    { t:'給植物澆水，摸摸葉子', s:'跟它說一句話，不用有內容。' },
+    { t:'做一件不求回報的小事', s:'幫人扶門、撿起地上的紙屑都好。' },
+    { t:'聽一首沒有歌詞的音樂', s:'只聽旋律，不想工作。' },
+    { t:'寫下一件「沒用但美好」的事', s:'今天一定有一件，只是還沒被看見。' },
+    { t:'走到陽光下站兩分鐘', s:'什麼都不做，只是站著。' }
+  ]}
 ];
-let blindTick = null;
-function openBlindBox() {
-  const pick = BLIND_ITEMS[Math.floor(Math.random() * BLIND_ITEMS.length)];
-  const TOTAL = 300;
+const REST_TOTAL = 300;
+let restTick = null, restLeft = REST_TOTAL, restKind = null, restItem = null, restPaused = false;
+function restClockText(sec) {
+  sec = Math.max(0, sec);
+  return Math.floor(sec / 60) + ':' + String(sec % 60).padStart(2, '0');
+}
+function restStop() {
+  if (restTick) { clearInterval(restTick); restTick = null; }
+}
+function openRestPicker() {
+  restStop();
   openModal(
-    '<div class="m-head"><h2><i data-lucide="gift"></i> 5 分鐘放鬆盲盒</h2><button class="m-close" onclick="closeBlindBox()"><i data-lucide="x"></i></button></div>' +
-    '<div class="blind-card">' +
-    '<div class="blind-kicker">這 5 分鐘，留給你自己</div>' +
-    '<div class="blind-emoji">' + pick.e + '</div>' +
-    '<div class="blind-title">' + pick.t + '</div>' +
-    '<div class="blind-sub">' + pick.s + '</div>' +
-    '<div class="blind-count" id="blindCount">5:00</div>' +
-    '<div class="blind-bar"><i id="blindBar"></i></div>' +
-    '<div class="blind-done" id="blindDone">時間到就自動關閉，不記錄任何數據</div>' +
-    '<button class="btn btn-ghost btn-block" onclick="closeBlindBox()">先不做了</button>' +
+    '<div class="m-head"><h2><i data-lucide="bed"></i> 你現在哪裡最累？</h2>' +
+    '<button class="m-close" onclick="closeRestModal()" aria-label="關閉"><i data-lucide="x"></i></button></div>' +
+    '<p class="rest-lead">休息不是躺著，是切換到相反的狀態。選一個最累的地方。</p>' +
+    '<div class="rest-grid">' +
+    REST_KINDS.map(function (k, i) {
+      return '<button type="button" class="rest-tile t-' + k.tone + (i === REST_KINDS.length - 1 ? ' wide' : '') + '" onclick="restPick(\'' + k.key + '\')">' +
+        '<span class="rt-ic"><i data-lucide="' + k.ic + '"></i></span>' +
+        '<span class="rt-tx"><b>' + k.name + '</b><small>' + k.sub + '</small></span></button>';
+    }).join('') +
     '</div>'
   );
-  let left = TOTAL;
-  const cnt = $('#blindCount'), bar = $('#blindBar'), done = $('#blindDone');
-  if (blindTick) clearInterval(blindTick);
-  blindTick = setInterval(() => {
-    left--;
-    if (cnt) cnt.innerHTML = Math.floor(left / 60) + ':' + String(left % 60).padStart(2, '0');
-    if (bar) bar.style.width = (left / TOTAL * 100) + '%';
-    if (left <= 20 && left > 0 && done) { done.textContent = '快好了，慢慢來 ☕'; done.style.color = 'var(--accent-quiet-ink)'; }
-    if (left <= 0) {
-      clearInterval(blindTick); blindTick = null;
-      closeModal();
-      toast('5 分鐘到了，回到當下 🌿');
-    }
+}
+function restPick(key) {
+  var k = REST_KINDS.filter(function (x) { return x.key === key; })[0];
+  if (!k) return;
+  restKind = k;
+  restLeft = REST_TOTAL;
+  restPaused = false;
+  restItem = k.items[Math.floor(Math.random() * k.items.length)];
+  restRenderSug();
+  restRun();
+}
+function restRenderSug() {
+  var k = restKind, it = restItem;
+  if (!k || !it) return;
+  openModal(
+    '<div class="m-head rest-hd">' +
+      '<button type="button" class="rest-back" onclick="openRestPicker()" aria-label="返回"><i data-lucide="chevron-left"></i></button>' +
+      '<span class="rest-crumb">' + k.name + ' · 5 分鐘</span>' +
+      '<button class="m-close" onclick="closeRestModal()" aria-label="關閉"><i data-lucide="x"></i></button>' +
+    '</div>' +
+    '<div class="rest-sug t-' + k.tone + '">' +
+      '<span class="rs-ic"><i data-lucide="' + k.ic + '"></i></span>' +
+      '<div><span class="rs-move">' + k.from + '<i data-lucide="arrow-right"></i>' + k.to + '</span></div>' +
+      '<div class="rs-title">' + esc(it.t) + '</div>' +
+      '<div class="rs-sub">' + esc(it.s) + '</div>' +
+    '</div>' +
+    '<div class="rest-clock">' +
+      '<div class="rc-time" id="restClock">' + restClockText(restLeft) + '</div>' +
+      '<div class="rest-bar"><i id="restBar" style="width:' + (restLeft / REST_TOTAL * 100) + '%"></i></div>' +
+    '</div>' +
+    '<div class="rest-acts">' +
+      '<button type="button" class="btn btn-primary btn-big btn-block" id="restToggle" onclick="restToggleTimer()">' +
+        '<i data-lucide="pause"></i>暫停</button>' +
+      '<div class="rest-links">' +
+        '<button type="button" onclick="restShuffle()"><i data-lucide="refresh-cw"></i>換一個</button>' +
+        '<button type="button" onclick="closeRestModal()"><i data-lucide="x"></i>結束</button>' +
+      '</div>' +
+    '</div>'
+  );
+}
+function restPaint() {
+  var c = document.getElementById('restClock');
+  var b = document.getElementById('restBar');
+  if (c) c.textContent = restClockText(restLeft);
+  if (b) b.style.width = (restLeft / REST_TOTAL * 100) + '%';
+}
+function restRun() {
+  restStop();
+  restPaused = false;
+  var btn = document.getElementById('restToggle');
+  if (btn) {
+    btn.innerHTML = '<i data-lucide="pause"></i>暫停';
+    if (window.lucide) lucide.createIcons(btn);
+  }
+  restTick = setInterval(function () {
+    if (restPaused) return;
+    restLeft--;
+    restPaint();
+    if (restLeft <= 0) { restStop(); restFinish(); }
   }, 1000);
 }
-function closeBlindBox() {
-  if (blindTick) { clearInterval(blindTick); blindTick = null; }
+function restToggleTimer() {
+  restPaused = !restPaused;
+  var btn = document.getElementById('restToggle');
+  if (!btn) return;
+  btn.innerHTML = '<i data-lucide="' + (restPaused ? 'play' : 'pause') + '"></i>' + (restPaused ? '繼續' : '暫停');
+  if (window.lucide) lucide.createIcons(btn);
+}
+function restShuffle() {
+  if (!restKind) return;
+  restStop();
+  var k = restKind, next = restItem, n = 0;
+  while (k.items.length > 1 && next === restItem && n++ < 8) {
+    next = k.items[Math.floor(Math.random() * k.items.length)];
+  }
+  restItem = next;
+  restLeft = REST_TOTAL;
+  restPaused = false;
+  restRenderSug();
+  restRun();
+}
+function restFinish() {
+  /* 完成後純粹關閉：不記錄、不給星星、不跳完成任務 */
+  restStop();
+  closeRestModal();
+  toast('5 分鐘到了，慢慢回來。');
+}
+function closeRestModal() {
+  restStop();
   closeModal();
 }
 function fmtHM(d) { return pad(d.getHours()) + ':' + pad(d.getMinutes()); }
@@ -5980,7 +6164,7 @@ async function renderCards(beforeRects) {
         '<div class="ctop"><span class="ic-circle ' + ci + '" style="background:var(--' + ci + '-bg);color:var(--' + ci + '-ink)"><i data-lucide="' + esc(c.icon || meta.icon) + '"></i></span>' +
         '<span class="ct-right"><span class="tbadge ' + ci + '">' + esc(c.type) + '</span></span></div>' +
         '<div class="cname">' + esc(c.name) + '</div>' +
-        '<div class="cpills"><span class="tpil">' + esc(c.duration) + ' 分鐘</span><span class="epil">' + esc(energyBadge(c)) + '</span></div>' +
+        '<div class="cpills"><span class="tpil">' + esc(c.duration) + ' 分鐘</span></div>' +
         '<div class="cacts"><button class="cdo restore" onclick="wakeCard(' + c.id + ')"><i data-lucide="sun"></i> 喚醒</button></div>' +
         '</div>';
     }).join('');
@@ -6008,7 +6192,7 @@ async function renderCards(beforeRects) {
         (c.isRepeating ? '<span class="ci-rep" title="可重複"><i data-lucide="repeat"></i></span>' : '') +
         '</span></div>' +
         '<div class="cname">' + esc(c.name) + '</div>' +
-        '<div class="cpills"><span class="tpil">' + esc(c.duration) + ' 分鐘</span><span class="epil">' + esc(energyBadge(c)) + '</span></div>' +
+        '<div class="cpills"><span class="tpil">' + esc(c.duration) + ' 分鐘</span></div>' +
         (c.projectName ? '<div class="cproj-row"><span class="cproj">' + esc(c.projectName) + '</span></div>' : '') +
         '<div class="cacts"><button class="cdo restore" onclick="restoreCard(' + c.id + ')"><i data-lucide="rotate-ccw"></i> 恢復到卡庫</button></div>' +
         '</div>';
@@ -6035,14 +6219,10 @@ async function renderCards(beforeRects) {
       const meta = TYPE_META[c.type] || TYPE_META['自我成長'];
       const ci = cardCi(c);
       const steps = Array.isArray(c.steps) ? c.steps : [];
-      const done = Array.isArray(c.stepDone) ? c.stepDone : [];
-      const doneN = steps.reduce((n, _t, i) => n + (done[i] ? 1 : 0), 0);
       const hasDraft = !!pcDraftForCard(c.id);
-      const stepChip = steps.length
-        ? '<button type="button" class="step-n step-chip" data-act="c2flip" data-card="' + c.id + '" title="翻開步驟卡">' + doneN + '/' + steps.length + ' 步</button>' : '';
-      const draftChip = '<button type="button" class="draft-pil' + (draftStartedToday(c.id) ? ' started' : '') +
-          '" onclick="event.stopPropagation();startDraftTimer(' + c.id + ')" title="先做 1 分鐘草稿（不算完成）"><i data-lucide="zap"></i>' +
-          (draftStartedToday(c.id) ? '已啟動' : '1 分鐘') + '</button>';
+      const startedDraft = draftStartedToday(c.id);
+      const draftBtn = '<button type="button" class="ci-draft' + (startedDraft ? ' started' : '') +
+          '" onclick="event.stopPropagation();startDraftTimer(' + c.id + ')" title="1 分鐘草稿：先做 1 分鐘，不算完成" aria-label="1 分鐘草稿"><i data-lucide="timer"></i></button>';
       /* 只有拆過步驟的卡才墊一疊；色系統一用主題紫（深→淺），错开收斂避免擁擠 */
       var ghosts = '';
       if (steps.length) {
@@ -6055,20 +6235,21 @@ async function renderCards(beforeRects) {
           return '<div class="c2ghost g' + (k + 1) + '" style="--cb:' + t.cb + ';background:' + t.bg + '"></div>';
         }).join('');
       }
-      return '<div class="c2card' + (steps.length ? ' has-steps' : ' flat') + (c2NewIds.has(c.id) ? ' c2-new' : '') + '" data-card="' + c.id + '" style="--cb:var(--' + ci + '-ink)">' + ghosts +
+      return '<div class="c2card' + (steps.length ? ' has-steps' : ' flat') + (c2NewIds.has(c.id) ? ' c2-new' : '') + '" data-card="' + c.id + '" data-steps="' + steps.length + '" style="--cb:var(--' + ci + '-ink)">' + ghosts +
         '<div class="c2main" style="--cb:var(--' + ci + '-ink)">' +
         '<div class="c2top"><span class="ic-circle ' + ci + '" style="background:var(--' + ci + '-bg);color:var(--' + ci + '-ink)"><i data-lucide="' + esc(c.icon || meta.icon) + '"></i></span>' +
+        '<div class="c2corner">' +
+        (c.isRepeating ? '<span class="ci-rep" title="可重複"><i data-lucide="repeat"></i></span>' : '') +
+        draftBtn +
+        '<button type="button" class="ci-sleep" title="送入休眠" aria-label="送入休眠" onclick="event.stopPropagation();sleepCard(' + c.id + ')"><i data-lucide="moon"></i></button>' +
+        '</div></div>' +
         '<div class="c2head"><div class="cname">' + esc(c.name) + '</div>' +
         (c.projectName ? '<span class="c2proj" title="' + esc(c.projectName) + '">' + esc(c.projectName) + '</span>' : '') +
         '</div>' +
-        '<div class="c2corner">' +
-        (c.isRepeating ? '<span class="ci-rep" title="可重複"><i data-lucide="repeat"></i></span>' : '') +
-        (c.deadline ? '<span class="ci-dl' + deadlineClass(c.deadline) + '" title="截止 ' + mdShort(c.deadline) + '"><i data-lucide="flag"></i></span>' : '') +
-        '<button type="button" class="ci-sleep" title="送入休眠" aria-label="送入休眠" onclick="event.stopPropagation();sleepCard(' + c.id + ')"><i data-lucide="moon"></i></button>' +
-        '</div></div>' +
         '<div class="cpills">' +
         '<span class="tpil">' + esc(c.duration) + ' 分</span>' +
-        '<span class="epil">' + esc(energyBadge(c)) + '</span>' + stepChip + draftChip +
+        (c.deadline ? '<span class="dlpil' + deadlineClass(c.deadline) + '" title="截止 ' + mdShort(c.deadline) + '">' +
+          '<i data-lucide="flag"></i>' + dlLabel(c.deadline) + '</span>' : '') +
         '</div>' +
         (c.why ? '<div class="c2why" title="' + esc(c.why) + '"><i data-lucide="star"></i><span>' + esc(c.why) + '</span></div>' : '') +
         '<div class="c2acts">' +
@@ -8452,6 +8633,24 @@ function cyAvgSeries(m, logs) {
   return { buckets: buckets, n: n, avg: n ? sum / n : null };
 }
 
+/* 折線 → 波浪曲線：Catmull-Rom 轉貝茲，控制點夾在圖表範圍內，不會外爆 */
+function wavePath(pts, yLo, yHi) {
+  if (!pts || pts.length < 2) return '';
+  var cl = function (v) { return Math.max(yLo, Math.min(yHi, v)); };
+  var d = 'M' + pts[0][0].toFixed(1) + ' ' + pts[0][1].toFixed(1);
+  for (var i = 0; i < pts.length - 1; i++) {
+    var p0 = pts[i > 0 ? i - 1 : i], p1 = pts[i], p2 = pts[i + 1], p3 = pts[i + 2 < pts.length ? i + 2 : i + 1];
+    /* 控制點夾在這一小段的上下界之間：曲線是圓潤的，但不會衝過頭變成尖角 */
+    var lo = Math.min(p1[1], p2[1]), hi = Math.max(p1[1], p2[1]);
+    var cl2 = function (v) { return cl(Math.max(lo, Math.min(hi, v))); };
+    var c1x = p1[0] + (p2[0] - p0[0]) / 6, c1y = cl2(p1[1] + (p2[1] - p0[1]) / 6);
+    var c2x = p2[0] - (p3[0] - p1[0]) / 6, c2y = cl2(p2[1] - (p3[1] - p1[1]) / 6);
+    d += ' C' + c1x.toFixed(1) + ' ' + c1y.toFixed(1) + ' ' + c2x.toFixed(1) + ' ' + c2y.toFixed(1) +
+         ' ' + p2[0].toFixed(1) + ' ' + p2[1].toFixed(1);
+  }
+  return d;
+}
+
 /* 圖一：平均心情 × 週期日（階段底色 + 個人平均虛線 + 今天） */
 function cyAvgSVG(m, ser) {
   var W = 320, H = 196, PL = 22, PR = 9, PT = 12, PB = 26;
@@ -8489,17 +8688,28 @@ function cyAvgSVG(m, ser) {
 
   var days = Object.keys(ser.buckets).map(Number).filter(function (d) { return d >= 1 && d <= L; })
     .sort(function (a, b) { return a - b; });
-  var path = '', dots = '';
-  days.forEach(function (d, i) {
+  var pts = [], dots = '', vals = [];
+  days.forEach(function (d) {
     var arr = ser.buckets[d];
-    var v = arr.reduce(function (a, b) { return a + b; }, 0) / arr.length;
+    vals.push(arr.reduce(function (a, b) { return a + b; }, 0) / arr.length);
+  });
+  /* 三點加權平滑：把單日的尖刺收圓，線才像波浪而不是鋸齒 */
+  var sm = vals.map(function (v, i) {
+    var a = vals[i - 1] == null ? v : vals[i - 1], b = vals[i + 1] == null ? v : vals[i + 1];
+    return (a + 2 * v + b) / 4;
+  });
+  days.forEach(function (d, i) {
+    var v = sm[i];
     var px = x(d), py = y(v);
-    path += (i ? ' L ' : 'M ') + px.toFixed(1) + ' ' + py.toFixed(1);
+    pts.push([px, py]);
     dots += '<circle cx="' + px.toFixed(1) + '" cy="' + py.toFixed(1) + '" r="2.8" fill="#C4758F" stroke="#fff" stroke-width="1.6"/>';
   });
   if (days.length > 8) dots = '';
+  var path = wavePath(pts, y(5), y(1));
   if (path) {
     g += '<path d="' + path + '" fill="none" stroke="#C4758F" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>' + dots;
+  } else if (pts.length) {
+    g += dots;
   } else {
     g += '<text x="' + ((PL + W - PR) / 2).toFixed(1) + '" y="' + ((PT + H - PB) / 2).toFixed(1) +
       '" text-anchor="middle" font-size="9" font-weight="700" fill="#A9A3B4">還沒有心情紀錄</text>';
@@ -8512,10 +8722,9 @@ function cyAvgSVG(m, ser) {
       var tx = x(td);
       g += '<line x1="' + tx.toFixed(1) + '" y1="' + PT + '" x2="' + tx.toFixed(1) + '" y2="' + (H - PB) +
         '" stroke="rgba(196,117,143,.30)" stroke-width="1"/>';
-      var arr2 = ser.buckets[td];
-      if (arr2) {
-        var v2 = arr2.reduce(function (a, b) { return a + b; }, 0) / arr2.length;
-        g += '<circle cx="' + tx.toFixed(1) + '" cy="' + y(v2).toFixed(1) + '" r="5" fill="#fff" stroke="#C4758F" stroke-width="2.2"/>';
+      var ti = days.indexOf(td);
+      if (ti >= 0) {
+        g += '<circle cx="' + tx.toFixed(1) + '" cy="' + y(sm[ti]).toFixed(1) + '" r="5" fill="#fff" stroke="#C4758F" stroke-width="2.2"/>';
       }
     }
   }
@@ -8558,20 +8767,25 @@ function cyNowSVG(m, map) {
       '" stroke="rgba(58,53,71,.06)" stroke-width="1"/>';
   });
 
-  var path = '', dots = '', prev = -9;
+  var runs = [], cur = [], dots = '', prev = -9;
   for (var i = 0; i < n; i++) {
     var ds = dateStr(addDays(parseDate(start), i));
     var l = map[ds];
     var sc = cyMoodScore(l);
-    if (sc == null) { prev = -9; continue; }
+    if (sc == null) { if (cur.length > 1) runs.push(cur); cur = []; prev = -9; continue; }
     var px = x(i), py = y(sc);
-    path += (prev >= 0 && i - prev <= 2 ? ' L ' : ' M ') + px.toFixed(1) + ' ' + py.toFixed(1);
+    if (!(prev >= 0 && i - prev <= 2) && cur.length) { if (cur.length > 1) runs.push(cur); cur = []; }
+    cur.push([px, py]);
     prev = i;
     var c = sc >= 4.4 ? '#5FC2CF' : sc >= 3.4 ? '#7FC9D6' : sc >= 2.4 ? '#E8A15C' : '#D9536B';
     dots += '<circle cx="' + px.toFixed(1) + '" cy="' + py.toFixed(1) + '" r="3.2" fill="' + c + '" stroke="#fff" stroke-width="1.5"/>';
   }
+  if (cur.length > 1) runs.push(cur);
+  var path = runs.map(function (r) { return wavePath(r, PT, H1); }).filter(Boolean).join(' ');
   if (path) {
     g += '<path d="' + path + '" fill="none" stroke="#8FBFD0" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" opacity=".75"/>' + dots;
+  } else {
+    g += dots;
   }
 
   g += '<line x1="' + x(0).toFixed(1) + '" y1="' + Y_LINE + '" x2="' + x(n - 1).toFixed(1) + '" y2="' + Y_LINE +
@@ -8696,7 +8910,7 @@ async function s2RenderCycleCard() {
   }
   const st = cycleStatusOf(m, today);
   const dayIdx = Math.max(1, Math.min(m.useLen, daysBetween(m.last.startDate, today) + 1));
-  const badge = st.kind === 'in' ? ('第 ' + st.day + ' 天') : (st.kind === 'next' ? ('還有 ' + st.remain + ' 天') : ('已過 ' + st.over + ' 天'));
+  const badge = st.kind === 'in' ? ('第 ' + st.day + ' 天') : (st.kind === 'next' ? ('還有 ' + st.remain + ' 天') : (st.kind === 'late' ? ('已過 ' + st.over + ' 天') : ''));
   const big = st.kind === 'late'
     ? ('比預測晚 <b>' + st.over + '</b> 天')
     : ('下次預計 <b>' + mdShort(m.nextStart) + '</b>');
@@ -9305,7 +9519,7 @@ async function renderReview() {
     '';
 
   Promise.resolve(s2RenderWheel(span, pr, seq)).catch(function (e) { console.warn('[s2] wheel', e); });
-  Promise.resolve(s2RenderMoodMap(logs)).catch(function (e) { console.warn('[s2] moodmap', e); });
+  Promise.resolve(s2RenderMoodMap(logs, monday, sunday)).catch(function (e) { console.warn('[s2] moodmap', e); });
   Promise.resolve(s2RenderCycleCard()).catch(function (e) { console.warn('[s2] cycle', e); });
   Promise.resolve(s2RenderDrinkReport(logs)).catch(function (e) { console.warn('[s2] drinkReport', e); });
   Promise.resolve(s2RenderWorkoutReport(days)).catch(function (e) { console.warn('[s2] wkReport', e); });
@@ -10494,7 +10708,7 @@ function bindEvents() {
   $('#energyMinus').addEventListener('click', () => setEnergy(state.energy - 1));
   $('#energyPlus').addEventListener('click', () => setEnergy(state.energy + 1));
 
-  $('#blindBtn').addEventListener('click', openBlindBox);
+  $('#restBtn').addEventListener('click', openRestPicker);
 
 
   $('#addCardBtn').addEventListener('click', openAddCard);
@@ -10519,7 +10733,7 @@ function bindEvents() {
 
   /* S2-P6：卡牌 3D 翻面 + 微步驟勾選（勾選狀態寫回 IndexedDB） */
   $('#cardGrid').addEventListener('click', async e => {
-    /* S2-P13：滑動後短暫抑制點擊，避免誤觸 step-chip / 編輯 / 拆分 */
+    /* S2-P13：滑動後短暫抑制點擊，避免誤觸草稿 / 編輯 / 拆分 */
     if (Date.now() < c2SuppressClickUntil) return;
     /* S2-P13：翻牌覆蓋層按鈕（最優先，避开舊 flip/spread/bitem 委托） */
     const c2done = e.target.closest('[data-act="c2done"]');
@@ -12231,7 +12445,7 @@ function s2PickAssoc(key) {
 var s2AssocDataMonday = new Date();
 
 
-/* 復盤：心情地圖（本週詳細情緒四維分布 · 純色塊 treemap） */
+/* 詳細情緒 → 四象限 */
 function emotionQuadOf(name){
   var all = state.allEmotion || [];
   for (var i=0;i<all.length;i++){
@@ -12241,65 +12455,211 @@ function emotionQuadOf(name){
   for (var q in DETAIL_EMOTIONS){ if (DETAIL_EMOTIONS[q].items.indexOf(name) >= 0) return q; }
   return null;
 }
-const MT_NOTE = {
-  calm:'多數時候你是<b>平靜</b>的。這種安靜的理所當然，其實很難得。',
-  energized:'多數時候你很有<b>活力</b>。記得把這股勁留一點給自己。',
-  low:'這週<b>低落</b>比較多。沒力氣的日子，允許自己慢一點也沒關係。',
-  anxious:'這週<b>焦慮</b>比較多。緊繃的時候，先深呼吸一口氣，你已經撐很久了。'
-};
-function s2TreemapNodes(items, horizontal) {
-  if (!items.length) return '';
-  if (items.length === 1) {
-    var it = items[0], q = QUADRANTS[it.k];
-    return '<div class="mt-tile ' + q.cls + '" style="flex:' + it.v + '">' +
-      '<span class="mt-label">' + q.short + '</span>' +
-      '<span class="mt-day">' + it.v + '<small>天</small></span></div>';
+/* 復盤：心情流向（每日情緒比例 · 河流圖） */
+var MF_ORDER = ['energized', 'calm', 'low', 'anxious'];
+var MF_COLOR = { energized:'#F6D398', calm:'#BAD6C1', low:'#BCD4EA', anxious:'#F0C4CF' };
+var MF_WD = ['日', '一', '二', '三', '四', '五', '六'];
+
+/* 一天的情緒組成：每個詳細情緒算一份；只有舊資料時用 mood 補一格 */
+function mfDayShare(l) {
+  var c = { energized:0, calm:0, low:0, anxious:0 }, t = 0;
+  var dms = Array.isArray(l && l.detailMoods) ? l.detailMoods : [];
+  dms.forEach(function (nm) {
+    var q = emotionQuadOf(nm);
+    if (q && c[q] != null) { c[q]++; t++; }
+  });
+  if (!t) {
+    var lq = normMood(l && l.mood);
+    if (lq && MOODS[lq]) { var qq = MOODS[lq].quad; if (c[qq] != null) { c[qq] = 1; t = 1; } }
   }
-  var total = 0; items.forEach(function (i) { total += i.v; });
-  var half = total / 2, acc = 0, idx = 1;
-  while (idx < items.length - 1) {
-    acc += items[idx - 1].v;
-    if (acc >= half) break;
-    idx++;
-  }
-  var g1 = items.slice(0, idx), g2 = items.slice(idx);
-  var dir = horizontal ? 'row' : 'col';
-  return '<div class="mt-node ' + dir + '" style="flex:' + total + '">' +
-    s2TreemapNodes(g1, !horizontal) + s2TreemapNodes(g2, !horizontal) + '</div>';
+  if (!t) return null;
+  var s = {};
+  MF_ORDER.forEach(function (k) { s[k] = c[k] / t; });
+  return { share:s, total:t };
 }
-async function s2RenderMoodMap(logs) {
+
+/* 逐日鋪格子：週一到「最後一筆紀錄的隔天」，沒紀錄的那天就是 0——河會收窄成尖 */
+function mfSeries(logs, monday, sunday) {
+  var map = {}, recs = [];
+  (logs || []).forEach(function (l) { if (l && l.date) map[l.date] = l; });
+  Object.keys(map).sort().forEach(function (d) { if (mfDayShare(map[d])) recs.push(d); });
+  if (!recs.length) return [];
+  var first = parseDate(recs[0]), last = parseDate(recs[recs.length - 1]);
+  var cap = sunday ? new Date(sunday.getTime()) : last;
+  var td = parseDate(todayStr());
+  if (cap > td) cap = td;                       /* 未來的那幾天不畫，免得右邊空一大段 */
+  var start = addDays(first, -1);               /* 前面留一格空白，河才有起點 */
+  if (monday && start < monday) start = monday;  /* 但不跨出這一週 */
+  if (start > last) start = first;
+  var end = addDays(last, 1);                   /* 收尾多留一格，河才會自然收尖 */
+  if (end > cap) end = cap;                     /* 但不跨出這一週，也不畫到明天 */
+  if (end < last) end = last;
+  if (recs.length === 1) {                      /* 只有一天：拉成平的帶狀，不要一根孤零零的尖 */
+    var o1 = mfDayShare(map[recs[0]]), s1 = {};
+    MF_ORDER.forEach(function (k) { s1[k] = o1.share[k]; });
+    return [{ date:recs[0], share:s1, total:o1.total }];
+  }
+  var out = [];
+  for (var d = start; d <= end; d = addDays(d, 1)) {
+    var ds = dateStr(d), o = mfDayShare(map[ds]), s = {};
+    MF_ORDER.forEach(function (k) { s[k] = o ? o.share[k] : 0; });
+    out.push({ date:ds, share:s, total:o ? o.total : 0 });
+  }
+  return out;
+}
+
+/* 節點取樣：單調三次 Hermite（PCHIP）——切線連續、極值處切線歸零，
+   所以只會平順地「著陸」，不會在平台前後鼓一個包（那看起來就像折角） */
+function mfPchip(vals, xs, step) {
+  var n = vals.length, out = [];
+  if (n === 1) return [[xs[0], vals[0]]];
+  var h = [], d = [], m = [];
+  for (var i = 0; i < n - 1; i++) { h[i] = xs[i + 1] - xs[i]; d[i] = (vals[i + 1] - vals[i]) / h[i]; }
+  m[0] = d[0]; m[n - 1] = d[n - 2];
+  for (var i = 1; i < n - 1; i++) {
+    if (d[i - 1] * d[i] <= 0) { m[i] = 0; continue; }
+    var w1 = 2 * h[i] + h[i - 1], w2 = h[i] + 2 * h[i - 1];
+    m[i] = (w1 + w2) / (w1 / d[i - 1] + w2 / d[i]);
+  }
+  for (var i = 0; i < n - 1; i++) {
+    var hh = h[i], k = Math.max(2, Math.round(hh / step));
+    for (var s = 0; s < k; s++) {
+      var t = s / k, t2 = t * t, t3 = t2 * t;
+      out.push([xs[i] + hh * t,
+        (2 * t3 - 3 * t2 + 1) * vals[i] + (t3 - 2 * t2 + t) * hh * m[i] +
+        (-2 * t3 + 3 * t2) * vals[i + 1] + (t3 - t2) * hh * m[i + 1]]);
+    }
+  }
+  out.push([xs[n - 1], vals[n - 1]]);
+  return out;
+}
+
+/* 取樣點 → 三次貝茲：每段左右控制點共用，接縫沒有折角（比密集折線更像一條河） */
+function mfPath(pts) {
+  if (!pts.length) return '';
+  var d = 'M' + pts[0][0].toFixed(1) + ' ' + pts[0][1].toFixed(1);
+  for (var i = 0; i < pts.length - 1; i++) {
+    var p0 = pts[i > 0 ? i - 1 : i], p1 = pts[i], p2 = pts[i + 1], p3 = pts[i + 2 < pts.length ? i + 2 : i + 1];
+    d += 'C' + (p1[0] + (p2[0] - p0[0]) / 6).toFixed(1) + ' ' + (p1[1] + (p2[1] - p0[1]) / 6).toFixed(1) + ' ' +
+      (p2[0] - (p3[0] - p1[0]) / 6).toFixed(1) + ' ' + (p2[1] - (p3[1] - p1[1]) / 6).toFixed(1) + ' ' +
+      p2[0].toFixed(1) + ' ' + p2[1].toFixed(1);
+  }
+  return d;
+}
+
+function mfSVG(list, W) {
+  var solo = list.length === 1;
+  var nd = solo ? [list[0], list[0]] : list;   /* 只有一天：拉成平的帶狀 */
+  var n = nd.length;
+  var PL = 18, PR = 18, PT = 10, PB = 68;
+  var xs = nd.map(function (_, i) { return PL + (W - PL - PR) * i / (n - 1); });
+  var maxT = 1;
+  nd.forEach(function (d) { if (d.total > maxT) maxT = d.total; });
+
+  /* 一個情緒＝固定厚度（不跟著這週最多幾個縮放）：記 1 個就是一絲，記 4 個才有 4 倍寬 */
+  var unit = Math.max(20, Math.round(W * 0.085));
+  if (maxT > 5) unit = Math.max(16, Math.round(unit * 5 / maxT));   /* 極端多筆時整體縮一點，不讓卡片爆掉 */
+  var H1 = Math.round(unit * (maxT + 1.6));                          /* 上方留給更寬的河，下方也留白 */
+  var H = H1 + PB, mid = PT + H1 / 2;
+
+  /* 三條線都先取樣成平滑曲線：厚度、四種情緒各自的比例 */
+  var tS = mfPchip(nd.map(function (d) { return d.total * unit; }), xs, 9);
+  var sS = MF_ORDER.map(function (k) {
+    return mfPchip(nd.map(function (d) { return d.share[k]; }), xs, 9);
+  });
+
+  /* 每個取樣點：比例歸一化再累加，所以四條邊界一定由 0 走到 1、不會互穿，接縫也還是連續的 */
+  var rows = tS.map(function (p, i) {
+    var T = Math.max(0, Math.min(H1, p[1])), top = mid - T / 2, cum = 0, ys = [top];
+    var ss = MF_ORDER.map(function (_, j) { return Math.max(0, sS[j][i][1]); });
+    var sum = ss.reduce(function (a, b) { return a + b; }, 0);
+    for (var j = 0; j < MF_ORDER.length; j++) {
+      cum += sum > 0 ? ss[j] / sum : 0;
+      ys.push(top + T * cum);
+    }
+    ys[MF_ORDER.length] = top + T;
+    return { x:p[0], ys:ys };
+  });
+  /* 夾 0 之後偶爾會留下一點轉角：對每條邊界做兩次輕度平滑（只動 2–3px），弧就順了 */
+  for (var pass = 0; pass < 2; pass++) {
+    var prev = rows.map(function (r) { return r.ys.slice(); });
+    for (var i = 1; i < rows.length - 1; i++) {
+      for (var j = 0; j <= MF_ORDER.length; j++) {
+        rows[i].ys[j] = (prev[i - 1][j] + 2 * prev[i][j] + prev[i + 1][j]) / 4;
+      }
+    }
+  }
+
+  var g = '';
+  MF_ORDER.forEach(function (k, j) {
+    var has = nd.some(function (d) { return d.share[k] > 0; });
+    if (!has) return;
+    var top = rows.map(function (r) { return [r.x, r.ys[j]]; });
+    var bot = rows.map(function (r) { return [r.x, r.ys[j + 1]]; }).reverse();
+    g += '<path d="' + mfPath(top) + mfPath(bot).replace(/^M/, 'L') + 'Z" fill="' + MF_COLOR[k] + '"/>';
+  });
+
+  nd.forEach(function (d, i) {
+    if (solo && i) return;
+    var x = solo ? W / 2 : xs[i];
+    var dt = parseDate(d.date);
+    var on = d.total > 0;
+    g += '<line x1="' + x.toFixed(1) + '" y1="' + (PT + H1 + 7) + '" x2="' + x.toFixed(1) + '" y2="' + (PT + H1 + 12) +
+      '" stroke="rgba(58,53,71,.15)" stroke-width="1"/>' +
+      '<text x="' + x.toFixed(1) + '" y="' + (H - 21) + '" text-anchor="middle" font-size="9.5" font-weight="900" fill="' +
+      (on ? '#6F6880' : '#BDB7C6') + '">週' + MF_WD[dt.getDay()] + '</text>' +
+      '<text x="' + x.toFixed(1) + '" y="' + (H - 9) + '" text-anchor="middle" font-size="8.5" font-weight="800" fill="' +
+      (on ? '#B3ADBD' : '#CFCAD6') + '">' + mdShort(d.date) + '</text>';
+  });
+
+  return '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="這週每天的心情組成">' + g + '</svg>';
+}
+
+async function s2RenderMoodMap(logs, monday, sunday) {
   var host = document.getElementById('s2MoodMap');
   if (!host) return;
-  var qcnt = { calm:0, energized:0, low:0, anxious:0 };
-  (logs || []).forEach(function (l) {
-    var dms = (l && l.detailMoods) || [];
-    var seen = {};   /* 同一天同一維度只算一次，維持「天」的意義 */
-    if (!dms.length) {
-      /* 舊資料只有 4 象限的 mood，也該算進地圖 */
-      var lq = normMood(l && l.mood);
-      if (lq) { var qq = MOODS[lq].quad; qcnt[qq] += 1; return; }
-    }
-    dms.forEach(function (nm) {
-      var q = emotionQuadOf(nm);
-      if (q && qcnt[q] != null && !seen[q]) { qcnt[q] += 1; seen[q] = 1; }
-    });
-  });
-  var days = qcnt.calm + qcnt.energized + qcnt.low + qcnt.anxious;
-  if (!days) {
-    host.innerHTML = '<div class="rv-sub" style="margin:2px 0 0">這週還沒記下情緒。到「記錄」頁的「詳細情緒」選幾個，回頭就能看見自己的起伏。</div>';
+  var cnt = document.getElementById('mfCount');
+  var days = mfSeries(logs, monday, sunday);
+  var recs = days.filter(function (d) { return d.total > 0; });
+  if (!recs.length) {
+    if (cnt) cnt.textContent = '';
+    host.innerHTML = '<div class="mf-empty">這週還沒記下情緒。到「記錄」頁選幾個詳細情緒，這裡就會長出一條河。</div>';
     return;
   }
-  var items = QUAD_ORDER.filter(function (q) { return qcnt[q] > 0; })
-    .map(function (q) { return { k:q, v:qcnt[q] }; })
-    .sort(function (a, b) { return b.v - a.v; });
-  /* 並列時不硬選一個「最多」，改成平均的描述 */
-  var note = (items.length > 1 && items[0].v === items[1].v)
-    ? '這週的心情很平均，沒有哪一種特別多。起起伏伏都正常，不用每天都活力滿滿。'
-    : MT_NOTE[items[0].k];
-  host.innerHTML = '<div class="moodtree' + (items.length === 1 ? ' one' : '') + '">' +
-    s2TreemapNodes(items, true) + '</div><div class="mood-ins">' + note + '</div>';
-  var ts = host.querySelectorAll('.mt-tile');
-  for (var i = 0; i < ts.length; i++) ts[i].style.setProperty('--i', i);
+  var tot = { energized:0, calm:0, low:0, anxious:0 }, all = 0;
+  recs.forEach(function (d) {
+    MF_ORDER.forEach(function (k) { tot[k] += d.share[k] * d.total; });
+    all += d.total;
+  });
+  if (cnt) cnt.textContent = recs.length + ' 天 · ' + all + ' 個情緒';
+
+  var W = Math.max(236, Math.round(host.clientWidth || 288));
+  /* 百分比四捨五入後補回 100，避免出現 102% */
+  var pct = MF_ORDER.map(function (k) { return all ? Math.round(tot[k] / all * 100) : 0; });
+  var sum = pct.reduce(function (a, b) { return a + b; }, 0);
+  /* 多退少補：從最大的開始減，並列時輪流，讓相同比例保持相同數字 */
+  while (sum > 100) {
+    var bi = 0;
+    pct.forEach(function (v, i) { if (v > pct[bi]) bi = i; });
+    pct[bi]--; sum--;
+  }
+  while (sum < 100) {
+    var ai = -1, best = -1e9;
+    pct.forEach(function (v, i) {
+      if (tot[MF_ORDER[i]] <= 0) return;          /* 沒出現的顏色不加 % */
+      var d = v - tot[MF_ORDER[i]] / all * 100;
+      if (d > best) { best = d; ai = i; }
+    });
+    if (ai < 0) break;
+    pct[ai]++; sum++;
+  }
+  var leg = MF_ORDER.map(function (k, i) {
+    var on = pct[i] > 0;
+    return '<span' + (on ? '' : ' style="opacity:.5"') + '><i style="background:' + MF_COLOR[k] + '"></i>' +
+      QUADRANTS[k].short + '<em style="font-style:normal;color:#B3ADBD;font-weight:800">' + pct[i] + '%</em></span>';
+  }).join('');
+
+  host.innerHTML = '<div class="mf-chart">' + mfSVG(days, W) + '</div><div class="mf-leg">' + leg + '</div>';
 }
 
 async function s2RenderReviewExtras(logs, records, days, monday) {
@@ -12792,8 +13152,6 @@ async function s2ToggleStep(id, idx, bitemEl, scopeEl) {
     if (!f) return;
     var bar = f.querySelector('.bprog i');
     if (bar) bar.style.width = (total ? Math.round(doneN / total * 100) : 0) + '%';
-    var badge = f.querySelector('.step-n');
-    if (badge) badge.textContent = doneN + '/' + total + (badge.classList.contains('step-chip') ? ' 步' : '');
     var hint = f.querySelector('.bhint');
     if (hint) hint.textContent = doneN < total ? '完成步驟後，即可完成此卡' : '步驟都完成了，回正面按「做」開始吧';
     // 同步堆疊縮圖的勾選態
@@ -13130,14 +13488,12 @@ function onC2TouchStart(e) {
   /* 背面步驟卡：走另一套手勢（長按甩出 / 左右切換） */
   if (e.target.closest('.c2stepview')) { c2StepTouchStart(e); return; }
   /* 按鈕與膠囊不參與拖拽，避免點擊被長按吃掉 */
-  if (e.target.closest('.c2btn, .step-chip, .draft-pil, .pc-spread-btn')) return;
+  if (e.target.closest('.c2btn, .ci-draft, .ci-sleep, .pc-spread-btn')) return;
   var card = e.target.closest('#cardGrid .c2card');
   if (!card) return;
   if (c2FlippedEl && c2FlippedEl !== card) c2HideStepView(c2FlippedEl);
   var main = card.querySelector('.c2main');
-  var chip = card.querySelector('.step-chip');
-  var mt = chip && chip.textContent.match(/(\d+)\s*\/\s*(\d+)/);
-  var stepCount = mt ? parseInt(mt[2], 10) : 0;
+  var stepCount = parseInt(card.getAttribute('data-steps'), 10) || 0;
   c2Swipe = { card: card, main: main, x0: t.clientX, y0: t.clientY, dx: 0, dy: 0,
               swiping: false, long: false, wasOpen: card === c2FlippedEl, total: stepCount, longTimer: 0 };
   clearTimeout(c2C2LongTimer);
