@@ -71,7 +71,7 @@ body { font-family:'Nunito',system-ui,sans-serif; background:var(--bg); color:va
 .hd-main { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-top:14px; }
 .hd-txt h2 { font-size:21px; font-weight:900; line-height:1.2; letter-spacing:-.01em; white-space:nowrap; }
 .hd-txt .sub { font-size:13px; font-weight:700; opacity:.74; margin-top:4px; }
-.hd-meta { font-size:11px; font-weight:700; opacity:.6; margin-top:4px; line-height:1.4; }
+.hd-meta { font-size:11px; font-weight:700; opacity:.6; margin-top:4px; line-height:1.4; word-break:keep-all; }
 
 /* 能量環小卡 */
 .ering { background:#fff; border-radius:18px; padding:8px 10px; display:flex; align-items:center; gap:7px; box-shadow:0 14px 30px -12px rgba(30,34,70,.45); flex:0 0 auto; position:relative; }
@@ -97,13 +97,6 @@ body { font-family:'Nunito',system-ui,sans-serif; background:var(--bg); color:va
 .circ { width:36px; height:36px; border-radius:50%; border:none; background:var(--soft); color:var(--ink); display:flex; align-items:center; justify-content:center; flex:0 0 auto; cursor:pointer; }
 .circ svg { width:16px; height:16px; }
 
-/* ---------- 區塊標題列 ---------- */
-.lbl-row { display:flex; align-items:center; justify-content:space-between; }
-.lbl-row .l { font-size:15px; font-weight:900; color:var(--ink); }
-.lbl-row .r { font-size:11.5px; font-weight:800; color:var(--primary); display:flex; align-items:center; gap:4px; cursor:pointer; background:none; border:none; }
-.lbl-row .r svg { width:12px; height:12px; }
-.lbl-row .r-static { color:var(--muted); cursor:default; }
-
 /* ---------- 抽卡大卡 A ---------- */
 .draw3 { background:var(--card); border-radius:24px; box-shadow:var(--sh); padding:16px; }
 .draw3 .head { display:flex; align-items:center; gap:12px; }
@@ -118,19 +111,26 @@ body { font-family:'Nunito',system-ui,sans-serif; background:var(--bg); color:va
 .draw3 .split { flex:1; border:1.5px solid var(--bd); background:#fff; border-radius:14px; padding:11px; color:var(--muted); font-size:13px; font-weight:800; font-family:inherit; display:flex; align-items:center; justify-content:center; gap:6px; cursor:pointer; }
 .draw3 .split svg { width:13px; height:13px; }
 
-/* ---------- 快速記錄三格 ---------- */
-.quick { display:flex; gap:9px; }
-.q { flex:1; background:var(--card); border-radius:15px; box-shadow:var(--sh); padding:12px 4px; text-align:center; cursor:pointer; }
-.q svg { width:17px; height:17px; color:var(--primary); }
-.q .v { font-size:14px; font-weight:900; color:var(--ink); margin-top:4px; }
-.q .l { font-size:9.5px; font-weight:800; color:var(--muted); margin-top:1px; }
+/* ---------- 快速記錄三格：標籤在上、數字是主角，無圖標 ---------- */
+.quick { display:grid; grid-template-columns:repeat(3,1fr); background:var(--card); border-radius:16px; box-shadow:var(--sh); padding:2px 0; }
+.q { position:relative; border:none; background:none; font-family:inherit; padding:13px 4px 12px;
+  display:flex; flex-direction:column; align-items:center; gap:4px; cursor:pointer; -webkit-tap-highlight-color:transparent; }
+.q + .q::before { content:''; position:absolute; left:0; top:16px; bottom:16px; width:1px; background:var(--bd); }
+.q:active { background:rgba(111,102,210,.045); }
+.q .l { font-size:10.5px; font-weight:800; color:var(--muted); line-height:1; letter-spacing:.02em; }
+.q .v { font-size:17px; font-weight:900; color:var(--ink); line-height:1.1; font-variant-numeric:tabular-nums; letter-spacing:-.01em; }
+.q .v .u { font-size:10px; font-weight:800; color:#A9A4B6; margin-left:2px; letter-spacing:0; }
+.q .v.is-empty { font-weight:800; color:#B9B4C9; }
+
+/* ---------- 抽卡下方的兩行參數：細線分隔、無卡片、無圖標 ---------- */
+.home-rows { border-top:1px solid var(--bd); margin-top:-2px; }
 
 /* ---------- 橫向週曆（無白盒，浮在面板底色上） ---------- */
 .wk-head { display:flex; align-items:center; justify-content:space-between; }
 .wk-month { font-size:10.5px; font-weight:800; color:var(--muted); letter-spacing:.3px; }
 .wk-month b { font-size:11px; font-weight:900; color:var(--ink); letter-spacing:0; }
 .wk-month small { font-size:9.5px; font-weight:800; color:#B0B2C8; margin-left:4px; }
-.wk-nav { display:flex; gap:1px; }
+.wk-navs { display:flex; gap:1px; }
 .wk-nb { width:24px; height:24px; border-radius:50%; border:none; background:transparent; color:#B0B2C8; display:grid; place-items:center; cursor:pointer; padding:0; }
 .wk-nb svg { width:13px; height:13px; }
 .wk-nb:active { background:var(--soft); color:var(--primary); }
@@ -817,15 +817,6 @@ body { font-family:'Nunito',system-ui,sans-serif; background:var(--bg); color:va
 .btn-big { font-size:14px; padding:13px; }
 .btn.save2 { background:var(--accent); color:var(--accent-ink); box-shadow:none; }
 
-/* ---------- 主題卡（本月主題 / 本週重點，各一張） ---------- */
-.tcard { background:var(--card); border-radius:18px; box-shadow:var(--sh); padding:12px 14px; display:flex; align-items:center; gap:12px; cursor:pointer; text-align:left; border:none; width:100%; font-family:inherit; }
-.tcard .ic-circle { width:38px; height:38px; border-radius:14px; }
-.tcard .tx { flex:1; min-width:0; }
-.tcard .tk { font-size:10.5px; font-weight:800; color:var(--muted); letter-spacing:.02em; }
-.tcard .tv { font-size:14.5px; font-weight:900; color:var(--ink); margin-top:2px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
-.tcard .tv.unset { color:var(--muted); font-weight:700; }
-.tcard .te { width:32px; height:32px; border-radius:11px; border:1.5px solid var(--bd); background:#fff; color:var(--muted); display:grid; place-items:center; flex:0 0 auto; }
-.tcard .te svg { width:14px; height:14px; }
 #energyDots { display:none; }
 
 /* ---------- 空狀態 ---------- */
@@ -1123,12 +1114,6 @@ body { font-family:'Nunito',system-ui,sans-serif; background:var(--bg); color:va
 .dcard .dc-go svg { width:14px; height:14px; }
 
 /* ---------- 主題卡並排 ---------- */
-#themeStrip.duo { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
-#themeStrip.duo .tcard { flex-direction:column; align-items:flex-start; gap:5px; padding:11px 12px; border-radius:16px; }
-#themeStrip.duo .tcard .ic-circle { width:30px; height:30px; border-radius:11px; }
-#themeStrip.duo .tcard .ic-circle svg { width:15px; height:15px; }
-#themeStrip.duo .tcard .tv { font-size:12.5px; margin-top:0; }
-#themeStrip.duo .tcard .te { display:none; }
 
 /* ---------- 抽卡卡左上角截止小旗（不顯示日期，保持輕鬆） ---------- */
 .dc-dl { position:absolute; top:9px; left:9px; z-index:3; width:22px; height:22px; border-radius:50%; background:rgba(255,255,255,.8); display:grid; place-items:center; color:var(--muted); box-shadow:0 4px 10px -6px rgba(70,60,140,.4); }
@@ -1225,19 +1210,17 @@ body { font-family:'Nunito',system-ui,sans-serif; background:var(--bg); color:va
   margin-left:auto; margin-right:6px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:42%; }
 
 /* ---------- P72：我需要休息（7 Types of Rest） ---------- */
-.rest-entry { display:flex; align-items:center; gap:10px; width:100%; margin-top:2px; padding:9px 11px;
-  border:1px solid #EAE8F5; border-radius:16px; background:var(--card); color:var(--ink);
-  font-family:inherit; text-align:left; cursor:pointer; box-shadow:var(--sh);
-  transition:transform .16s ease,background .16s ease,border-color .16s ease; }
-.rest-entry:active { transform:scale(.985); background:#FCFBFF; border-color:#DEDCF0; }
-.re-ic { width:32px; height:32px; border-radius:11px; background:var(--soft); color:var(--primary);
-  display:grid; place-items:center; flex:0 0 auto; }
-.re-ic svg { width:16px; height:16px; }
+.rest-entry { display:flex; align-items:center; gap:9px; width:100%; padding:12px 6px;
+  border:none; border-radius:0; background:transparent; color:var(--ink);
+  font-family:inherit; text-align:left; cursor:pointer; box-shadow:none; -webkit-tap-highlight-color:transparent; }
+.rest-entry:active { opacity:.6; }
+.re-ic { color:#8FA38F; display:grid; place-items:center; flex:0 0 auto; margin-top:-1px; }
+.re-ic svg { width:15px; height:15px; }
 .re-tx { display:flex; flex-direction:column; gap:2px; min-width:0; }
-.re-tx b { font-size:13px; font-weight:900; letter-spacing:.01em; line-height:1.25; }
-.re-tx small { font-size:10.5px; font-weight:700; color:var(--muted); line-height:1.3; }
-.re-go { margin-left:auto; color:var(--tab-ink); display:grid; place-items:center; flex:0 0 auto; }
-.re-go svg { width:15px; height:15px; }
+.re-tx b { font-size:12.5px; font-weight:900; letter-spacing:.01em; line-height:1.2; }
+.re-tx small { font-size:10px; font-weight:700; color:var(--muted); line-height:1.3; }
+.re-go { margin-left:auto; color:#C6C1D3; display:grid; place-items:center; flex:0 0 auto; }
+.re-go svg { width:14px; height:14px; }
 
 /* 彈窗：選一個最累的地方 */
 .rest-lead { font-size:11.5px; font-weight:700; color:var(--muted); line-height:1.6; margin:-4px 0 12px; }
@@ -2412,15 +2395,31 @@ body.c2-dragmode .tabbar{pointer-events:none}
 .wp-item.dim{opacity:.25}
 .wheel-highlight.wp-hl{left:7px;right:7px;height:48px}
 
-/* ============ P57：抽卡入口 ============ */
-.de-btn{width:100%;display:flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--bd);border-radius:18px;padding:15px 17px;cursor:pointer;font-family:inherit;text-align:left;box-shadow:var(--sh);transition:transform .16s ease}
-.de-btn:active{transform:scale(.985)}
-.de-l{display:flex;flex-direction:column;gap:3px;min-width:0}
-.de-t{font-size:15px;font-weight:900;color:var(--ink);letter-spacing:.01em}
-.de-s{font-size:10.5px;font-weight:700;color:var(--muted)}
-.de-go{margin-left:auto;width:34px;height:34px;border-radius:12px;background:var(--soft);color:var(--primary);display:grid;place-items:center;flex:0 0 auto}
-.de-go svg{width:17px;height:17px}
-.de-empty{background:#fff;border:1px dashed var(--bd);border-radius:16px;padding:18px;font-size:12px;font-weight:700;color:var(--muted);line-height:1.7;text-align:center}
+/* ============ 首頁抽卡：一張卡＝文字 ＋ 右側參數面板（全頁唯一主角） ============ */
+#drawEntry { margin-top:1px; }
+.drawE { display:grid; grid-template-columns:minmax(0,1fr) 128px; background:var(--card); border-radius:18px;
+  box-shadow:var(--sh); overflow:hidden; cursor:pointer; -webkit-tap-highlight-color:transparent;
+  transition:transform .14s ease; }
+.drawE:active { transform:scale(.992); }
+.drawE:focus-visible { outline:2px solid var(--primary); outline-offset:2px; }
+.drawE .lft { padding:15px 14px; display:flex; flex-direction:column; justify-content:center; min-width:0; }
+.drawE .dt { display:flex; align-items:center; gap:8px; min-width:0; }
+.drawE .dt b { font-size:21px; font-weight:900; line-height:1.2; letter-spacing:-.01em; white-space:nowrap; }
+.drawE .dt svg { width:22px; height:22px; flex:0 0 auto; color:#E6A11E; stroke-width:2.1; margin-top:2px; }
+.drawE .dm { margin-top:7px; font-size:10.5px; font-weight:800; color:var(--muted); line-height:1.35;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis; font-variant-numeric:tabular-nums; }
+.drawE .panel { background:var(--soft); padding:11px 11px 11px 12px; display:flex; flex-direction:column;
+  justify-content:center; gap:9px; }
+.prow { display:block; width:100%; min-width:0; padding:2px 0; border:none; background:none;
+  font-family:inherit; text-align:left; cursor:pointer; -webkit-tap-highlight-color:transparent; }
+.prow:active { opacity:.5; }
+.prow:focus-visible { outline:2px solid var(--primary); outline-offset:2px; border-radius:4px; }
+.prow .pk { display:flex; align-items:center; gap:4px; font-size:9px; font-weight:900; color:#8A8DC4;
+  letter-spacing:.03em; line-height:1.2; }
+.prow .pk svg { width:9px; height:9px; margin-left:auto; color:#A9ABDA; flex:0 0 auto; }
+.prow .pv { display:block; margin-top:3px; font-size:11.5px; font-weight:900; color:#4E4A66; line-height:1.35;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.prow .pv.unset { font-weight:800; color:#A7A4BE; }
 /* 卡庫：休眠 */
 .c2corner .ci-sleep{width:26px;height:26px;border:0;background:transparent;color:#8E88A6;
   display:grid;place-items:center;border-radius:7px;padding:0}
@@ -2472,13 +2471,6 @@ body.c2-dragmode .tabbar{pointer-events:none}
 .de-up .tt-tag{background:#FFF3D6;color:#9A7327;border-color:#F0D9A8;margin:0 2px;padding:0 6px}
 .de-up .tt-up{color:#C08A2E;margin-left:3px}
 .de-up .tt-title{color:#8B7B57}
-/* 抽卡入口下方的主題提示條：蜜糖黃底＋深字，和「本月主題」呼應 */
-.de-note{display:flex;align-items:center;flex-wrap:wrap;gap:5px;margin-top:8px;padding:8px 11px;
-  border-radius:12px;background:#FFFBF0;border:1px solid #F3E7C9;
-  font-size:10.5px;font-weight:800;color:#8B7B57;line-height:1.5}
-.de-note .tt-tag{background:#F6E7BF;color:#8A6420;border-color:#EBD9A6;margin:0;padding:1px 7px;font-size:10px}
-.de-note .tt-up{color:#B5822A;margin-left:2px}
-.de-note .tt-title{color:#8B7B57}
 
 /* ---------- 稱號（Identity Titles）：復盤頁頂部，四枚並列 ---------- */
 .tn-card{background:linear-gradient(180deg,#FFFDF8 0%,#FBFAF6 100%);border:1px solid var(--bd);
@@ -2744,25 +2736,25 @@ body.c2-dragmode .tabbar{pointer-events:none}
       </div>
     </div>
     <div class="body">
-      <div class="lbl-row"><span class="l">快速記錄</span><span class="r-static">今天</span></div>
       <div class="quick">
-        <div class="q" id="qSleep"><i data-lucide="moon"></i><div class="v" id="qSleepV">—</div><div class="l">睡眠</div></div>
-        <div class="q" id="qWater"><i data-lucide="droplets"></i><div class="v" id="qWaterV">0</div><div class="l">喝水</div></div>
-        <div class="q" id="qBowel"><i data-lucide="check"></i><div class="v" id="qBowelV">0</div><div class="l">排便</div></div>
+        <button type="button" class="q" id="qSleep"><span class="l">睡眠</span><span class="v is-empty" id="qSleepV">–</span></button>
+        <button type="button" class="q" id="qWater"><span class="l">喝水</span><span class="v" id="qWaterV">0<i class="u">杯</i></span></button>
+        <button type="button" class="q" id="qBowel"><span class="l">排便</span><span class="v is-empty" id="qBowelV">–</span></button>
       </div>
 
-      <div id="themeStrip" class="duo"></div>
-
       <div id="drawEntry"></div>
-      <button type="button" class="rest-entry" id="restBtn" aria-label="我需要休息">
-        <span class="re-ic"><i data-lucide="bed"></i></span>
-        <span class="re-tx"><b>我需要休息</b><small>不是躺著，是換一種狀態 · 5 分鐘</small></span>
-        <span class="re-go"><i data-lucide="chevron-right"></i></span>
-      </button>
+
+      <div class="home-rows">
+        <button type="button" class="rest-entry" id="restBtn" aria-label="我需要休息">
+          <span class="re-ic"><i data-lucide="bed"></i></span>
+          <span class="re-tx"><b>我需要休息</b><small>不是躺著，是換一種狀態 · 1–5 分鐘</small></span>
+          <span class="re-go"><i data-lucide="chevron-right"></i></span>
+        </button>
+      </div>
 
       <div class="wk-head">
         <div class="wk-month" id="wkMonth"></div>
-        <div class="wk-nav">
+        <div class="wk-navs">
           <button class="wk-nb" id="wkPrev" type="button" aria-label="上一週"><i data-lucide="chevron-left"></i></button>
           <button class="wk-nb" id="wkNext" type="button" aria-label="下一週"><i data-lucide="chevron-right"></i></button>
         </div>
@@ -4970,10 +4962,10 @@ async function renderEnergyMeta() {
   const yest = dateStr(addDays(parseDate(getLogicalDate()), -1));
   const log = await ldb.dailyLogs.get(yest);
   const parts = [];
-  if (log && slLogMin(log) != null) parts.push('昨晚睡 ' + slDur(slLogMin(log)));
-  else parts.push('昨晚睡眠未記錄');
+  if (log && slLogMin(log) != null) parts.push('昨晚睡 ' + slDurShort(slLogMin(log)));
+  else parts.push('睡眠未記');
   const cm = await cycleModel();
-  parts.push(cm.last ? cycleStatusText(cm, getLogicalDate()) : '未設定經期');
+  parts.push(cm.last ? cycleStatusText(cm, getLogicalDate()) : '經期未設定');
   $('#energyMeta').textContent = parts.join(' · ');
 }
 
@@ -4994,26 +4986,15 @@ function showEnergyDelta(text, color) {
   el._t = setTimeout(() => el.classList.remove('show'), 2000);
 }
 
-/* ---------------- 主題月/週（各一張卡） ---------------- */
-function themeCard(kind, label, icon, ci, value) {
+/* ---------------- 本月主題 / 本週重點：抽卡卡內的參數面板 ---------------- */
+function themeRow(kind, label, value) {
   const unset = !value;
-  return '<button type="button" class="tcard" data-theme="' + kind + '">' +
-    '<span class="ic-circle ' + ci + '"><i data-lucide="' + icon + '"></i></span>' +
-    '<span class="tx"><span class="tk">' + label + '</span>' +
-    '<span class="tv' + (unset ? ' unset' : '') + '">' + (unset ? '未設定，點此設定' : esc(value)) + '</span></span>' +
-    '<span class="te"><i data-lucide="pencil"></i></span>' +
+  return '<button type="button" class="prow" data-open="' + kind + '">' +
+    '<span class="pk">' + label + '<i data-lucide="pencil"></i></span>' +
+    '<span class="pv' + (unset ? ' unset' : '') + '">' + (unset ? '未設定' : esc(value)) + '</span>' +
     '</button>';
 }
-async function renderThemeStrip() {
-  const m = await getSetting('themeMonth', '');
-  const w = await getSetting('themeWeek', '');
-  $('#themeStrip').innerHTML =
-    themeCard('month', '本月主題', 'calendar', 'c-butter', m) +
-    themeCard('week', '本週重點', 'sparkles', 'c-violet', w);
-  $$('#themeStrip [data-theme]').forEach(t => t.addEventListener('click', () => {
-    openSheet(t.dataset.theme === 'week' ? 'week' : 'month');
-  }));
-}
+async function renderThemeStrip() { return renderDrawEntry(); }
 
 /* ---------------- 抽卡 ---------------- */
 function typeCi(type) {
@@ -5069,7 +5050,7 @@ function themeHitOf(c) {
   for (var i = 0; i < ts.length; i++) if (monthThemeTags.indexOf(ts[i]) >= 0) return true;
   return false;
 }
-function themeUpHtml() {
+function themeUpHtml(bare) {
   if (!monthThemeTags.length) return '';
   var hit = false;
   for (var i = 0; i < drawPoolCache.length; i++) {
@@ -5079,9 +5060,9 @@ function themeUpHtml() {
   var title = monthThemeTitle
     ? '本月主題：' + esc(monthThemeTitle) + '　'
     : '本月主題標籤　';
-  return '<span class="tt-title">' + title + '</span>' +
+  return (bare ? '' : '<span class="tt-title">' + title + '</span>') +
     monthThemeTags.map(function (t) { return '<span class="tt-tag">' + esc(t) + '</span>'; }).join('') +
-    '<span class="tt-up">概率 UP！</span>';
+    '<span class="tt-up">' + (bare ? '出現率 UP' : '概率 UP！') + '</span>';
 }
 async function drawCards() {
   let list = [];
@@ -5096,88 +5077,130 @@ async function drawCards() {
   state.drawn = [];
   renderDrawEntry();
 }
-function renderDrawEntry() {
+function mountDrawCard(el, onTap) {
+  if (window.lucide) lucide.createIcons(el);
+  const card = el.querySelector('.drawE');
+  if (!card) return;
+  card.addEventListener('click', onTap);
+  card.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onTap(); }
+  });
+  el.querySelectorAll('.prow').forEach(function (p) {
+    p.addEventListener('click', function (e) {
+      e.stopPropagation();
+      openSheet(p.dataset.open === 'week' ? 'week' : 'month');
+    });
+  });
+}
+async function renderDrawEntry() {
   const el = document.getElementById('drawEntry');
   if (!el) return;
   const n = drawPoolCache.length;
+  let m = '', w = '';
+  try {
+    m = await getSetting('themeMonth', '');
+    w = await getSetting('themeWeek', '');
+  } catch (e) { /* ignore */ }
+  const panel = '<div class="panel">' +
+    themeRow('month', '本月主題', m) +
+    themeRow('week', '本週重點', w) +
+    '</div>';
+
   if (!n) {
-    el.innerHTML = '<div class="de-empty">卡庫裡沒有適合現在能量的卡。去「卡庫」加一張，或把休眠的卡喚醒。</div>';
+    el.innerHTML = '<div class="drawE is-empty" id="deCard" role="button" tabindex="0" aria-label="卡庫是空的，去卡庫加一張">' +
+      '<div class="lft"><div class="dt"><b>還沒有卡</b><i data-lucide="arrow-right"></i></div>' +
+      '<div class="dm">去加一張想做的事</div></div>' + panel + '</div>';
+    mountDrawCard(el, function () { switchTab('cards'); });
     return;
   }
-  var up = themeUpHtml();
-  el.innerHTML = '<button type="button" class="de-btn" id="deBtn">' +
-    '<span class="de-l"><span class="de-t">抽一張卡</span>' +
-    '<span class="de-s">能量 ' + state.energy + ' · 卡池 ' + n + ' 張' + (state.energy <= 3 ? ' · 低能量優先' : '') + '</span>' +
-    '</span>' +
-    '<span class="de-go"><i data-lucide="sparkles"></i></span></button>' +
-    (up ? '<div class="de-note">' + up + '</div>' : '');
-  if (window.lucide) lucide.createIcons(el);
-  const b = document.getElementById('deBtn');
-  if (b) b.addEventListener('click', openTarot);
+
+  var meta = n + ' 張可抽' + (state.energy <= 3 ? ' · 只出輕鬆卡' : '');
+  if (monthThemeTags.length && drawPoolCache.some(themeHitOf)) {
+    meta += ' · 主題「' + monthThemeTags.map(function (t) { return esc(t); }).join('、') + '」加權中';
+  }
+  el.innerHTML = '<div class="drawE" id="deCard" role="button" tabindex="0" aria-label="抽一張卡，' + n + ' 張可抽">' +
+    '<div class="lft"><div class="dt"><b>抽一張卡</b><i data-lucide="arrow-right"></i></div>' +
+    '<div class="dm">' + meta + '</div></div>' + panel + '</div>';
+  mountDrawCard(el, openTarot);
 }
 /* ---------------- P72：我需要休息（7 Types of Rest） ----------------
-   無條件的自我關懷：選最累的地方 → 隨機一條「相反」的微行動 → 5 分鐘倒數。
+   無條件的自我關懷：選最累的地方 → 隨機一條「相反」的微行動 → 依動作長度倒數（1–5 分鐘）。
    不記錄任務、不給星星、不扣能量，時間到就結束。*/
 const REST_KINDS = [
   { key:'body', ic:'dumbbell', name:'身體累', sub:'久坐 · 僵硬', tone:'sage', from:'繃緊', to:'伸展', items:[
-    { t:'站起來，把手舉到最高', s:'停 10 秒，像剛睡醒的貓，把肩胛骨整個打開。' },
-    { t:'走去倒一杯水', s:'不急，順便繞屋子一圈，讓腿重新醒過來。' },
-    { t:'平躺，讓全身卸力', s:'躺到床上或地板，小腿、肩膀、下巴都不要用力。' },
-    { t:'靠牆站一分鐘', s:'後腦、肩、臀貼牆，把身體暫時交給牆壁。' },
-    { t:'慢慢轉腰十次', s:'像甩掉身上的重物，動作越慢越好。' },
-    { t:'扶著門框伸展胸口', s:'雙手扶門框往前傾，深呼吸三次，把背打開。' }
+    { t:'站起來，慢慢伸三個懶腰', s:'手舉到最高停五秒，讓肋骨一節一節打開。', sec:60 },
+    { t:'走去倒一杯溫水', s:'不急，順便繞一圈，讓腿重新醒過來。', sec:180 },
+    { t:'平躺，讓全身卸力', s:'躺到床上或地板，小腿、肩膀、下巴都不要用力。', sec:300 },
+    { t:'靠牆站一分鐘', s:'後腦、肩、臀貼牆，把身體暫時交給牆壁。', sec:120 },
+    { t:'慢慢轉腰十次', s:'像甩掉身上的重物，動作越慢越好。', sec:60 },
+    { t:'扶著門框伸展胸口', s:'雙手扶門框往前傾，深呼吸三次，把背打開。', sec:180 },
+    { t:'握拳三秒，再瞬間放開', s:'重複三次，把力氣用完，手會自己鬆掉。', sec:60 },
+    { t:'做十個深蹲，再去裝水', s:'不用標準，蹲到哪算哪，回來時心跳剛好。', sec:120 }
   ]},
   { key:'mind', ic:'loader-circle', name:'心理累', sub:'想太多 · 決策', tone:'mauve', from:'運轉', to:'空白', items:[
-    { t:'看著窗外發呆三分鐘', s:'不看手機，讓視線停在最遠的地方。' },
-    { t:'玩一局不用動腦的遊戲', s:'消除或連線都好，輸了也不用重來。' },
-    { t:'把腦中的事全寫下來', s:'寫在紙上，然後揉掉，或先收進抽屜。' },
-    { t:'只數呼吸，數到二十', s:'吸一口、吐一口，只照顧數字，不想別的。' },
-    { t:'寫下接下來唯一的一件事', s:'其餘的先放下，五分鐘後再回來。' },
-    { t:'盯著一個杯子看一分鐘', s:'讓念頭自己飄走，不用趕它。' }
+    { t:'看著窗外發呆三分鐘', s:'不看手機，讓視線停在最遠的地方。', sec:180 },
+    { t:'玩一局不用動腦的遊戲', s:'消除或連線都好，輸了也不用重來。', sec:300 },
+    { t:'把手機翻面蓋在桌上', s:'不是戒斷，只是讓它這五分鐘閉嘴。', sec:300 },
+    { t:'把腦中的事全寫下來', s:'寫在紙上，然後揉掉，或先收進抽屜。', sec:180 },
+    { t:'只數呼吸，數到二十', s:'吸一口、吐一口，只照顧數字，不想別的。', sec:120 },
+    { t:'寫下接下來唯一的一件事', s:'其餘的先放下，五分鐘後再回來。', sec:60 },
+    { t:'盯著一個杯子看一分鐘', s:'讓念頭自己飄走，不用趕它。', sec:60 }
   ]},
   { key:'sense', ic:'eye', name:'感官累', sub:'螢幕 · 噪音', tone:'azure', from:'過載', to:'安靜', items:[
-    { t:'關掉大燈，戴眼罩躺著', s:'讓眼睛完全沒有東西可看。' },
-    { t:'戴耳機聽白噪音', s:'音量只剛好蓋住環境，不用聽出旋律。' },
-    { t:'閉眼用冷水洗個臉', s:'洗完把掌心敷在眼睛上，停 30 秒。' },
-    { t:'看 20 秒很遠的地方', s:'把螢幕推遠一點，讓焦距鬆開。' },
-    { t:'找一個安靜的角落', s:'只聽自己的呼吸，不滑手機。' },
-    { t:'光腳踩一下地板', s:'感受溫度與粗糙，把注意力放回腳底。' }
+    { t:'關掉大燈，戴眼罩躺著', s:'讓眼睛完全沒有東西可看。', sec:300 },
+    { t:'戴耳機聽白噪音', s:'音量只剛好蓋住環境，不用聽出旋律。', sec:300 },
+    { t:'閉眼用冷水洗個臉', s:'洗完把掌心敷在眼睛上，停三十秒。', sec:180 },
+    { t:'搓熱雙手，摀住眼睛', s:'掌心貼著眼皮停十秒，讓熱慢慢滲進去。', sec:60 },
+    { t:'看二十秒很遠的地方', s:'把螢幕推遠一點，讓焦距鬆開。', sec:60 },
+    { t:'找一個安靜的角落', s:'只聽自己的呼吸，不滑手機。', sec:180 },
+    { t:'光腳踩一下地板', s:'感受溫度與粗糙，把注意力放回腳底。', sec:60 },
+    { t:'閉上眼，捂住耳朵十秒', s:'把世界調成靜音，只聽自己的心跳。', sec:60 },
+    { t:'去洗個手，只感受水溫', s:'讓水流過指縫，什麼都不想。', sec:60 }
   ]},
   { key:'social', ic:'users', name:'社交累', sub:'戴面具 · 共情', tone:'slate', from:'輸出', to:'獨處', items:[
-    { t:'這五分鐘不回任何訊息', s:'手機反面放下，讓它暫時不在你眼前。' },
-    { t:'戴上耳機，當作請勿打擾', s:'不用放音樂，也是一種溫柔的界線。' },
-    { t:'去一個沒人經過的地方', s:'樓梯間、陽台都好，站一會兒就回來。' },
-    { t:'允許自己暫時不講話', s:'在心裡說一次：我現在不想講話，是可以的。' },
-    { t:'把別人的情緒還回去', s:'在心裡說：這是他的，不是我的。' },
-    { t:'找個看得到外面卻沒人的位置', s:'坐一下，不用應付任何人的眼神。' }
+    { t:'這五分鐘不回任何訊息', s:'手機反面放下，讓它暫時不在你眼前。', sec:300 },
+    { t:'戴上耳機，當作請勿打擾', s:'不用放音樂，也是一種溫柔的界線。', sec:300 },
+    { t:'這五分鐘不打開任何社群', s:'IG、Threads、FB 都先關掉，世界不會塌。', sec:300 },
+    { t:'去一個沒人經過的地方', s:'樓梯間、陽台都好，站一會兒就回來。', sec:180 },
+    { t:'允許自己暫時不講話', s:'在心裡說一次：我現在不想講話，是可以的。', sec:60 },
+    { t:'把別人的情緒還回去', s:'在心裡說：這是他的，不是我的。', sec:60 },
+    { t:'有人開始講八卦，就慢慢走開', s:'不用表態，也不用留下來聽完。', sec:60 },
+    { t:'找個看得到外面卻沒人的位置', s:'坐一下，不用應付任何人的眼神。', sec:180 }
   ]},
   { key:'feeling', ic:'heart', name:'情緒累', sub:'壓抑 · 內耗', tone:'clay', from:'憋著', to:'釋放', items:[
-    { t:'寫下一句沒說出口的話', s:'打在備忘錄裡就好，不用給任何人看。' },
-    { t:'允許自己哭一下', s:'不用理由，也不用趕快停下來。' },
-    { t:'看一段催淚或爆笑的短片', s:'讓情緒有一個安全的出口。' },
-    { t:'用力捏緊枕頭十秒', s:'再放開，重複三次，把力氣用完。' },
-    { t:'對著枕頭小聲罵一句', s:'罵完深呼吸一次，這件事就到這裡。' },
-    { t:'寫下「我現在感覺…」', s:'後面接什麼都可以，不用給自己答案。' }
+    { t:'用力嘆一口氣，出聲', s:'「唉——」不用憋著，嘆氣是身體在排氣。', sec:60 },
+    { t:'寫下一句沒說出口的話', s:'打在備忘錄裡就好，不用給任何人看。', sec:180 },
+    { t:'允許自己哭一下', s:'不用理由，也不用趕快停下來。', sec:300 },
+    { t:'看一段催淚或爆笑的短片', s:'讓情緒有一個安全的出口。', sec:180 },
+    { t:'用力捏緊枕頭十秒', s:'再放開，重複三次，把力氣用完。', sec:60 },
+    { t:'對著枕頭小聲罵一句', s:'罵完深呼吸一次，這件事就到這裡。', sec:60 },
+    { t:'打開相簿，看一張最喜歡的照片', s:'寵物、家人、某片海都好，看久一點。', sec:60 },
+    { t:'寫下最煩的事，狠狠劃掉', s:'寫大力一點，然後用筆把它塗黑。', sec:180 },
+    { t:'寫下「我現在感覺…」', s:'後面接什麼都可以，不用給自己答案。', sec:180 }
   ]},
   { key:'create', ic:'palette', name:'創意累', sub:'死磕 · 沒靈感', tone:'ochre', from:'死磕', to:'發散', items:[
-    { t:'刷五分鐘無腦搞笑短片', s:'允許自己娛樂，這也算休息。' },
-    { t:'拿紙亂塗鴉', s:'不畫任何具體的東西，手動起來就好。' },
-    { t:'翻幾頁閒書或漫畫', s:'不求記住，看到哪算哪。' },
-    { t:'看別人的作品三分鐘', s:'只欣賞，不急著評價或比較。' },
-    { t:'替日常物品想五種沒用的用途', s:'越荒謬越好，不用可行。' },
-    { t:'換一個位置坐', s:'地板、窗邊、床上，讓視角鬆動。' }
+    { t:'刷五分鐘無腦搞笑短片', s:'允許自己娛樂，這也算休息。', sec:300 },
+    { t:'翻幾頁閒書或漫畫', s:'不求記住，看到哪算哪。', sec:300 },
+    { t:'看別人的作品三分鐘', s:'只欣賞，不急著評價或比較。', sec:180 },
+    { t:'替日常物品想五種沒用的用途', s:'越荒謬越好，不用可行。', sec:180 },
+    { t:'隨機播一首沒聽過的新歌', s:'不切歌，讓它自己走完。', sec:180 },
+    { t:'拿紙亂塗鴉', s:'不畫任何具體的東西，手動起來就好。', sec:60 },
+    { t:'換一個位置坐', s:'地板、窗邊、床上，讓視角鬆動。', sec:60 }
   ]},
   { key:'spirit', ic:'compass', name:'精神累', sub:'麻木 · 沒意義', tone:'night', from:'目的', to:'體驗', items:[
-    { t:'看窗外的一片雲', s:'看它慢慢變形，不趕時間。' },
-    { t:'給植物澆水，摸摸葉子', s:'跟它說一句話，不用有內容。' },
-    { t:'做一件不求回報的小事', s:'幫人扶門、撿起地上的紙屑都好。' },
-    { t:'聽一首沒有歌詞的音樂', s:'只聽旋律，不想工作。' },
-    { t:'寫下一件「沒用但美好」的事', s:'今天一定有一件，只是還沒被看見。' },
-    { t:'走到陽光下站兩分鐘', s:'什麼都不做，只是站著。' }
+    { t:'看窗外的一片雲', s:'看它慢慢變形，不趕時間。', sec:180 },
+    { t:'給植物澆水，摸摸葉子', s:'跟它說一句話，不用有內容。', sec:180 },
+    { t:'聽一首沒有歌詞的音樂', s:'只聽旋律，不想工作。', sec:300 },
+    { t:'寫下一件「沒用但美好」的事', s:'今天一定有一件，只是還沒被看見。', sec:180 },
+    { t:'走到陽光下站兩分鐘', s:'什麼都不做，只是站著。', sec:120 },
+    { t:'做一件不求回報的小事', s:'幫人扶門、撿起地上的紙屑都好。', sec:60 },
+    { t:'只注意空氣進出鼻子', s:'吸氣、吐氣，三次就夠，不用數到十。', sec:60 },
+    { t:'想一件今天值得感謝的小事', s:'準時下班、吃到好吃的，都算。', sec:60 }
   ]}
 ];
 const REST_TOTAL = 300;
-let restTick = null, restLeft = REST_TOTAL, restKind = null, restItem = null, restPaused = false;
+let restTotal = REST_TOTAL, restTick = null, restLeft = REST_TOTAL, restKind = null, restItem = null, restPaused = false;
+function restMinLabel(sec) { return Math.max(1, Math.round(sec / 60)) + ' 分鐘'; }
 function restClockText(sec) {
   sec = Math.max(0, sec);
   return Math.floor(sec / 60) + ':' + String(sec % 60).padStart(2, '0');
@@ -5204,9 +5227,10 @@ function restPick(key) {
   var k = REST_KINDS.filter(function (x) { return x.key === key; })[0];
   if (!k) return;
   restKind = k;
-  restLeft = REST_TOTAL;
   restPaused = false;
   restItem = k.items[Math.floor(Math.random() * k.items.length)];
+  restTotal = restItem.sec || REST_TOTAL;
+  restLeft = restTotal;
   restRenderSug();
   restRun();
 }
@@ -5216,7 +5240,7 @@ function restRenderSug() {
   openModal(
     '<div class="m-head rest-hd">' +
       '<button type="button" class="rest-back" onclick="openRestPicker()" aria-label="返回"><i data-lucide="chevron-left"></i></button>' +
-      '<span class="rest-crumb">' + k.name + ' · 5 分鐘</span>' +
+      '<span class="rest-crumb">' + k.name + ' · ' + restMinLabel(restTotal) + '</span>' +
       '<button class="m-close" onclick="closeRestModal()" aria-label="關閉"><i data-lucide="x"></i></button>' +
     '</div>' +
     '<div class="rest-sug t-' + k.tone + '">' +
@@ -5227,7 +5251,7 @@ function restRenderSug() {
     '</div>' +
     '<div class="rest-clock">' +
       '<div class="rc-time" id="restClock">' + restClockText(restLeft) + '</div>' +
-      '<div class="rest-bar"><i id="restBar" style="width:' + (restLeft / REST_TOTAL * 100) + '%"></i></div>' +
+      '<div class="rest-bar"><i id="restBar" style="width:' + (restLeft / restTotal * 100) + '%"></i></div>' +
     '</div>' +
     '<div class="rest-acts">' +
       '<button type="button" class="btn btn-primary btn-big btn-block" id="restToggle" onclick="restToggleTimer()">' +
@@ -5243,7 +5267,7 @@ function restPaint() {
   var c = document.getElementById('restClock');
   var b = document.getElementById('restBar');
   if (c) c.textContent = restClockText(restLeft);
-  if (b) b.style.width = (restLeft / REST_TOTAL * 100) + '%';
+  if (b) b.style.width = (restLeft / restTotal * 100) + '%';
 }
 function restRun() {
   restStop();
@@ -5275,7 +5299,8 @@ function restShuffle() {
     next = k.items[Math.floor(Math.random() * k.items.length)];
   }
   restItem = next;
-  restLeft = REST_TOTAL;
+  restTotal = next.sec || REST_TOTAL;
+  restLeft = restTotal;
   restPaused = false;
   restRenderSug();
   restRun();
@@ -5283,8 +5308,9 @@ function restShuffle() {
 function restFinish() {
   /* 完成後純粹關閉：不記錄、不給星星、不跳完成任務 */
   restStop();
+  var doneMin = restMinLabel(restTotal);
   closeRestModal();
-  toast('5 分鐘到了，慢慢回來。');
+  toast(doneMin + '到了，慢慢回來。');
 }
 function closeRestModal() {
   restStop();
@@ -9045,12 +9071,16 @@ async function renderQuick() {
   const log = await ldb.dailyLogs.get(todayStr());
   if ($('#qSleepV')) {
     const sm = slLogMin(log);
-    $('#qSleepV').textContent = sm != null ? slDurShort(sm) : '—';
+    const el = $('#qSleepV');
+    el.textContent = sm != null ? slDurShort(sm) : '–';
+    el.classList.toggle('is-empty', sm == null);
   }
-  if ($('#qWaterV')) $('#qWaterV').textContent = (log && log.waterCups != null) ? log.waterCups : 0;
+  if ($('#qWaterV')) $('#qWaterV').innerHTML = ((log && log.waterCups != null) ? log.waterCups : 0) + '<i class="u">杯</i>';
   if ($('#qBowelV')) {
     const bs = bowelStateOf(log);
-    $('#qBowelV').textContent = bs.logged ? (bs.count || '沒') : '—';
+    const el = $('#qBowelV');
+    el.innerHTML = bs.logged ? (bs.count + '<i class="u">次</i>') : '–';
+    el.classList.toggle('is-empty', !bs.logged);
   }
 }
 async function quickAddBowel(delta) {
