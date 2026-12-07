@@ -310,7 +310,7 @@ body { font-family:'Nunito',system-ui,sans-serif; background:var(--bg); color:va
 .tg-gt{display:flex;align-items:center;gap:6px;font-size:10px;font-weight:900;letter-spacing:.04em;color:var(--primary-dark);margin:0 0 7px;}
 .tg-gt::before{content:'';width:3px;height:11px;border-radius:2px;background:var(--primary);}
 .tg-gt small{font-size:9px;font-weight:800;color:var(--muted);background:var(--bg);border-radius:99px;padding:1px 7px;}
-.tg-wall{display:flex;flex-wrap:wrap;gap:7px;}
+.tg-wall{display:flex;flex-wrap:wrap;gap:7px;position:relative;}
 .tg-chip{display:inline-flex;align-items:center;gap:5px;max-width:100%;min-height:30px;padding:4px 5px 4px 10px;border-radius:99px;background:var(--soft);color:var(--ink);font-size:12px;font-weight:800;line-height:1;}
 .tg-chip-ic{display:inline-flex;color:var(--primary);}
 .tg-chip-ic svg{width:13px;height:13px;stroke-width:2.1;}
@@ -321,6 +321,18 @@ body { font-family:'Nunito',system-ui,sans-serif; background:var(--bg); color:va
 .tg-chip-ed:hover{color:var(--primary);}
 .tg-chip-x:hover{background:#FBE3DD;color:var(--danger);}
 .tg-pick-cancel{border:none;background:transparent;color:var(--primary);font-family:inherit;font-size:10.5px;font-weight:900;cursor:pointer;margin-left:8px;}
+/* P47：標籤手勢 — 長按拖動排序、點一下改名 */
+.tg-chip{cursor:pointer;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;}
+.tg-chip.dragging{position:fixed;z-index:9000;margin:0;box-sizing:border-box;pointer-events:none;background:var(--card);
+  box-shadow:0 16px 34px rgba(62,54,110,.26),0 3px 8px rgba(62,54,110,.12);
+  transform:translateY(-30px) scale(1.06) rotate(-1.2deg);transition:transform .16s ease;}
+.tg-chip.editing{background:var(--card);box-shadow:0 0 0 2px var(--primary),0 2px 10px rgba(124,128,220,.18);}
+.tg-rename{border:none;outline:none;background:transparent;font-family:inherit;font-size:12px;font-weight:800;
+  color:var(--ink);padding:0 0 0 1px;height:20px;line-height:20px;min-width:40px;}
+.tg-ph{border-radius:99px;background:rgba(124,128,220,.10);border:1.5px dashed rgba(124,128,220,.5);
+  box-sizing:border-box;flex:0 0 auto;}
+/* 拖動時把彈窗釘在原位：分組換行變高時只往下長，內容不會整塊上移 */
+.modal-root.tg-pin{align-items:flex-start;}
 /* ---------- P29：記錄頁重構（折疊 / 活動網格 / pill / 2D Vitals） ---------- */
 /* 修復標題被手機狀態欄遮擋 */
 .pg-head.rec-head{padding-top:calc(12px + env(safe-area-inset-top));padding-bottom:32px;}
@@ -2708,6 +2720,165 @@ body.c2-dragmode .tabbar{pointer-events:none}
   font-size:10px;font-weight:700;color:#8F8AB4;opacity:0;transition:opacity .3s ease}
 .tr-note.in{opacity:1}
 
+/* ================= 獎勵商店 ================= */
+#shopBody{padding-bottom:6px}
+.modal.shop-modal{background:var(--bg)}
+.shop-bal{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;padding:0 3px 14px}
+.shop-bal .k{font-size:9.5px;font-weight:900;color:var(--muted);letter-spacing:.16em;margin-bottom:7px}
+.shop-bal .v{display:flex;align-items:baseline;gap:6px;font-size:35px;font-weight:900;line-height:.9;
+  letter-spacing:-.035em;font-variant-numeric:tabular-nums;color:var(--ink)}
+.shop-bal .v svg{width:17px;height:17px;color:var(--accent);align-self:center;stroke-width:2.3}
+.shop-bal .v small{font-size:10.5px;font-weight:900;color:var(--muted);letter-spacing:0}
+.shop-bal .wk{font-size:9.5px;font-weight:800;color:#7F9A85;text-align:right;line-height:1.6;padding-bottom:2px;letter-spacing:.02em}
+
+.shop-card{background:var(--card);border-radius:18px;box-shadow:var(--sh);padding:14px;margin-top:12px}
+.tier-card{padding:0;overflow:hidden}
+.shop-note{margin:9px 3px 0;font-size:10px;font-weight:700;color:var(--muted);line-height:1.7}
+
+.tier-row{display:flex;align-items:center;gap:10px;width:100%;padding:14px 14px 13px;background:none;
+  border:none;font-family:inherit;text-align:left;cursor:pointer;transition:background .15s ease}
+.tier-row+.tier-row{border-top:1px solid #F2EEE7}
+.tier-row:active{background:#FBFAF6}
+.tier-row .dot{width:8px;height:8px;border-radius:3px;flex:0 0 auto}
+.tier-row .nm{display:block;font-size:13.5px;font-weight:900;color:var(--ink);letter-spacing:-.01em}
+.tier-row .tx{min-width:0;flex:1 1 auto}
+.tier-row .ds{display:flex;align-items:baseline;gap:5px;min-width:0;font-size:9.5px;font-weight:800;color:var(--muted);margin-top:3px;letter-spacing:.01em}
+.tier-row .ds .dt{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.tier-row .ds .ct{flex:0 0 auto;color:#B2ACBD}
+.tier-row .pr{margin-left:auto;font-size:13px;font-weight:900;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
+.tier-row .pr small{font-size:9px;font-weight:900;color:var(--muted);margin-left:2px}
+.tier-row .go{width:14px;height:14px;color:#CFC9DC;flex:0 0 auto;margin-left:5px}
+.tier-row.off .nm{color:#A9A3B8}
+.tier-row.off .pr{font-size:10px;font-weight:800;color:#B7B1C4}
+.tier-row.off .dot{opacity:.45}
+
+.pk-head{display:flex;align-items:center;gap:9px;padding:11px 12px;border-bottom:1px solid #F2EEE7}
+.pk-back{width:26px;height:26px;border-radius:9px;border:none;background:var(--bg);color:var(--muted);
+  display:grid;place-items:center;cursor:pointer;flex:0 0 auto;padding:0}
+.pk-back svg{width:14px;height:14px}
+.pk-tt{font-size:12px;font-weight:900;color:var(--ink);letter-spacing:.01em}
+.pk-list{padding:3px 0}
+.pk-item{display:flex;align-items:flex-start;gap:9px;width:100%;padding:10px 14px;background:none;border:none;
+  font-family:inherit;text-align:left;cursor:pointer}
+.pk-item .rd{width:15px;height:15px;border-radius:50%;border:1.5px solid #D9D4E6;flex:0 0 auto;margin-top:1px;
+  transition:all .15s ease}
+.pk-item.on .rd{border-color:var(--primary);background:var(--primary);box-shadow:inset 0 0 0 3.5px #fff}
+.pk-item .tx{font-size:12px;font-weight:800;color:var(--ink);line-height:1.5;letter-spacing:.005em}
+.pk-item .ct{display:block;font-size:9px;font-weight:800;color:var(--muted);margin-top:3px;letter-spacing:.03em}
+.pk-conf{display:flex;align-items:center;gap:9px;padding:9px 12px 11px;border-top:1px solid #F2EEE7}
+.pk-conf .lp{font-size:9.5px;font-weight:800;color:var(--muted);font-variant-numeric:tabular-nums}
+.pk-conf .btn{margin-left:auto}
+
+.gacha{position:relative;display:flex;align-items:center;justify-content:center;
+  min-height:176px;padding:26px 18px;text-align:center}
+.capWrap{position:absolute;left:50%;top:50%;width:54px;height:54px;margin:-27px 0 0 -27px;z-index:2;pointer-events:none}
+.cap{position:relative;width:54px;height:54px}
+.cap .h{position:absolute;left:0;width:54px;height:27px;background:var(--c1,#D2D5F3)}
+.cap .h.t{top:0;border-radius:27px 27px 1.5px 1.5px;box-shadow:inset 0 1px 0 rgba(255,255,255,.5)}
+.cap .h.b{bottom:0;border-radius:1.5px 1.5px 27px 27px;background:var(--c2,#B8BDE8);
+  box-shadow:0 10px 18px -10px rgba(104,106,186,.55)}
+.cap .h.t::after{content:'';position:absolute;left:11px;top:7px;width:15px;height:7px;border-radius:99px;
+  background:rgba(255,255,255,.6);transform:rotate(-16deg)}
+.gacha .rw{position:relative;z-index:1;opacity:0}
+.gacha .rw-t{font-size:15px;font-weight:900;line-height:1.55;letter-spacing:-.01em;color:var(--ink);max-width:255px;margin:0 auto}
+.gacha .rw-s{font-size:9.5px;font-weight:800;color:var(--muted);margin-top:9px;letter-spacing:.02em}
+.gacha.play .capWrap{animation:shopShake .36s cubic-bezier(.36,.07,.19,.97) both}
+.gacha.play .cap{animation:capDrop .42s cubic-bezier(.34,1.35,.64,1) .30s both}
+.gacha.play .cap .h.t{animation:capT .28s cubic-bezier(.3,.8,.4,1) .78s forwards}
+.gacha.play .cap .h.b{animation:capB .28s cubic-bezier(.3,.8,.4,1) .78s forwards}
+.gacha.play .rw{animation:rwIn .30s ease-out .92s both}
+@keyframes shopShake{0%,100%{transform:translateX(0)}11%{transform:translateX(-5px)}
+  27%{transform:translateX(4.5px)}43%{transform:translateX(-3.6px)}59%{transform:translateX(2.6px)}
+  74%{transform:translateX(-1.6px)}88%{transform:translateX(.8px)}}
+@keyframes capDrop{0%{transform:translateY(-11px) scale(.9) rotate(-5deg)}
+  68%{transform:translateY(0) scale(1.05) rotate(0)}
+  100%{transform:translateY(0) scale(1) rotate(0)}}
+@keyframes capT{0%{transform:none;opacity:1}
+  22%{transform:translate(-1px,-5px) rotate(-7deg) scale(1.04);opacity:1}
+  100%{transform:translate(-34px,-54px) rotate(-36deg);opacity:0}}
+@keyframes capB{0%{transform:none;opacity:1}
+  22%{transform:translate(1px,4px) rotate(6deg) scale(1.04);opacity:1}
+  100%{transform:translate(30px,46px) rotate(28deg);opacity:0}}
+@keyframes rwIn{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
+
+.dex-t{display:flex;align-items:center;gap:6px;font-size:11px;font-weight:900;color:var(--ink);letter-spacing:.02em}
+.dex-t svg{width:13px;height:13px;color:var(--primary)}
+.dex-t .c{margin-left:auto;font-size:9.5px;font-weight:900;color:var(--muted);font-variant-numeric:tabular-nums}
+.dex-p{height:3px;border-radius:99px;background:#F1EEE7;margin-top:10px;overflow:hidden}
+.dex-p i{display:block;height:100%;border-radius:99px;background:#CDD0F0;transition:width .5s ease}
+.dex-p.done i{background:#E2C078}
+.dex-g{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.dex-c{position:relative;aspect-ratio:1/1;min-height:64px;border-radius:14px;
+  background:#FAF9F5;border:1px dashed #E8E2D4;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;
+  padding:7px 6px;overflow:hidden}
+.dex-c svg{width:22px;height:22px;flex:0 0 auto;color:#D0C8B6;stroke-width:1.7}
+.dex-c .lb{display:none;font-size:9.5px;font-weight:900;color:#625C72;line-height:1.25;
+  text-align:center;max-width:100%;letter-spacing:.01em;word-break:break-all}
+.dex-c.on{background:var(--tint);border:1px solid var(--tbd)}
+.dex-c.on svg{color:var(--ic);stroke-width:1.8}
+.dex-c.on .lb{display:block}
+.dex-c[data-t="daily"]{--tint:#F3F3FB;--tbd:#E6E6F7;--ic:#666ACA}
+.dex-c[data-t="rare"]{--tint:#F8F1FA;--tbd:#EEDFF3;--ic:#8A6FAF}
+.dex-c[data-t="legend"]{--tint:#FCF7E8;--tbd:#F2E6CC;--ic:#9D7E2C}
+.dex-l{display:flex;align-items:center;gap:14px;margin-top:12px;
+  font-size:9.5px;font-weight:900;color:var(--muted);letter-spacing:.01em;font-variant-numeric:tabular-nums}
+.dex-l span{display:inline-flex;align-items:center;gap:5px}
+.dex-l i{display:block;width:6px;height:6px;border-radius:99px}
+.dex-l span:nth-child(1) i{background:#C9CCEF}
+.dex-l span:nth-child(2) i{background:#C3B3DA}
+.dex-l span:nth-child(3) i{background:#E2C888}
+
+.wish-t{display:flex;align-items:center;gap:6px;font-size:11px;font-weight:900;color:var(--ink);letter-spacing:.02em}
+.wish-t svg{width:13px;height:13px;color:#A9ABDA}
+.wish-t .c{margin-left:auto;font-size:9.5px;font-weight:800;color:var(--muted)}
+.wish{padding:12px 0 2px;border-top:1px solid #F4F1EA;margin-top:12px}
+.wish:first-of-type{border-top:none;margin-top:11px}
+.wish .nm{display:flex;align-items:baseline;gap:8px;font-size:12.5px;font-weight:900;color:var(--ink);letter-spacing:-.005em}
+.wish .nm .pct{margin-left:auto;font-size:9.5px;font-weight:900;color:var(--muted);font-variant-numeric:tabular-nums;flex:0 0 auto}
+.wish .bar{height:4px;border-radius:99px;background:#F1EEE7;margin-top:9px;overflow:hidden}
+.wish .bar i{display:block;height:100%;border-radius:99px;background:#CDD0F0;transition:width .45s ease}
+.wish.ok .bar i{background:#E2C078}
+.wish.ok .nm{color:#8A6A1E}
+.wish .act{display:flex;align-items:center;gap:8px;margin-top:8px}
+.wish .act .hint{font-size:9px;font-weight:800;color:var(--muted);letter-spacing:.01em;font-variant-numeric:tabular-nums}
+.wish .act .btn{margin-left:auto}
+.wish .act .btn[disabled],.pk-conf .btn[disabled]{opacity:.38;pointer-events:none;box-shadow:none}
+.wish-toggle{display:flex;align-items:center;gap:6px;width:100%;margin-top:13px;padding:11px 1px 2px;
+  border:none;border-top:1px solid #F4F1EA;background:none;font-family:inherit;
+  font-size:10.5px;font-weight:900;color:#8B86A8;letter-spacing:.02em;cursor:pointer;text-align:left}
+.wish-toggle .pl{width:12px;height:12px;color:#B3AEC6;flex:0 0 auto}
+.wish-toggle .cv{width:12px;height:12px;margin-left:auto;color:#C3BDD0;flex:0 0 auto;
+  transition:transform .25s ease}
+.wish-toggle[aria-expanded="true"]{color:#6F73CF}
+.wish-toggle[aria-expanded="true"] .pl{color:#9E9FE0}
+.wish-toggle[aria-expanded="true"] .cv{transform:rotate(180deg)}
+.wish-fold{display:grid;grid-template-rows:0fr;opacity:0;
+  transition:grid-template-rows .3s cubic-bezier(.3,.8,.4,1),opacity .22s ease}
+.wish-fold.open{grid-template-rows:1fr;opacity:1}
+.wish-fold-in{overflow:hidden;min-height:0}
+.wish-fold-in > .input{margin-top:11px}
+.wish-add2{display:flex;gap:7px;margin-top:8px;padding-top:2px}
+.wish-add2 .input{flex:1;min-width:0}
+.wish-add2 .btn{flex:0 0 auto}
+.wish-empty{font-size:10.5px;font-weight:700;color:var(--muted);line-height:1.7;margin-top:10px}
+
+.free-rest{margin:14px 4px 0;font-size:10px;font-weight:700;color:var(--muted);line-height:1.85;letter-spacing:.01em}
+.free-rest b{color:#6E6A80;font-weight:900}
+
+.tier-row:focus-visible,.pk-item:focus-visible,.pk-back:focus-visible{outline:2px solid var(--primary);outline-offset:-2px;border-radius:12px}
+@media (prefers-reduced-motion: reduce){
+  .gacha.play .capWrap,.gacha.play .cap,.gacha.play .cap .h.t,.gacha.play .cap .h.b{animation:none!important}
+  .gacha.play .cap{display:none}
+  .gacha.play .rw{animation:none!important;opacity:1}
+  .wish .bar i{transition:none}
+  .wish-fold{transition:none}
+  .wish-toggle .cv{transition:none}
+  .dex-p i{transition:none}
+}
+.dr-star{margin-left:auto;font-size:10.5px;font-weight:900;color:#BDB7C6;font-variant-numeric:tabular-nums;
+  display:none;letter-spacing:.02em}
+.dr-star.on{display:block}
 </style>
 </head>
 <body>
@@ -2997,7 +3168,7 @@ body.c2-dragmode .tabbar{pointer-events:none}
   <div class="brand"><i data-lucide="sprout"></i> 行動啟動器</div>
   <div class="brand-sub">下班後，做一件想做的事</div>
   <div class="item" data-drawer="achieve"><i data-lucide="trophy"></i>成就</div>
-  <div class="item" data-drawer="shop"><i data-lucide="shopping-bag"></i>商店</div>
+  <div class="item" data-drawer="shop"><i data-lucide="shopping-bag"></i>商店<b class="dr-star" id="drStar"></b></div>
   <div class="item" data-drawer="tags"><i data-lucide="tag"></i>標籤管理</div>
   <div class="item" data-drawer="settings"><i data-lucide="settings"></i>設定</div>
   <div class="spacer"></div>
@@ -4407,6 +4578,12 @@ async function getTags(type) {
   const list = await ldb.tags.where('type').equals(type).toArray();
   list.sort((a, b) => {
     if (!!a.pinned !== !!b.pinned) return a.pinned ? -1 : 1;
+    /* P47：使用者長按拖動過的標籤以 ord 為準（同組內），沒排過才回到使用次數 */
+    const ao = typeof a.ord === 'number' ? a.ord : null;
+    const bo = typeof b.ord === 'number' ? b.ord : null;
+    if (ao !== null && bo !== null && ao !== bo) return ao - bo;
+    if (ao !== null && bo === null) return -1;
+    if (ao === null && bo !== null) return 1;
     if ((b.useCount || 0) !== (a.useCount || 0)) return (b.useCount || 0) - (a.useCount || 0);
     return (b.lastUsedAt || 0) - (a.lastUsedAt || 0);
   });
@@ -4895,7 +5072,7 @@ function closeSheet() { $('#sheet').classList.remove('show'); $('#sheetOverlay')
 
 function openModal(html) {
   /* 每次開新彈窗都回到乾淨的 .modal；設定頁會在開啟後自行加 .set-modal */
-  $('#modalBox').classList.remove('pc-modal', 'set-modal');
+  $('#modalBox').classList.remove('pc-modal', 'set-modal', 'shop-modal');
   $('#modalBox').innerHTML = html;
   $('#modalRoot').classList.add('show');
 }
@@ -5581,13 +5758,14 @@ async function confirmCompletion(cardId) {
   const card = await ldb.cards.get(cardId);
   const act = $('#cMode .opt.active');
   const mode = act ? act.dataset.m : 'neutral';
+  const doneMin = (timer && timer.card && timer.card.id === cardId && timer.finishedMin) ? timer.finishedMin : card.duration;
   await ldb.records.add({
     ts: Date.now(),
     cardId: card.id,
     cardName: card.name,
     type: card.type,
     energy: state.energy,
-    duration: (timer && timer.card && timer.card.id === cardId && timer.finishedMin) ? timer.finishedMin : card.duration,
+    duration: doneMin,
     completed: true,
     energyMode: mode,
     updatedAt: Date.now(),
@@ -5599,7 +5777,8 @@ async function confirmCompletion(cardId) {
   // 標記時間線中對應卡片為已完成
   await markTimelineDoneByCard(card.id);
   const cheer = CHEERS[Math.floor(Math.random() * CHEERS.length)];
-  toast(cheer);
+  toast('＋' + starsForCard({ duration: doneMin }) + ' 星　' + cheer);
+  renderStarBadge();
   Promise.resolve(s2ButlerCheer()).catch(function () { /* 管家氣泡靜默失敗 */ });
   timer = null;
   renderCards();
@@ -9891,12 +10070,363 @@ function openAchieve() {
     '<div class="empty"><span class="big"><i data-lucide="sprout"></i></span>成就、長期專案成長線與徽章牆<br>將在「第三階段」上線。<br><br>先把卡片歸入長期專案，<br>之後就能看到成長軌跡。</div>'
   );
 }
-function openShop() {
+/* ---------------- 獎勵商店 ----------------
+   星星 = 賺來的、會花掉的（跟 XP 不同：XP 只增不減，記你成為誰）
+   收入直接從 records / dailyLogs 推算，不另存餘額，避免兩份帳對不上；
+   只存「已花掉多少」。 */
+const SHOP_TIERS = [
+  { key: 'daily',  name: '日常', price: 55,  c1: '#C9CCEF', c2: '#BFC3EA', desc: '三十分鐘內，當下就能做' },
+  { key: 'rare',   name: '稀有', price: 160, c1: '#C3B3DA', c2: '#B7A6D2', desc: '一到兩小時，走出日常' },
+  { key: 'legend', name: '傳說', price: 420, c1: '#E2C888', c2: '#D9BC75', desc: '半天到一天，留得下來' }
+];
+const SHOP_POOL = {
+  daily: [
+    ['d1', '泡茶',     '泡一壺茶，坐在窗邊喝完，不看手機'],
+    ['d2', '塗鴉',     '亂塗一張紙十分鐘，不求好看'],
+    ['d3', '一首歌',   '把一首歌從頭聽到尾，什麼都不做'],
+    ['d4', '換床單',   '換掉床單，然後躺上去十分鐘'],
+    ['d5', '一杯果汁', '把快壞的水果打成一杯果汁，慢慢喝完']
+  ],
+  rare: [
+    ['r1', '咖啡店',   '去一間沒去過的咖啡店，坐一小時，不帶工作'],
+    ['r2', '看電影',   '一個人看一場電影，散場後走一段路再回家'],
+    ['r3', '走新路',   '走一條沒走過的路回家，迷路也沒關係'],
+    ['r4', '一束花',   '買一束花，插進家裡最舊的那個瓶子'],
+    ['r5', '做東西',   '關掉所有通知，做兩小時你一直想做的東西']
+  ],
+  legend: [
+    ['l1', '體驗課',   '報名一堂一直想試的課：陶藝、舞蹈、烘焙'],
+    ['l2', '不查時刻表', '坐一趟不查時刻表的車，到終點再決定要做什麼'],
+    ['l3', '一封長信', '寫一封長信給半年後的自己，封起來，寫上開啟日期'],
+    ['l4', '那個東西', '買下那個看了很久、一直放在購物車裡的東西'],
+    ['l5', '一張票',   '訂一張票，去現場聽一次']
+  ]
+};
+var shopView = { mode: 'list', tierKey: null, pick: null, reward: null };
+var shopWishOpen = false;
+
+function starsForCard(r) {
+  var m = Number((r && r.duration) || 0);
+  if (m <= 10) return 6;
+  if (m <= 30) return 14;
+  if (m <= 60) return 24;
+  return 36;
+}
+function shopTier(key) {
+  return SHOP_TIERS.filter(function (t) { return t.key === key; })[0] || SHOP_TIERS[0];
+}
+async function starStats() {
+  var recs = [], logs = [];
+  try { recs = await ldb.records.toArray(); } catch (e) { /* ignore */ }
+  try { logs = await ldb.dailyLogs.toArray(); } catch (e) { /* ignore */ }
+  /* 商店開張日往回算 30 天：一次性的開幕禮，之後只往前累積，
+     避免整段歷史一次兌現，也避免用滾動視窗讓餘額倒退。 */
+  var since = Number(await getSetting('starSince', 0)) || 0;
+  if (!since) {
+    since = Date.now() - 30 * 864e5;
+    try { await setSetting('starSince', since); } catch (e) { /* ignore */ }
+  }
+  var sinceDay = dateStr(new Date(since));
+  var cutTs = Date.now() - 7 * 864e5;
+  var cutDay = dateStr(addDays(parseDate(todayStr()), -7));
+  var earned = 0, week = 0;
+  recs.forEach(function (r) {
+    if (!r || !r.completed) return;
+    if ((r.ts || 0) < since) return;
+    var n = starsForCard(r);
+    earned += n;
+    if ((r.ts || 0) >= cutTs) week += n;
+  });
+  logs.forEach(function (l) {
+    if (!l || !(l.sleepHours != null || l.waterCups != null || l.bowelLogged)) return;
+    if (String(l.date) < sinceDay) return;
+    earned += 3;
+    if (String(l.date) >= cutDay) week += 3;
+  });
+  var spent = Number(await getSetting('starSpent', 0)) || 0;
+  return { earned: earned, spent: spent, bal: Math.max(0, earned - spent), week: week };
+}
+async function starSpend(n) {
+  var spent = Number(await getSetting('starSpent', 0)) || 0;
+  await setSetting('starSpent', spent + n);
+  renderStarBadge();
+}
+async function renderStarBadge() {
+  var el = document.getElementById('drStar');
+  if (!el) return;
+  var bal = (await starStats()).bal;
+  el.textContent = bal > 0 ? (bal + ' 星') : '';
+  el.classList.toggle('on', bal > 0);
+}
+
+/* ---- 三個狀態：價目 / 挑選 / 開箱 ---- */
+function shopListHTML(bal, owned) {
+  var rows = SHOP_TIERS.map(function (t) {
+    var n = 0;
+    SHOP_POOL[t.key].forEach(function (r) { if (owned[r[0]]) n++; });
+    var off = bal < t.price;
+    return '<button type="button" class="tier-row' + (off ? ' off' : '') + '" data-tier="' + t.key + '">' +
+      '<span class="dot" style="background:' + t.c1 + '"></span>' +
+      '<span class="tx"><span class="nm">' + t.name + '</span><span class="ds"><span class="dt">' + t.desc + '</span>' +
+      (n ? '<span class="ct">做過 ' + n + '</span>' : '') + '</span></span>' +
+      '<span class="pr">' + (off ? '還差 ' + (t.price - bal) + '<small>星</small>' : t.price + '<small>星</small>') + '</span>' +
+      '<i data-lucide="chevron-right" class="go"></i></button>';
+  }).join('');
+  return '<div class="shop-card tier-card">' + rows + '</div>' +
+    '<div class="shop-note">點一個階段，挑一件。不抽——自己選。</div>';
+}
+function shopPickHTML(bal, owned) {
+  var t = shopTier(shopView.tierKey);
+  var rows = SHOP_POOL[t.key].map(function (r) {
+    var used = owned[r[0]] || 0;
+    return '<button type="button" class="pk-item' + (shopView.pick === r[0] ? ' on' : '') + '" data-rid="' + r[0] + '">' +
+      '<span class="rd"></span><span class="tx">' + esc(r[2]) +
+      (used ? '<span class="ct">做過 ' + used + ' 次</span>' : '') + '</span></button>';
+  }).join('');
+  var can = bal >= t.price;
+  return '<div class="shop-card tier-card">' +
+    '<div class="pk-head"><button type="button" class="pk-back" id="pkBack" aria-label="返回"><i data-lucide="chevron-left"></i></button>' +
+    '<span class="pk-tt">' + t.name + ' · ' + t.price + ' 星</span></div>' +
+    '<div class="pk-list">' + rows + '</div>' +
+    '<div class="pk-conf"><span class="lp">' +
+    (shopView.pick ? '兌換後剩 ' + (bal - t.price) + ' 星' : '餘額 ' + bal + ' 星') + '</span>' +
+    '<button class="btn btn-primary btn-sm" id="pkGo"' + (!shopView.pick || !can ? ' disabled' : '') + '>' +
+    (can ? '兌換' : '還差 ' + (t.price - bal) + ' 星') + '</button></div></div>' +
+    '<div class="shop-note">兌換後會記進圖鑑。</div>';
+}
+function shopGachaHTML(bal) {
+  var t = shopTier(shopView.tierKey);
+  return '<div class="shop-card tier-card"><div class="gacha play" style="--c1:' + t.c1 + ';--c2:' + t.c2 + '">' +
+    '<div class="capWrap"><div class="cap"><span class="h t"></span><span class="h b"></span></div></div>' +
+    '<div class="rw"><div class="rw-t">' + esc(shopView.reward.text) + '</div>' +
+    '<div class="rw-s">' + (shopView.reward.wish ? '這是攢了很久的東西 · 餘額 ' + bal + ' 星' : '已收進圖鑑 · 餘額 ' + bal + ' 星') + '</div>' +
+    '<button class="btn btn-soft btn-sm" id="rwOk" style="margin-top:14px">收下</button></div></div></div>';
+}
+async function shopWishHTML(bal, week) {
+  var list = await shopWishes();
+  var rate = week > 0 ? week : 90;
+  var open = !!shopWishOpen && list.length < 5;
+  var rows = list.map(function (w) {
+    var ok = bal >= w.target;
+    var pct = Math.min(100, Math.round(bal / w.target * 100));
+    var left = Math.max(0, w.target - bal);
+    return '<div class="wish' + (ok ? ' ok' : '') + '">' +
+      '<div class="nm">' + esc(w.name) + '<span class="pct">' + Math.min(bal, w.target) + ' / ' + w.target + '</span></div>' +
+      '<div class="bar"><i style="width:' + pct + '%"></i></div>' +
+      '<div class="act"><span class="hint">' + (ok ? '攢夠了' : ('還差 ' + left + ' 星 · 約 ' + Math.ceil(left / rate) + ' 週')) + '</span>' +
+      '<button class="btn ' + (ok ? 'btn-primary' : 'btn-ghost') + ' btn-sm" data-wish="' + w.id + '"' +
+      (ok ? '' : ' disabled') + '>兌換</button></div></div>';
+  }).join('');
+  return '<div class="shop-card">' +
+    '<div class="wish-t"><i data-lucide="heart"></i>我的終極心願' +
+    '<span class="c">' + list.length + ' / 5</span></div>' +
+    (rows || '<div class="wish-empty">想一件「真的想要、但不太敢開口」的事。</div>') +
+    (list.length < 5 ? (
+      '<button type="button" class="wish-toggle" id="wishToggle" aria-expanded="' + (open ? 'true' : 'false') + '" aria-controls="wishFold">' +
+      '<i data-lucide="plus" class="pl"></i>' + (list.length ? '再寫一個心願' : '寫下第一個心願') +
+      '<i data-lucide="chevron-down" class="cv"></i></button>' +
+      '<div class="wish-fold' + (open ? ' open' : '') + '" id="wishFold"' + (open ? '' : ' inert') + '>' +
+      '<div class="wish-fold-in">' +
+      '<input class="input" id="wishName" placeholder="' + (list.length ? '想做的事 · 例如：換一張好椅子' : '例如：一台底片相機') + '" maxlength="16">' +
+      '<div class="wish-add2">' +
+      '<input class="input" id="wishTarget" type="number" inputmode="numeric" min="300" max="1500" value="600" aria-label="需要幾顆星">' +
+      '<button class="btn btn-soft btn-sm" id="wishAdd">加入</button></div>' +
+      '<div class="imp-hint" id="wishEta" data-rate="' + rate + '" style="margin:8px 0 0">約 ' + Math.ceil(600 / rate) + ' 週（以近七天速度）</div>' +
+      '</div></div>'
+    ) : '') +
+    '</div>';
+}
+var SHOP_ICON = {
+  d1: 'coffee', d2: 'pencil', d3: 'music', d4: 'bed', d5: 'cup-soda',
+  r1: 'armchair', r2: 'film', r3: 'footprints', r4: 'flower-2', r5: 'paintbrush',
+  l1: 'graduation-cap', l2: 'compass', l3: 'mail', l4: 'gift', l5: 'mic'
+};
+function shopDexHTML(owned) {
+  var total = 0, got = 0, cells = '', legs = '';
+  SHOP_TIERS.forEach(function (t) {
+    var n = 0;
+    SHOP_POOL[t.key].forEach(function (r) {
+      total++;
+      var on = !!owned[r[0]];
+      if (on) { got++; n++; }
+      cells += '<div class="dex-c' + (on ? ' on' : '') + '" data-t="' + t.key + '" role="img"' +
+        ' aria-label="' + (on ? esc(r[1]) : '尚未收集') + '"' + (on ? ' title="' + esc(r[1]) + '"' : '') + '>' +
+        '<i data-lucide="' + (SHOP_ICON[r[0]] || 'sparkles') + '"></i>' +
+        '<span class="lb">' + esc(r[1]) + '</span></div>';
+    });
+    legs += '<span><i></i>' + t.name + ' ' + n + '/5</span>';
+  });
+  return '<div class="shop-card"><div class="dex-t"><i data-lucide="layout-grid"></i>圖鑑' +
+    '<span class="c">' + got + ' / ' + total + '</span></div>' +
+    '<div class="dex-p' + (got === total ? ' done' : '') + '"><i style="width:' + Math.round(got / total * 100) + '%"></i></div>' +
+    '<div class="dex-g">' + cells + '</div>' +
+    '<div class="dex-l">' + legs + '</div></div>';
+}
+var shopTapAt = 0;
+function shopTapOk() {
+  var n = Date.now();
+  if (n - shopTapAt < 500) return false;
+  shopTapAt = n;
+  return true;
+}
+async function shopWishes() {
+  var w = await getSetting('starWishes', []);
+  return Array.isArray(w) ? w : [];
+}
+
+async function renderShop() {
+  var host = document.getElementById('shopBody');
+  if (!host) return;
+  var st = await starStats();
+  var owned = (await getSetting('starOwned', {})) || {};
+  var body = '';
+  body += '<div class="shop-bal"><div><div class="k">星星</div>' +
+    '<div class="v"><i data-lucide="star"></i>' + st.bal + '<small>星</small></div></div>' +
+    '<div class="wk">近七天<br>+' + st.week + '</div></div>';
+  if (shopView.mode === 'gacha') body += shopGachaHTML(st.bal);
+  else if (shopView.mode === 'pick') body += shopPickHTML(st.bal, owned);
+  else body += shopListHTML(st.bal, owned);
+  body += await shopWishHTML(st.bal, st.week);
+  body += shopDexHTML(owned);
+  body += '<div class="free-rest"><b>不用星星的三件事</b>：睡飽八小時、看一集喜歡的劇、' +
+    '兩小時完全不被安排。任何一天都可以，不必先證明什麼。</div>';
+  host.innerHTML = body;
+  if (shopView.mode === 'gacha') {
+    var md = document.querySelector('.modal');
+    if (md) md.scrollTop = 0;
+  }
+  bindShop(host);
+  if (window.lucide) lucide.createIcons(host);
+}
+
+function bindShop(host) {
+  host.querySelectorAll('.tier-row').forEach(function (b) {
+    b.addEventListener('click', function () {
+      shopView.mode = 'pick';
+      shopView.tierKey = b.dataset.tier;
+      shopView.pick = null;
+      renderShop();
+    });
+  });
+  var back = document.getElementById('pkBack');
+  if (back) back.addEventListener('click', function () {
+    shopView.mode = 'list'; shopView.pick = null; renderShop();
+  });
+  host.querySelectorAll('.pk-item').forEach(function (b) {
+    b.addEventListener('click', function () {
+      shopView.pick = b.dataset.rid;
+      renderShop();
+    });
+  });
+  var go = document.getElementById('pkGo');
+  if (go) go.addEventListener('click', function () { if (shopTapOk()) redeemTier(); });
+  var ok = document.getElementById('rwOk');
+  if (ok) ok.addEventListener('click', function () {
+    shopView = { mode: 'list', tierKey: shopView.tierKey, pick: null, reward: null };
+    renderShop();
+  });
+  host.querySelectorAll('[data-wish]').forEach(function (b) {
+    b.addEventListener('click', function () { if (shopTapOk()) redeemWish(b.dataset.wish); });
+  });
+  var tog = document.getElementById('wishToggle');
+  if (tog) tog.addEventListener('click', function () {
+    var fold = document.getElementById('wishFold');
+    shopWishOpen = !shopWishOpen;
+    tog.setAttribute('aria-expanded', shopWishOpen ? 'true' : 'false');
+    if (fold) {
+      fold.classList.toggle('open', shopWishOpen);
+      if (shopWishOpen) fold.removeAttribute('inert');
+      else fold.setAttribute('inert', '');
+    }
+    if (shopWishOpen) {
+      setTimeout(function () {
+        var f = document.getElementById('wishFold');
+        if (f) { try { f.scrollIntoView({ block: 'nearest' }); } catch (e) { /* ignore */ } }
+      }, 320);
+    }
+  });
+  var add = document.getElementById('wishAdd');
+  if (add) add.addEventListener('click', function () { if (shopTapOk()) addWish(); });
+  var tgt = document.getElementById('wishTarget');
+  if (tgt) tgt.addEventListener('input', function () {
+    var eta = document.getElementById('wishEta');
+    if (!eta) return;
+    var v = Math.max(300, Math.min(1500, parseInt(tgt.value, 10) || 600));
+    var week = Number(eta.dataset.rate) || 90;
+    eta.textContent = '約 ' + Math.ceil(v / week) + ' 週（以近七天速度）';
+  });
+  var nameIn = document.getElementById('wishName');
+  if (nameIn) nameIn.addEventListener('keydown', function (e) { if (e.key === 'Enter') addWish(); });
+}
+
+async function redeemTier() {
+  var t = shopTier(shopView.tierKey);
+  var rid = shopView.pick;
+  if (!t || !rid) return;
+  var st = await starStats();
+  if (st.bal < t.price) { toast('還差 ' + (t.price - st.bal) + ' 星'); return; }
+  var r = SHOP_POOL[t.key].filter(function (x) { return x[0] === rid; })[0];
+  if (!r) return;
+  await starSpend(t.price);
+  var owned = (await getSetting('starOwned', {})) || {};
+  owned[rid] = (owned[rid] || 0) + 1;
+  await setSetting('starOwned', owned);
+  shopView = { mode: 'gacha', tierKey: t.key, pick: rid, reward: { text: r[2], short: r[1] } };
+  await renderShop();
+  setTimeout(function () {
+    try { if (navigator.vibrate) navigator.vibrate([45, 35, 60]); } catch (e) { /* ignore */ }
+  }, 780);
+}
+
+async function addWish() {
+  var nEl = document.getElementById('wishName');
+  var tEl = document.getElementById('wishTarget');
+  var name = String((nEl && nEl.value) || '').trim().replace(/\s+/g, ' ').slice(0, 16);
+  if (!name) { toast('先寫下你想要什麼'); return; }
+  var list = await shopWishes();
+  if (list.length >= 5) { toast('心願最多五個'); return; }
+  if (list.some(function (w) { return w.name === name; })) { toast('已經有這個心願了'); return; }
+  var target = Math.max(300, Math.min(1500, parseInt((tEl && tEl.value), 10) || 600));
+  list.push({ id: 'w' + Date.now().toString(36), name: name, target: target, ts: Date.now() });
+  await setSetting('starWishes', list);
+  shopWishOpen = false;
+  await renderShop();
+  toast('已加入心願');
+}
+
+async function redeemWish(id) {
+  var list = await shopWishes();
+  var w = list.filter(function (x) { return x.id === id; })[0];
+  if (!w) return;
+  var st = await starStats();
+  if (st.bal < w.target) { toast('還差 ' + (w.target - st.bal) + ' 星'); return; }
+  await starSpend(w.target);
+  try {
+    var done = (await getSetting('starWishDone', [])) || [];
+    done.push({ name: w.name, target: w.target, ts: Date.now() });
+    await setSetting('starWishDone', done.slice(-20));
+  } catch (e) { /* ignore */ }
+  await setSetting('starWishes', list.filter(function (x) { return x.id !== id; }));
+  shopWishOpen = false;
+  shopView = { mode: 'gacha', tierKey: 'legend', pick: null, reward: { text: w.name, short: w.name, wish: true } };
+  await renderShop();
+  setTimeout(function () {
+    try { if (navigator.vibrate) navigator.vibrate([45, 35, 60]); } catch (e) { /* ignore */ }
+  }, 780);
+}
+
+async function openShop() {
   closeDrawer();
+  shopView = { mode: 'list', tierKey: null, pick: null, reward: null };
+  shopWishOpen = false;
   openModal(
-    '<div class="m-head"><h2><i data-lucide="shopping-bag"></i> 獎勵商店</h2><button class="m-close" onclick="closeModal()"><i data-lucide="x"></i></button></div>' +
-    '<div class="empty"><span class="big"><i data-lucide="gift"></i></span>自訂獎勵與兌換追蹤<br>將在「第三階段」上線。</div>'
+    '<div class="m-head"><h2><i data-lucide="shopping-bag"></i> 獎勵商店</h2>' +
+    '<button class="m-close" onclick="closeModal()"><i data-lucide="x"></i></button></div>' +
+    '<div id="shopBody"></div>'
   );
+  $('#modalBox').classList.add('shop-modal');
+  if (window.lucide) lucide.createIcons($('#modalBox'));
+  await renderShop();
 }
 async function openSettings() {
   closeDrawer();
@@ -9975,13 +10505,16 @@ var tagMgrType = 'emotion';
 var tagMgrIcon = 'sparkles';   /* P42 活動自訂圖標 */
 var tagMgrEditIconFor = null;  /* 正在改圖標的活動名（null＝新增） */
 var tagMgrStateCat = 'mental'; /* 新增狀態標籤時選的分類 */
+var tagMgrResetScroll = false;
 function switchTagMgr(type){
   tagMgrType = type;
   tagMgrEditIconFor = null;
+  tagMgrResetScroll = true;
   renderTagManager();
 }
 async function openTagManager(type){
   closeDrawer();
+  tgResetGesture();
   tagMgrType = type || tagMgrType || 'emotion';
   tagMgrEditIconFor = null;
   openModal('<div class="m-head"><h2><i data-lucide="tag"></i> 標籤管理</h2><button class="m-close" onclick="closeModal()"><i data-lucide="x"></i></button></div>' +
@@ -9994,7 +10527,7 @@ async function openTagManager(type){
 function tagChip(name, icon, canEditIcon){
   var ic = icon ? '<i data-lucide="' + esc(icon) + '"></i>' : '';
   var ed = canEditIcon ? '<button type="button" class="tg-chip-ed" data-edit-ic="' + esc(name) + '" aria-label="改 ' + esc(name) + ' 圖標" title="改圖標"><i data-lucide="pencil"></i></button>' : '';
-  return '<span class="tg-chip">' + (icon ? '<span class="tg-chip-ic">' + ic + '</span>' : '') +
+  return '<span class="tg-chip" data-tag="' + esc(name) + '">' + (icon ? '<span class="tg-chip-ic">' + ic + '</span>' : '') +
     '<span class="tg-chip-nm">' + esc(name) + '</span>' + ed +
     '<button type="button" class="tg-chip-x" data-del="' + esc(name) + '" aria-label="刪除 ' + esc(name) + '"><i data-lucide="x"></i></button></span>';
 }
@@ -10005,6 +10538,9 @@ function tagGroup(label, chips){
 }
 async function renderTagManager(){
   var host = document.getElementById('tagMgrBody'); if(!host) return;
+  var prevWalls = host.querySelector('.tag-walls');
+  var keepScroll = tagMgrResetScroll ? 0 : (prevWalls ? prevWalls.scrollTop : 0);
+  tagMgrResetScroll = false;
   var states = await getTags('state');
   var acts = await getTags('activity');
   var emotions = await getTags('emotion');
@@ -10028,12 +10564,12 @@ async function renderTagManager(){
     } catch (e) { /* ignore */ }
     var cardChips = lib.length ? lib.map(function (t) {
       var n = useCount[t] || 0;
-      return '<span class="tg-chip"><span class="tg-chip-nm">' + esc(t) + '</span>' +
+      return '<span class="tg-chip" data-tag="' + esc(t) + '"><span class="tg-chip-nm">' + esc(t) + '</span>' +
         '<small class="tg-num">' + (n ? n + ' 張' : '未用') + '</small>' +
         '<button type="button" class="tg-chip-x" data-del="' + esc(t) + '" aria-label="刪除 ' + esc(t) + '"><i data-lucide="x"></i></button></span>';
     }).join('') : '';
     host.innerHTML = tabs +
-      '<div class="imp-hint">卡片標籤庫：新增會出現在卡片編輯頁，也能在「本月主題」選；刪除會一併從所有卡片移除。</div>' +
+      '<div class="imp-hint">長按拖動排序，點一下改名；刪除會從所有卡片移除。</div>' +
       '<div class="tag-add-row"><input type="text" class="input" id="cardTagInput" placeholder="輸入新標籤（如：整理）" maxlength="12"><button class="bt-mini" id="cardTagAdd">新增</button></div>' +
       (cardChips ? '<div class="tg-wall">' + cardChips + '</div>' : '<div class="imp-hint">還沒有卡片標籤。</div>');
     host.querySelectorAll('.tg-chip-x').forEach(function (b) {
@@ -10043,15 +10579,16 @@ async function renderTagManager(){
     if (ci) ci.addEventListener('keydown', function (e) { if (e.key === 'Enter') addCardTagToLibrary(); });
     var ca = document.getElementById('cardTagAdd');
     if (ca) ca.onclick = function () { addCardTagToLibrary(); };
+    bindTagGestures(host);
     if (window.lucide) lucide.createIcons(host);
     return;
   }
 
   var hint = tagMgrType === 'emotion'
-    ? '<div class="imp-hint">情緒依「能量高低 × 正負向」分四類，新增時選一個維度；記錄頁可橫滑選取。</div>'
+    ? '<div class="imp-hint">長按拖動排序，點一下改名。</div>'
     : (tagMgrType === 'state'
-      ? '<div class="imp-hint">狀態依身體／心理分組，新增時選一個分類；記錄頁按分組顯示。</div>'
-      : '<div class="imp-hint">活動圖標可點鉛筆單獨更換，記錄頁會同步更新。</div>');
+      ? '<div class="imp-hint">長按拖動排序，點一下改名。</div>'
+      : '<div class="imp-hint">長按拖動排序，點一下改名；鉛筆可換圖標。</div>');
   var selHtml = '';
   if (tagMgrType === 'emotion') {
     selHtml = '<select class="input" id="tagMgrQuad" style="flex:0 0 auto;width:118px;">' +
@@ -10100,6 +10637,9 @@ async function renderTagManager(){
   host.innerHTML = tabs + hint + iconPick +
     '<div class="tag-add-row"><input type="text" class="input" id="tagMgrInput" placeholder="' + ph + '" maxlength="12">' + selHtml + '<button class="bt-mini" onclick="addTagFromManager()">新增</button></div>' +
     '<div class="tag-walls">' + groups + '</div>';
+  bindTagGestures(host);
+  var nw = host.querySelector('.tag-walls');
+  if (nw && keepScroll) nw.scrollTop = keepScroll;
   host.querySelectorAll('.tg-chip-x').forEach(function(b){
     b.addEventListener('click', function(){ delTagFromManager(b.dataset.del); });
   });
@@ -10147,6 +10687,12 @@ async function addTagFromManager(){
     tagMgrStateCat = extra.cat;
   }
   if (tagMgrType === 'activity') extra.icon = tagMgrIcon;
+  /* P47：新標籤排在最後（有手動排序時），不插進使用者排好的順序中間 */
+  var ordMax = -1;
+  (await ldb.tags.where('type').equals(tagMgrType).toArray()).forEach(function(x){
+    if (typeof x.ord === 'number' && x.ord > ordMax) ordMax = x.ord;
+  });
+  extra.ord = ordMax + 1;
   await ldb.tags.put(Object.assign({ type: tagMgrType, name: n, useCount:0, lastUsedAt:0, pinned:0, updatedAt:Date.now() }, extra));
   CloudSync.notifyLocalChange('tags', null);
   inp.value = '';
@@ -10161,6 +10707,356 @@ async function delTagFromManager(name){
   if (state.tab === 'record') await renderTagGroups();
   toast('已刪除「' + name + '」');
 }
+/* ---------- P47：標籤手勢（長按拖動排序 / 點一下改名） ---------- */
+var tgDrag = null;          /* { chip, ph, wall, dx, dy, moved } */
+var tgPressTimer = 0;
+var tgTouch = null;         /* { chip, x0, y0 } */
+var tgSuppressTapUntil = 0;
+
+function bindTagGestures(host){
+  if (host.dataset.tgG === '1') return;   /* host 會重複 render，只綁一次 */
+  host.dataset.tgG = '1';
+  host.addEventListener('contextmenu', function(e){ if (e.target.closest('.tg-chip')) e.preventDefault(); });
+  host.addEventListener('touchstart', tgTouchStart, { passive: true });
+  host.addEventListener('touchmove', tgTouchMove, { passive: false });
+  host.addEventListener('touchend', tgTouchEnd);
+  host.addEventListener('touchcancel', tgTouchEnd);
+  host.addEventListener('click', tgClickTap);
+  host.addEventListener('mousedown', tgMouseDown);   /* 桌面：按住拖 5px 即排序 */
+}
+/* 中斷（例如拖到一半按返回鍵關掉彈窗）時收拾殘局，下次開啟才不會卡住 */
+function tgResetGesture(){
+  clearTimeout(tgPressTimer);
+  if (tgDrag) {
+    if (tgDrag.ph && tgDrag.ph.parentElement) tgDrag.ph.parentElement.insertBefore(tgDrag.chip, tgDrag.ph);
+    if (tgDrag.ph) tgDrag.ph.remove();
+    tgDrag.chip.classList.remove('dragging');
+    tgDrag.chip.style.cssText = '';
+    tgUnpinModal(tgDrag.pin);
+  }
+  tgDrag = null; tgTouch = null; tgMouse = null;
+}
+var tgMouse = null;
+function tgMouseDown(e){
+  if (e.button !== 0) return;
+  var chip = e.target.closest('.tg-chip');
+  if (!chip || e.target.closest('.tg-chip-x, .tg-chip-ed, .tg-rename')) return;
+  tgMouse = { chip: chip, x0: e.clientX, y0: e.clientY, moved: false };
+  document.addEventListener('mousemove', tgMouseMove);
+  document.addEventListener('mouseup', tgMouseUp);
+}
+function tgMouseMove(e){
+  if (!tgMouse) return;
+  if (tgDrag) { e.preventDefault(); moveChipDrag(e.clientX, e.clientY); return; }
+  if (Math.abs(e.clientX - tgMouse.x0) > 5 || Math.abs(e.clientY - tgMouse.y0) > 5) {
+    tgMouse.moved = true;
+    startChipDrag(tgMouse.chip, tgMouse.x0, tgMouse.y0);
+    moveChipDrag(e.clientX, e.clientY);
+  }
+}
+function tgMouseUp(){
+  document.removeEventListener('mousemove', tgMouseMove);
+  document.removeEventListener('mouseup', tgMouseUp);
+  tgMouse = null;
+  if (tgDrag) finishChipDrag();
+}
+function tgTouchStart(e){
+  if (e.touches.length !== 1) return;
+  if (tgDrag && !document.body.contains(tgDrag.chip)) tgResetGesture();
+  var chip = e.target.closest('.tg-chip');
+  if (!chip || e.target.closest('.tg-chip-x, .tg-chip-ed, .tg-rename')) return;
+  tgTouch = { chip: chip, x0: e.touches[0].clientX, y0: e.touches[0].clientY };
+  clearTimeout(tgPressTimer);
+  tgPressTimer = setTimeout(function(){
+    if (!tgTouch || tgDrag) return;
+    if (navigator.vibrate) navigator.vibrate(12);
+    startChipDrag(tgTouch.chip, tgTouch.x0, tgTouch.y0);
+  }, 430);
+}
+function tgTouchMove(e){
+  if (!tgTouch) return;
+  var t = e.touches[0];
+  if (tgDrag) { if (e.cancelable) e.preventDefault(); moveChipDrag(t.clientX, t.clientY); return; }
+  /* 還沒進入拖動就滑動＝使用者要捲動清單，取消長按 */
+  if (Math.abs(t.clientX - tgTouch.x0) > 8 || Math.abs(t.clientY - tgTouch.y0) > 8) clearTimeout(tgPressTimer);
+}
+function tgTouchEnd(){
+  clearTimeout(tgPressTimer);
+  if (!tgDrag) { tgTouch = null; return; }
+  finishChipDrag();
+}
+function tgClickTap(e){
+  if (Date.now() < tgSuppressTapUntil) return;
+  var chip = e.target.closest('.tg-chip');
+  if (!chip || e.target.closest('.tg-chip-x, .tg-chip-ed, .tg-rename')) return;
+  startTagRename(chip);
+}
+/* 拖動期間把彈窗釘在目前位置，避免分組換行時高度變化把整個彈窗往上頂 */
+function tgPinModal(){
+  var root = document.querySelector('.modal-root.show'); if (!root) return null;
+  var m = root.querySelector('.modal'); if (!m) return null;
+  var pad = parseFloat(getComputedStyle(root).paddingTop) || 0;
+  var off = m.getBoundingClientRect().top - root.getBoundingClientRect().top - pad;
+  m.style.marginTop = Math.max(0, Math.round(off)) + 'px';
+  root.classList.add('tg-pin');
+  return { root: root, modal: m };
+}
+function tgUnpinModal(pin){
+  if (!pin) return;
+  pin.root.classList.remove('tg-pin');
+  pin.modal.style.marginTop = '';
+}
+function startChipDrag(chip, x, y){
+  var wall = chip.parentElement;
+  if (!wall) return;
+  var r = chip.getBoundingClientRect();
+  var ph = document.createElement('span');
+  ph.className = 'tg-ph';
+  ph.style.width = Math.round(r.width) + 'px';
+  ph.style.height = Math.round(r.height) + 'px';
+  wall.insertBefore(ph, chip);
+  chip.classList.add('dragging');
+  chip.style.width = Math.round(r.width) + 'px';
+  chip.style.height = Math.round(r.height) + 'px';
+  chip.style.left = Math.round(r.left) + 'px';
+  chip.style.top = Math.round(r.top) + 'px';
+  tgDrag = { chip: chip, ph: ph, wall: wall, dx: x - r.left, dy: y - r.top, moved: false, pin: tgPinModal() };
+  tgSuppressTapUntil = Date.now() + 900;
+}
+function chipRects(wall){
+  /* 用 offset 而非 getBoundingClientRect：FLIP 動畫中的 transform 不影響量測 */
+  var m = new Map();
+  var ks = wall.querySelectorAll('.tg-chip');
+  for (var i = 0; i < ks.length; i++) {
+    if (ks[i].classList.contains('dragging')) continue;
+    m.set(ks[i], { x: ks[i].offsetLeft, y: ks[i].offsetTop });
+  }
+  return m;
+}
+function chipFlip(wall, snap){
+  var ks = wall.querySelectorAll('.tg-chip');
+  for (var i = 0; i < ks.length; i++) {
+    var el = ks[i];
+    if (el.classList.contains('dragging')) continue;
+    var b = snap.get(el); if (!b) continue;
+    var dx = b.x - el.offsetLeft, dy = b.y - el.offsetTop;
+    if (Math.abs(dx) < 1 && Math.abs(dy) < 1) continue;
+    el.style.transition = 'none';
+    el.style.transform = 'translate(' + dx + 'px,' + dy + 'px)';
+    el.offsetWidth;   /* 強制 reflow，讓下一步的 transform 有起點 */
+    el.style.transition = 'transform .19s cubic-bezier(.3,.7,.3,1)';
+    el.style.transform = '';
+    el.dataset.flip = '1';
+  }
+  setTimeout(function(){
+    wall.querySelectorAll('.tg-chip[data-flip]').forEach(function(el){
+      el.style.transition = ''; el.style.transform = ''; delete el.dataset.flip;
+    });
+  }, 240);
+}
+function moveChipDrag(x, y){
+  var d = tgDrag; if (!d) return;
+  d.chip.style.left = (x - d.dx) + 'px';
+  d.chip.style.top = (y - d.dy) + 'px';
+  d.moved = true;
+  var wall = d.wall;
+  /* 靠近清單上下緣時自動捲動 */
+  var sc = wall.closest('.tag-walls');
+  if (sc) {
+    var sr = sc.getBoundingClientRect();
+    if (y < sr.top + 38) sc.scrollTop -= 9;
+    else if (y > sr.bottom - 38 && y < sr.bottom + 70) sc.scrollTop += 9;
+  }
+  var kids = [];
+  for (var i = 0; i < wall.children.length; i++) {
+    var el = wall.children[i];
+    if (el === d.ph || el === d.chip || !el.classList.contains('tg-chip')) continue;
+    kids.push(el);
+  }
+  var snap = kids.length < 90 ? chipRects(wall) : null;
+  /* 以分組牆的 padding 左上角換算手指座標；offset 不受拖動中的 transform 影響 */
+  var wr = wall.getBoundingClientRect();
+  var px = x - wr.left - wall.clientLeft;
+  var py = y - wr.top - wall.clientTop;
+  var before = null;
+  for (var j = 0; j < kids.length; j++) {
+    var k = kids[j];
+    var kl = k.offsetLeft, kt = k.offsetTop, kw = k.offsetWidth, kh = k.offsetHeight;
+    if (py < kt) { before = k; break; }
+    if (py <= kt + kh && px < kl + kw / 2) { before = k; break; }
+  }
+  var changed = false;
+  if (before) {
+    if (d.ph.nextElementSibling !== before) { wall.insertBefore(d.ph, before); changed = true; }
+  } else if (d.ph.nextElementSibling !== null) {
+    wall.appendChild(d.ph); changed = true;
+  }
+  if (changed && snap) chipFlip(wall, snap);
+}
+function finishChipDrag(){
+  var d = tgDrag; if (!d) return;
+  tgDrag = null;
+  d.chip.classList.remove('dragging');
+  d.chip.style.cssText = '';
+  if (d.ph.parentElement) d.ph.parentElement.insertBefore(d.chip, d.ph);
+  d.ph.remove();
+  tgUnpinModal(d.pin);
+  tgTouch = null;
+  tgSuppressTapUntil = Date.now() + 350;
+  if (d.moved) persistTagOrder(d.wall);
+}
+async function persistTagOrder(wall){
+  var names = [];
+  wall.querySelectorAll('.tg-chip[data-tag]').forEach(function(c){ names.push(c.dataset.tag); });
+  if (!names.length) return;
+  if (tagMgrType === 'card') {
+    var lib = await cardTagLibrary();
+    var ordered = names.slice();
+    lib.forEach(function(t){ if (ordered.indexOf(t) < 0) ordered.push(t); });
+    await setSetting('cardTagManual', JSON.stringify(ordered.slice(0, 200)));
+    await syncCardTagLibrary();
+    await drawCards();
+    return;
+  }
+  /* 每個分組牆給一段獨立的 ord 區間，避免跨分組撞號 */
+  var base = 0;
+  var sc = wall.closest('.tag-walls');
+  if (sc) {
+    var all = sc.querySelectorAll('.tg-wall');
+    for (var w = 0; w < all.length; w++) if (all[w] === wall) base = w * 1000;
+  }
+  for (var i = 0; i < names.length; i++) {
+    var rec = await ldb.tags.get([tagMgrType, names[i]]);
+    if (rec && rec.ord !== base + i) { rec.ord = base + i; await ldb.tags.put(rec); }
+  }
+  CloudSync.notifyLocalChange('tags', null);
+  if (state.tab === 'record') await renderTagGroups();
+}
+/* 點膠囊改名：直接原地換成輸入框，Enter／失焦儲存，Esc 取消 */
+function startTagRename(chip){
+  if (chip.querySelector('.tg-rename')) return;
+  var nm = chip.querySelector('.tg-chip-nm'); if (!nm) return;
+  var old = chip.dataset.tag || nm.textContent;
+  var inp = document.createElement('input');
+  inp.type = 'text';
+  inp.className = 'tg-rename';
+  inp.maxLength = 12;
+  inp.value = old;
+  inp.style.width = Math.min(170, Math.max(56, old.length * 13 + 20)) + 'px';
+  nm.style.display = 'none';
+  chip.insertBefore(inp, nm.nextSibling);
+  chip.classList.add('editing');
+  var done = false;
+  function finish(save){
+    if (done) return; done = true;
+    var v = inp.value.trim().replace(/\s+/g, ' ').slice(0, 12);
+    inp.remove();
+    nm.style.display = '';
+    chip.classList.remove('editing');
+    if (save && v && v !== old) renameTag(tagMgrType, old, v);
+    else renderTagManager();
+  }
+  inp.addEventListener('input', function(){
+    inp.style.width = Math.min(170, Math.max(56, inp.value.length * 13 + 20)) + 'px';
+  });
+  inp.addEventListener('keydown', function(e){
+    if (e.key === 'Enter') { e.preventDefault(); finish(true); }
+    else if (e.key === 'Escape') { e.preventDefault(); finish(false); }
+  });
+  inp.addEventListener('blur', function(){ finish(true); });
+  setTimeout(function(){ try { inp.focus(); inp.select(); } catch (e) {} }, 30);
+}
+/* 改名：主鍵是 [type+name]，所以要「新增一筆新的 + 刪掉舊的」，
+   再把所有引用舊名字的地方一起換掉（每日記錄、卡片標籤、本月主題）。 */
+async function renameTag(type, oldName, rawNew){
+  var newName = String(rawNew || '').trim().replace(/\s+/g, ' ').slice(0, 12);
+  if (!newName) { toast('標籤名稱不能空白'); await renderTagManager(); return; }
+  if (newName === oldName) { await renderTagManager(); return; }
+  if (type === 'card') {
+    /* 卡片標籤不一定在 tags 表裡（可能只存在卡片或手動清單），用標籤庫判斷 */
+    var lib = await cardTagLibrary();
+    if (lib.indexOf(oldName) < 0) { await renderTagManager(); return; }
+    if (lib.indexOf(newName) >= 0) { toast('已經有「' + newName + '」'); await renderTagManager(); return; }
+    var oldRec = await ldb.tags.get(['card', oldName]);
+    if (oldRec) {
+      await ldb.tags.put(Object.assign({}, oldRec, { name: newName, updatedAt: Date.now() }));
+      await ldb.tags.delete(['card', oldName]);
+    }
+  } else {
+    var rec = await ldb.tags.get([type, oldName]);
+    if (!rec) return;
+    if (await ldb.tags.get([type, newName])) { toast('已經有「' + newName + '」'); await renderTagManager(); return; }
+
+    /* 改名會換主鍵：沒有手動順序的標籤會掉到索引尾端。
+       先把目前顯示順序固化成 ord，改名後位置不跳。 */
+    if (typeof rec.ord !== 'number') {
+      var snapshot = await getTags(type);
+      for (var k = 0; k < snapshot.length; k++) {
+        var st = snapshot[k];
+        if (st.ord !== k) { st.ord = k; await ldb.tags.put(st); }
+      }
+      rec = await ldb.tags.get([type, oldName]);
+    }
+
+    await ldb.tags.put(Object.assign({}, rec, { name: newName, updatedAt: Date.now() }));
+    await ldb.tags.delete([type, oldName]);
+  }
+
+  if (type === 'state' || type === 'activity' || type === 'emotion') {
+    var field = type === 'state' ? 'stateTags' : (type === 'activity' ? 'activityTags' : 'detailMoods');
+    var logs = await ldb.dailyLogs.toArray();
+    var touched = false;
+    for (var i = 0; i < logs.length; i++) {
+      var l = logs[i], arr = l[field];
+      if (Array.isArray(arr) && arr.indexOf(oldName) >= 0) {
+        l[field] = arr.map(function(t){ return t === oldName ? newName : t; });
+        await ldb.dailyLogs.put(l);
+        touched = true;
+      }
+    }
+    if (touched) CloudSync.notifyLocalChange('dailyLogs', null);
+    /* 記憶體裡的已選清單同步換名，記錄頁不用重載 */
+    var sel = state.selecting && state.selecting[type];
+    if (sel && sel.has(oldName)) { sel.delete(oldName); sel.add(newName); }
+    if (type === 'emotion' && state.detailMoods && state.detailMoods.has(oldName)) {
+      state.detailMoods.delete(oldName); state.detailMoods.add(newName);
+    }
+  } else if (type === 'card') {
+    var cards = await ldb.cards.toArray();
+    var cardsTouched = false;
+    for (var c = 0; c < cards.length; c++) {
+      var card = cards[c];
+      if (Array.isArray(card.tags) && card.tags.indexOf(oldName) >= 0) {
+        card.tags = card.tags.map(function(t){ return t === oldName ? newName : t; });
+        await ldb.cards.put(card);
+        cardsTouched = true;
+      }
+    }
+    if (cardsTouched) CloudSync.notifyLocalChange('cards', null);
+    var manual = (await cardTagsManual()).map(function(t){ return t === oldName ? newName : t; });
+    await setSetting('cardTagManual', JSON.stringify(manual.filter(function(t, i){ return manual.indexOf(t) === i; })));
+    try {
+      var th = JSON.parse(await getSetting('themeMonthTags', '[]') || '[]');
+      if (Array.isArray(th)) {
+        var nth = th.map(function(t){ return t === oldName ? newName : t; });
+        monthThemeTags = nth;
+        await setSetting('themeMonthTags', JSON.stringify(nth));
+      }
+    } catch (e) { /* ignore */ }
+    try {
+      var h = JSON.parse(localStorage.getItem(CARD_TAG_HIST_KEY) || '[]');
+      if (Array.isArray(h)) localStorage.setItem(CARD_TAG_HIST_KEY, JSON.stringify(h.map(function(t){ return t === oldName ? newName : t; })));
+    } catch (e) { /* ignore */ }
+    await syncCardTagLibrary();
+    await drawCards();
+  }
+
+  CloudSync.notifyLocalChange('tags', null);
+  await renderTagManager();
+  if (state.tab === 'record') await renderTagGroups();
+  if (typeof renderThemeStrip === 'function') await renderThemeStrip();
+  toast('已改名為「' + newName + '」');
+}
 /* ---------- 卡片標籤庫：增 / 減 ---------- */
 async function addCardTagToLibrary() {
   var inp = document.getElementById('cardTagInput'); if (!inp) return;
@@ -10168,9 +11064,9 @@ async function addCardTagToLibrary() {
   if (!n) { toast('先輸入標籤名稱'); return; }
   var lib = await cardTagLibrary();
   if (lib.indexOf(n) >= 0) { toast('這個標籤已經存在'); return; }
-  var manual = await cardTagsManual();
-  manual.unshift(n);
-  await setSetting('cardTagManual', JSON.stringify(manual.slice(0, 40)));
+  /* 新標籤接在最後，保留使用者拖出來的順序 */
+  var manual = lib.concat([n]);
+  await setSetting('cardTagManual', JSON.stringify(manual.slice(0, 200)));
   await syncCardTagLibrary();
   inp.value = '';
   await renderTagManager();
@@ -11746,6 +12642,7 @@ async function init() {
   await renderQuick();
 
   renderSyncStatus();
+  renderStarBadge();
   CloudSync.init();
   PWA.init();
   HealthSync.init(); /* 小米運動健康：開啟時靜默拉取（僅在設定啟用時） */
