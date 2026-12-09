@@ -360,6 +360,34 @@ body { font-family:'Nunito',system-ui,sans-serif; background:var(--bg); color:va
   margin:0 0 9px;letter-spacing:.01em;}
 .tg-tip svg{width:12px;height:12px;stroke-width:2.2;flex:0 0 auto;}
 .tg-tip b{color:var(--primary-dark);font-weight:900;}
+/* 長按狀態標籤 → 換組面板 */
+.tg-sheet-wrap{position:fixed;inset:0;z-index:80;display:flex;align-items:flex-end;justify-content:center;}
+.tg-sheet-bd{position:absolute;inset:0;background:rgba(30,28,60,.42);opacity:0;transition:opacity .2s ease;}
+.tg-sheet-wrap.show .tg-sheet-bd{opacity:1;}
+.tg-sheet{position:relative;width:100%;max-width:420px;max-height:86vh;overflow-y:auto;background:var(--card);
+  border-radius:24px 24px 0 0;padding:10px 16px calc(14px + env(safe-area-inset-bottom));
+  box-shadow:0 -18px 44px -20px rgba(40,28,60,.42);transform:translateY(102%);
+  transition:transform .28s cubic-bezier(.3,.85,.3,1);scrollbar-width:none;}
+.tg-sheet::-webkit-scrollbar{display:none;}
+.tg-sheet-wrap.show .tg-sheet{transform:translateY(0);}
+.tg-sh-grip{width:38px;height:4px;border-radius:99px;background:#E3DFEF;margin:2px auto 12px;}
+.tg-sh-hd{padding:0 2px 11px;}
+.tg-sh-hd b{display:block;font-size:14px;font-weight:900;color:var(--ink);line-height:1.35;}
+.tg-sh-hd small{display:block;margin-top:3px;font-size:10.5px;font-weight:700;color:var(--muted);}
+.tg-sh-opt{display:flex;align-items:center;gap:9px;width:100%;border:1.5px solid #EDEAF5;background:var(--card);
+  border-radius:13px;padding:10px 12px;margin-bottom:6px;font-family:inherit;cursor:pointer;text-align:left;
+  transition:border-color .16s ease,background .16s ease;}
+.tg-sh-opt .tg-sh-nm{flex:1;font-size:12.5px;font-weight:900;color:var(--ink);}
+.tg-sh-opt .tg-sh-ct{font-size:9.5px;font-weight:800;color:var(--muted);background:#F5F3FA;border-radius:99px;padding:2px 8px;}
+.tg-sh-opt .tg-sh-tick{width:17px;height:17px;border-radius:50%;border:1.5px solid #DDD8EA;display:grid;
+  place-items:center;color:transparent;flex:0 0 auto;}
+.tg-sh-opt .tg-sh-tick svg{width:11px;height:11px;stroke-width:3;}
+.tg-sh-opt.on{border-color:var(--primary);background:var(--soft);}
+.tg-sh-opt.on .tg-sh-nm{color:var(--primary-dark);}
+.tg-sh-opt.on .tg-sh-tick{background:var(--primary);border-color:var(--primary);color:#fff;}
+.tg-sh-cancel{width:100%;margin-top:4px;border:none;background:transparent;font-family:inherit;
+  font-size:12px;font-weight:900;color:var(--muted);padding:10px;cursor:pointer;border-radius:10px;}
+.tg-sh-cancel:active{background:#F5F3FA;}
 .tg-empty{padding:18px 4px;text-align:center;font-size:11px;font-weight:800;color:var(--muted);line-height:1.8;}
 .tg-rename{border:none;outline:none;background:transparent;font-family:inherit;font-size:12px;
   font-weight:800;color:var(--ink);padding:0 0 0 1px;height:20px;line-height:20px;min-width:40px;}
@@ -2968,6 +2996,92 @@ body.c2-dragmode .tabbar{pointer-events:none}
   .wish-toggle .cv{transition:none}
   .dex-p i{transition:none}
 }
+/* ---------------- 成就：只記累積，不寫下一階 ---------------- */
+.modal.ach-modal{background:var(--bg)}
+.ach-lead{font-size:11.5px;font-weight:800;color:var(--muted);line-height:1.72;margin:-5px 2px 17px;letter-spacing:.005em}
+.ach-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px 6px}
+.ach-cell{display:flex;flex-direction:column;align-items:center;gap:6px;padding:3px 0 0;border:0;background:none;
+  font-family:inherit;cursor:pointer;border-radius:16px;-webkit-tap-highlight-color:transparent;
+  animation:achvIn .42s cubic-bezier(.2,.9,.3,1) both}
+.ach-cell:active{transform:scale(.96);transition:transform .12s}
+.ach-cell:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
+@keyframes achvIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.ach-badge{position:relative;width:70px;height:70px;display:grid;place-items:center}
+.ach-frame{position:absolute;inset:0;width:100%;height:100%;display:block}
+.ach-badge .ach-ic{position:relative;z-index:1;display:block;line-height:0;color:#BDB6C9}
+.ach-badge .ach-ic svg{width:24px;height:24px;stroke-width:1.65}
+.ach-cell.on .ach-badge .ach-ic{color:var(--ach-ink)}
+.ach-cell.lock .ach-badge{opacity:.92}
+.ach-num{height:23px;display:flex;align-items:flex-end;justify-content:center;font-size:21px;font-weight:900;line-height:1;color:var(--ach-ink);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.ach-num.q{font-size:16px;letter-spacing:.1em;color:#C1BACD}
+.ach-name{height:12px;display:flex;align-items:center;justify-content:center;font-size:9.5px;font-weight:900;color:#766F86;line-height:1.15;text-align:center;max-width:100%;letter-spacing:.01em}
+.ach-name.q{color:#B4ADC2;font-weight:800;font-size:9px}
+
+/* 紀念詳情 */
+.ach-det{text-align:center;padding:2px 2px 0}
+.ach-det-badge{position:relative;width:126px;height:126px;margin:2px auto 8px;display:grid;place-items:center}
+.ach-det-badge .ach-ic{position:relative;z-index:1;display:block;line-height:0;color:var(--ach-ink)}
+.ach-det-badge .ach-ic svg{width:46px;height:46px;stroke-width:1.55}
+.ach-det-num{font-size:42px;font-weight:900;line-height:1;color:var(--ach-ink);letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.ach-det-num.q{color:#C1BACD;font-size:32px;letter-spacing:.12em}
+.ach-det-name{font-size:12.5px;font-weight:900;color:var(--ink);letter-spacing:.04em;margin-top:8px}
+.ach-when{display:inline-block;margin-top:13px;padding:5px 13px;border-radius:99px;background:#FBF3DF;
+  color:#A2813D;font-size:11px;font-weight:900;letter-spacing:.05em}
+.ach-quote{font-size:13.5px;font-weight:800;color:#403A52;line-height:1.92;margin:15px 3px 0;text-wrap:balance}
+.ach-mystery{display:flex;align-items:flex-start;gap:7px;justify-content:center;margin:14px 4px 0;
+  font-size:10.5px;font-weight:800;color:#A09AAD;line-height:1.62;text-align:left}
+.ach-mystery svg{width:13px;height:13px;flex:0 0 auto;margin-top:2px;color:#C3B9D8}
+.ach-det .btn{margin-top:18px}
+
+/* 自訂里程碑 */
+.ach-sec{display:flex;align-items:center;gap:9px;margin:23px 2px 11px}
+.ach-sec b{font-size:12px;font-weight:900;color:var(--ink);letter-spacing:.02em;white-space:nowrap}
+.ach-sec .ln{flex:1;height:1px;background:var(--bd)}
+.ach-empty{font-size:10.5px;font-weight:700;color:var(--muted);line-height:1.75;margin:0 2px 12px}
+.ach-cst{display:flex;align-items:center;gap:10px;width:100%;padding:11px 12px;margin-bottom:8px;
+  border:1px solid var(--bd);border-radius:14px;background:var(--card);font-family:inherit;cursor:pointer;text-align:left}
+.ach-cst:active{transform:scale(.99)}
+.ach-cst .cst-ic{flex:0 0 auto;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:#FBF3DF;color:#A2813D}
+.ach-cst .cst-ic svg{width:15px;height:15px}
+.ach-cst .cst-tx{flex:1;min-width:0}
+.ach-cst .cst-tx b{display:block;font-size:12.5px;font-weight:900;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ach-cst .cst-tx small{display:block;font-size:10px;font-weight:800;color:var(--muted);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ach-cst .cst-go{flex:0 0 auto;color:#C4BDD0;display:block;line-height:0}
+.ach-cst .cst-go svg{width:15px;height:15px}
+.ach-add{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;padding:11px;border-radius:14px;
+  border:1.5px dashed #D8D2E2;background:transparent;color:#7E7690;font-family:inherit;font-size:12px;font-weight:900;cursor:pointer}
+.ach-add svg{width:14px;height:14px}
+.ach-add:active{background:#F6F4F9}
+.ach-note-field textarea{min-height:64px;resize:vertical;line-height:1.6}
+.ach-del{margin-top:10px;border:0;background:none;font-family:inherit;font-size:10.5px;font-weight:900;color:#A9A2B6;cursor:pointer;padding:6px}
+.ach-del.ask{color:var(--danger)}
+
+/* 頂部里程碑提示 */
+.ach-pop-wrap{position:fixed;top:calc(12px + env(safe-area-inset-top));left:0;right:0;z-index:96;
+  display:flex;flex-direction:column;align-items:center;gap:8px;padding:0 14px;pointer-events:none}
+.ach-pop{display:flex;align-items:center;gap:10px;max-width:100%;background:#2F2A42;color:#fff;
+  border-radius:16px;padding:10px 14px;box-shadow:0 18px 36px -16px rgba(30,24,52,.6);
+  animation:achvDrop .46s cubic-bezier(.2,.9,.3,1) both}
+.ach-pop.out{animation:achvUp .3s ease both}
+.ach-pop .pp-ic{flex:0 0 auto;width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.12);
+  display:grid;place-items:center;color:#EFD9A4}
+.ach-pop .pp-ic svg{width:15px;height:15px}
+.ach-pop .pp-tx{min-width:0}
+.ach-pop .pp-tx b{display:block;font-size:9.5px;font-weight:900;color:#C9C1E0;letter-spacing:.14em}
+.ach-pop .pp-tx span{display:block;font-size:11.5px;font-weight:800;line-height:1.55;margin-top:2px}
+@keyframes achvDrop{from{opacity:0;transform:translateY(-14px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes achvUp{to{opacity:0;transform:translateY(-10px)}}
+@media (max-width:340px){
+  .ach-badge{width:62px;height:62px}
+  .ach-num{font-size:19px;height:21px}
+  .ach-grid{gap:12px 4px}
+  .ach-det-badge{width:112px;height:112px}
+  .ach-lead{font-size:10.5px;margin-bottom:13px}
+  .ach-sec{margin:17px 2px 9px}
+}
+@media (prefers-reduced-motion: reduce){
+  .ach-cell,.ach-pop,.ach-pop.out{animation:none!important}
+}
 .dr-star{margin-left:auto;font-size:10.5px;font-weight:900;color:#BDB7C6;font-variant-numeric:tabular-nums;
   display:none;letter-spacing:.02em}
 .dr-star.on{display:block}
@@ -4622,10 +4736,11 @@ async function seedTags() {
   const c = await ldb.tags.count();
   if (c > 0) return;
   const tomb = await tagTombMap();
+  const retired = await tagRetiredMap();
   const items = [];
   const now = Date.now();
-  DEFAULT_STATE_TAGS.forEach((n) => { if (!tomb['state|' + n]) items.push({ type: 'state', name: n, useCount: 0, lastUsedAt: 0, pinned: 0, updatedAt: now }); });
-  DEFAULT_ACTIVITY_TAGS.forEach((n) => { if (!tomb['activity|' + n]) items.push({ type: 'activity', name: n, useCount: 0, lastUsedAt: 0, pinned: 0, updatedAt: now }); });
+  DEFAULT_STATE_TAGS.forEach((n) => { if (!tomb['state|' + n] && !retired['state|' + n]) items.push({ type: 'state', name: n, useCount: 0, lastUsedAt: 0, pinned: 0, updatedAt: now }); });
+  DEFAULT_ACTIVITY_TAGS.forEach((n) => { if (!tomb['activity|' + n] && !retired['activity|' + n]) items.push({ type: 'activity', name: n, useCount: 0, lastUsedAt: 0, pinned: 0, updatedAt: now }); });
   if (!items.length) return;
   await ldb.tags.bulkPut(items);
   CloudSync.notifyLocalChange('tags', null);
@@ -4643,10 +4758,11 @@ const EXTRA_ACTIVITIES = [
 async function seedActivityExtras() {
   const existing = new Set((await ldb.tags.where('type').equals('activity').toArray()).map(function(t){ return t.name; }));
   const tomb = await tagTombMap();
+  const retired = await tagRetiredMap();
   const now = Date.now();
   const items = [];
   EXTRA_ACTIVITIES.forEach(function(pair){
-    if (!existing.has(pair[0]) && !tomb['activity|' + pair[0]]) items.push({ type:'activity', name:pair[0], icon:pair[1], useCount:0, lastUsedAt:0, pinned:0, updatedAt:now });
+    if (!existing.has(pair[0]) && !tomb['activity|' + pair[0]] && !retired['activity|' + pair[0]]) items.push({ type:'activity', name:pair[0], icon:pair[1], useCount:0, lastUsedAt:0, pinned:0, updatedAt:now });
   });
   if (items.length) {
     await ldb.tags.bulkPut(items);
@@ -5586,6 +5702,7 @@ function restFinish() {
   var doneMin = restMinLabel(restTotal);
   closeRestModal();
   toast(doneMin + '到了，慢慢回來。');
+  achvBump('rest');
 }
 function closeRestModal() {
   restStop();
@@ -5833,6 +5950,7 @@ function finishDraft() {
   markDraftStarted(c.id);
   timer = null;
   toast('已啟動「' + c.name + '」· 1 分鐘草稿不算完成，想接著做就點時間線');
+  achvBump('draft');
   Promise.resolve(renderCards()).catch(function () {});
   Promise.resolve(renderSchedule()).catch(function () {});
 }
@@ -5877,6 +5995,7 @@ async function confirmCompletion(cardId) {
   const cheer = CHEERS[Math.floor(Math.random() * CHEERS.length)];
   toast('＋' + starsForCard({ duration: doneMin }) + ' 星　' + cheer);
   renderStarBadge();
+  achvSoon();
   Promise.resolve(s2ButlerCheer()).catch(function () { /* 管家氣泡靜默失敗 */ });
   timer = null;
   renderCards();
@@ -7120,6 +7239,7 @@ async function sleepCard(id) {
   await ldb.cards.update(id, { isSleeping: true, sleptAt: Date.now() });
   CloudSync.notifyLocalChange('cards', null);
   toast('已送入休眠，想起來再喚醒它');
+  achvBump('sleep');
   await renderCards();
   await drawCards();
 }
@@ -7231,8 +7351,12 @@ async function renderRecord(date) {
     tags: Array.isArray(log.sleepTags) ? log.sleepTags : [],
     napMin: log.napMin || 0, napStart: log.napStart || null, napEnd: log.napEnd || null
   } : { start: '', end: '', hours: null, min: null, quality: null, tags: [], napMin: 0, napStart: null, napEnd: null };
-  state.selecting.state = new Set(log && log.stateTags ? log.stateTags : []);
-  state.selecting.activity = new Set(log && log.activityTags ? log.activityTags : []);
+  /* 舊紀錄若留著已刪除／已改名的標籤，不要讓它變成看不見的已選項 */
+  const _tgTomb = await tagTombMap();
+  const _tgRet = await tagRetiredMap();
+  const _tgGone = function (type, n) { return !!(_tgTomb[type + '|' + n] || _tgRet[type + '|' + n]); };
+  state.selecting.state = new Set((log && log.stateTags ? log.stateTags : []).filter(function (n) { return !_tgGone('state', n); }));
+  state.selecting.activity = new Set((log && log.activityTags ? log.activityTags : []).filter(function (n) { return !_tgGone('activity', n); }));
   state.bowelCount = log && log.bowelCount != null ? log.bowelCount : 0;
   state.bowelLogged = !!(log && (log.bowelLogged || (log.bowelCount || 0) > 0 || log.bowelType));   /* P45 */
   state.bowelType = log && log.bowelType ? log.bowelType : null;
@@ -7240,7 +7364,7 @@ async function renderRecord(date) {
   state.drinks = logDrinks(log);          /* P44：舊 waterCups 自動視為純水 */
   state.workout = logWorkout(log);        /* P44：兼容健康同步與舊 exercise 布林 */
   state.mood = normMood(log && log.mood);   /* 保留舊資料相容（復盤 / 匯出仍會讀取） */
-  state.detailMoods = new Set(log && Array.isArray(log.detailMoods) ? log.detailMoods : []);
+  state.detailMoods = new Set((log && Array.isArray(log.detailMoods) ? log.detailMoods : []).filter(function (n) { return !_tgGone('emotion', n); }));
   state.vitals = log && log.vitals ? log.vitals : {x:.5, y:.5, energy:5, stress:5, focus:5};  /* P29 */
   state.focus = log && log.focus ? Math.max(1, Math.min(5, log.focus))
     : (log && log.vitals && log.vitals.focus != null ? Math.max(1, Math.min(5, Math.round(log.vitals.focus / 2))) : 4);  /* P41/P42 含舊 vitals.focus 遷移 */
@@ -7391,6 +7515,33 @@ const ACT_ICON = {
 };
 const ACTIVITY_ICON_CHOICES = ['sparkles','dumbbell','coffee','briefcase','book-open','graduation-cap','bed','moon','utensils','cooking-pot','apple','cup-soda','plane','stethoscope','phone','wifi-off','music','headphones','mic','film','video','brush','spray-can','shopping-bag','shopping-cart','armchair','users','handshake','heart','compass','footprints','droplets','flower-2','notebook-pen','play','palette','bike','car','house','laptop','target','sun','sprout'];
 function actIcon(name){ return ACT_ICON[name] || 'sparkles'; }
+/* ---------- 復盤的參考元素用「同一組意思」算，不認死一個字 ----------
+   使用者把「睡眠」改成「午睡」、把「學習」改成「看書」之後，
+   復盤仍然認得那是同一件事：只要落在同一組就計一次。 */
+const ACT_SYNONYMS = {
+  '睡眠':   ['睡眠','睡覺','午睡','午覺','睡午覺','小睡','補眠','打盹','睡一覺'],
+  '運動':   ['運動','運動健身','健身','跑步','游泳','瑜伽','跳舞','散步','行山','爬山','單車','拉筋','拉伸'],
+  '學習':   ['學習','看書','睇書','閱讀','上課','自學','寫筆記','練習'],
+  '工作加班': ['工作加班','加班','OT','趕工','工作','開會'],
+  '興趣':   ['興趣','手作','畫畫','攝影','烘焙','彈琴','唱歌','寫作','拼圖','遊戲','看電影','追劇'],
+  '戶外活動': ['戶外活動','戶外','行山','露營','海邊','公園','曬太陽','野餐'],
+  '朋友聚會': ['朋友聚會','朋友','和朋友','聚會','聚餐','約會','見朋友'],
+  '家庭活動': ['家庭活動','家庭','家人','陪家人','回家吃飯','家務'],
+  '獨處放鬆': ['獨處放鬆','獨處','一個人','自己一個','放空','發呆']
+};
+const STATE_SYNONYMS = {
+  '疲憊':   ['疲憊','疲倦','疲累','很累','累','乏力','沒力'],
+  '睡眠不足': ['睡眠不足','睡不夠','睡不飽','睡不好','熬夜','晚睡','失眠']
+};
+function _synIndex(groups){
+  var idx = {};
+  Object.keys(groups).forEach(function(g){
+    groups[g].forEach(function(n){ idx[n] = groups[g]; });
+  });
+  return idx;
+}
+const ACT_SYN_INDEX = _synIndex(ACT_SYNONYMS);
+const STATE_SYN_INDEX = _synIndex(STATE_SYNONYMS);
 /* ---------- P29：狀態標籤分類 ---------- */
 const STATE_CATS = {
   mental:{ name:'精神狀態', items:['焦慮','情緒低落','疲憊','壓力大','專注','分心'] },
@@ -9377,9 +9528,14 @@ async function saveLog() {
   const sleepHours = sl.hours != null ? sl.hours : calcSleepHours(sleepStart, sleepEnd);
   const pressure = meterValue($('#logPressure'));
   const exercise = !!state.workout;   /* P44：運動改由類型化資料推導 */
-  const stateTags = Array.from(state.selecting.state);
-  const activityTags = Array.from(state.selecting.activity);
-  const detailMoods = Array.from(state.detailMoods || []);
+  /* 已刪除／已改名的標籤：歷史紀錄裡可能還留著舊名，
+     存檔時不要順手把它重建回來，也不要再寫回當天 */
+  const _tomb = await tagTombMap();
+  const _ret = await tagRetiredMap();
+  const _gone = function (type, n) { return !!(_tomb[type + '|' + n] || _ret[type + '|' + n]); };
+  const stateTags = Array.from(state.selecting.state).filter(function (n) { return !_gone('state', n); });
+  const activityTags = Array.from(state.selecting.activity).filter(function (n) { return !_gone('activity', n); });
+  const detailMoods = Array.from(state.detailMoods || []).filter(function (n) { return !_gone('emotion', n); });
   const vitals = state.vitals || {x:.5, y:.5, energy:5, stress:5, focus:5};
   // 當日整體能量流向：由該日最後一條完成記錄的流向推導（無則留空）
   const dayStart = parseDate(ds).getTime();
@@ -9418,6 +9574,7 @@ async function saveLog() {
   CloudSync.notifyLocalChange('dailyLogs', ds);
   CloudSync.notifyLocalChange('tags', null);
   toast('已保存 ' + mdStr(parseDate(ds)) + ' 的記錄');
+  achvSoon();
   if (isToday) renderEnergyMeta();
   renderReview();
   renderQuick();
@@ -9440,7 +9597,18 @@ const WHEEL_DIMS = [
 function clamp10(v) { return Math.max(0, Math.min(10, v)); }
 function countDays(logs, pred) { return logs.filter(pred).length; }
 function tagCount(logs, field, names) {
-  return logs.reduce((n, l) => n + (Array.isArray(l[field]) && l[field].some(t => names.indexOf(t) >= 0) ? 1 : 0), 0);
+  /* 活動／狀態都先展開成同一組同義詞，回報時仍用原本那個參考名 */
+  var idx = field === 'activityTags' ? ACT_SYN_INDEX : (field === 'stateTags' ? STATE_SYN_INDEX : null);
+  var want = {};
+  names.forEach(function (n) {
+    want[n] = 1;
+    var g = idx && idx[n];
+    if (g) g.forEach(function (x) { want[x] = 1; });
+  });
+  return logs.reduce(function (n, l) {
+    var arr = Array.isArray(l[field]) ? l[field] : [];
+    return n + (arr.some(function (t) { return want[t]; }) ? 1 : 0);
+  }, 0);
 }
 /* 計算某一週（weekOffset: 0=本週, -1=上週）的 8 維分數 */
 async function s2WheelCompute(weekOffset, span) {
@@ -9488,7 +9656,7 @@ async function s2WheelCompute(weekOffset, span) {
     score: clamp10((growCards / 4) * 6 + (study / 4) * 4),
     reasons: [
       R('成長完成', growCards + ' 次', growCards, '完成卡片', '次'),
-      R('學習', study + ' 天', study, '標記「學習」', '天'),
+      R('學習', study + ' 天', study, '含看書、上課等相近標籤', '天'),
     ],
   };
 
@@ -9499,7 +9667,7 @@ async function s2WheelCompute(weekOffset, span) {
     score: clamp10((relaxCards / 4) * 5 + (fun / 4) * 5),
     reasons: [
       R('放鬆完成', relaxCards + ' 次', relaxCards, '完成卡片', '次'),
-      R('興趣/戶外', fun + ' 天', fun, '標記「興趣」或「戶外活動」', '天'),
+      R('興趣/戶外', fun + ' 天', fun, '含興趣、戶外等相近標籤', '天'),
     ],
   };
 
@@ -9514,7 +9682,7 @@ async function s2WheelCompute(weekOffset, span) {
   const family = tagCount(logs, 'activityTags', ['家庭活動']);
   dims.family = {
     score: clamp10((family / 4) * 10),
-    reasons: [ R('家庭活動', family + ' 天', family, '標記「家庭活動」', '天') ],
+    reasons: [ R('家庭活動', family + ' 天', family, '含家人、回家吃飯等', '天') ],
   };
 
   // 心靈：獨處放鬆 + 負向詳細情緒（低能量／高能量）
@@ -9528,7 +9696,7 @@ async function s2WheelCompute(weekOffset, span) {
   dims.mind = {
     score: clamp10((alone / 4) * 6 + Math.max(0, (1 - negEmotionDays / days)) * 4),
     reasons: [
-      R('獨處放鬆', alone + ' 天', alone, '標記「獨處放鬆」', '天'),
+      R('獨處放鬆', alone + ' 天', alone, '含獨處、放空等', '天'),
       R('負向情緒', negEmotionDays + ' 天', negEmotionDays, '詳細情緒偏負向，越少越好', '天', true),
     ],
   };
@@ -10159,14 +10327,353 @@ async function renderCalendar() {
   $('#calGrid').innerHTML = cells;
 }
 
-/* ---------------- 抽屜：成就／商店／設定 ---------------- */
-function openAchieve() {
-  closeDrawer();
-  openModal(
-    '<div class="m-head"><h2><i data-lucide="trophy"></i> 我的成就</h2><button class="m-close" onclick="closeModal()"><i data-lucide="x"></i></button></div>' +
-    '<div class="empty"><span class="big"><i data-lucide="sprout"></i></span>成就、長期專案成長線與徽章牆<br>將在「第三階段」上線。<br><br>先把卡片歸入長期專案，<br>之後就能看到成長軌跡。</div>'
-  );
+/* ---------------- 抽屜：成就 ----------------
+   只有「累積了多少次」，沒有等級、沒有進度條。
+   下一個檔位藏在後台，跨過了才亮起來——這是留給日常的驚喜。 */
+const ACHV_TIERS = [5, 10, 25, 50, 100, 250, 500];
+const ACHV_REWARDS = [30, 50, 80, 120, 180, 260, 360];
+const ACHV_TONES = {
+  sage:   { ink:'#6F8F78', bd:'#C6DACD', bg:'#F1F7F2' },
+  butter: { ink:'#9B7E37', bd:'#E6D6AB', bg:'#FBF6E8' },
+  slate:  { ink:'#66778F', bd:'#CDD8E5', bg:'#F1F5F9' },
+  mauve:  { ink:'#80679E', bd:'#D9CCE7', bg:'#F7F2FA' },
+  clay:   { ink:'#A3715A', bd:'#E5D0C3', bg:'#FAF3EE' },
+  rose:   { ink:'#A36A7C', bd:'#E6CBD3', bg:'#FBF1F4' }
+};
+const ACHV_SHAPES = {
+  circle:  'M36 6a30 30 0 1 0 0 60 30 30 0 0 0 0-60Z',
+  hex:     'M36 5 62 20v31L36 67 10 51V20L36 5Z',
+  squircle:'M26 6h20c11 0 20 9 20 20v20c0 11-9 20-20 20H26C15 66 6 57 6 46V26C6 15 15 6 26 6Z',
+  shield:  'M36 5l25 9v21c0 14-10 24-25 31C21 59 11 49 11 35V14l25-9Z',
+  diamond: 'M36 4l32 32-32 32L4 36 36 4Z',
+  octagon: 'M22 5h28l17 17v28L50 67H22L5 50V22L22 5Z'
+};
+const ACHV_DEFS = [
+  { key:'rest',  name:'精力管理大師', icon:'moon',           shape:'circle',   tone:'sage',   unit:'次',
+    quote:function(n){ return '你透過完成 ' + n + ' 次休息，解鎖了這枚徽章。你正在學會好好照顧自己。'; } },
+  { key:'draft', name:'微光收集者',   icon:'timer',          shape:'hex',      tone:'butter', unit:'次',
+    quote:function(n){ return '你讓 ' + n + ' 件擱著的事，先亮了一分鐘。最難的從來不是做完，是開始。'; } },
+  { key:'sleep', name:'斷捨離達人',   icon:'archive',        shape:'shield',   tone:'slate',  unit:'張',
+    quote:function(n){ return '你把 ' + n + ' 張卡送進休眠。放下不是放棄，是把力氣留給現在。'; } },
+  { key:'mood',  name:'自我對話',     icon:'message-circle', shape:'squircle', tone:'mauve',  unit:'次',
+    quote:function(n){ return '你在 ' + n + ' 次記錄裡，把心裡的話留了下來。有人聽見了，包括你自己。'; } },
+  { key:'done',  name:'把事做完的人', icon:'check-circle-2', shape:'diamond',  tone:'sage',   unit:'件',
+    quote:function(n){ return '你完成了 ' + n + ' 件事。不是每一件都偉大，但你都有好好收尾。'; } },
+  { key:'streak', name:'日子有留下來', icon:'flame',          shape:'octagon',  tone:'clay',   unit:'天',
+    tiers:[3, 7, 14, 30, 60, 100, 200],
+    quote:function(n){ return '你連續 ' + n + ' 天回來看自己。日子沒有白過，它被記下來了。'; } }
+];
+
+function achvDef(key) {
+  return ACHV_DEFS.filter(function (d) { return d.key === key; })[0] || ACHV_DEFS[0];
 }
+function achvFrameSVG(shape, locked) {
+  var d = ACHV_SHAPES[shape] || ACHV_SHAPES.circle;
+  return '<svg class="ach-frame" viewBox="0 0 72 72" aria-hidden="true">' +
+    '<path d="' + d + '" fill="' + (locked ? '#F7F6FA' : 'var(--ach-bg)') + '"' +
+    ' stroke="' + (locked ? '#D9D3E2' : 'var(--ach-bd)') + '" stroke-width="' + (locked ? 1.3 : 1.8) + '"' +
+    (locked ? ' stroke-dasharray="3.6 4.2"' : '') + ' stroke-linejoin="round"/></svg>';
+}
+function achvDateCN(ts) {
+  var d = ts ? new Date(ts) : new Date();
+  return d.getFullYear() + '年' + (d.getMonth() + 1) + '月' + d.getDate() + '日';
+}
+async function achvGetJSON(key, def) {
+  try {
+    var raw = await getSetting(key, '');
+    if (!raw) return def;
+    var v = JSON.parse(raw);
+    return (v == null) ? def : v;
+  } catch (e) { return def; }
+}
+async function achvState() { return await achvGetJSON('achvState', {}); }
+async function achvCounters() { return await achvGetJSON('achvCounters', {}); }
+async function achvCustom() {
+  var list = await achvGetJSON('achvCustom', []);
+  return Array.isArray(list) ? list : [];
+}
+
+/* 只記事件發生的次數；已經存在資料裡的（完成、心情、連續天數）每次重算，不用另外存 */
+async function achvBump(key, step) {
+  var c = await achvCounters();
+  c[key] = (Number(c[key]) || 0) + (step || 1);
+  await setSetting('achvCounters', JSON.stringify(c));
+  achvSoon();
+}
+async function achvMetrics() {
+  var c = await achvCounters();
+  var out = { rest: Number(c.rest) || 0, draft: Number(c.draft) || 0, sleep: Number(c.sleep) || 0 };
+  try {
+    out.done = await ldb.records.filter(function (r) { return !!(r && r.completed); }).count();
+  } catch (e) { out.done = 0; }
+  var logs = [];
+  try { logs = await ldb.dailyLogs.toArray(); } catch (e) { logs = []; }
+  var talk = 0, days = {};
+  logs.forEach(function (l) {
+    if (!l || !l.date) return;
+    var hit = 0;
+    if (l.mood) hit++;
+    if (l.note && String(l.note).trim()) hit++;
+    if (Array.isArray(l.detailMoods) && l.detailMoods.length) hit++;
+    if (!hit) return;
+    talk += hit;
+    days[l.date] = 1;
+  });
+  out.mood = talk;
+  var d = parseDate(todayStr());
+  if (!days[dateStr(d)]) d = addDays(d, -1);
+  var n = 0;
+  while (days[dateStr(d)]) { n++; d = addDays(d, -1); }
+  out.streak = n;
+  return out;
+}
+function achvRewardAt(i) { return ACHV_REWARDS[Math.min(i, ACHV_REWARDS.length - 1)]; }
+
+/* 跨過隱藏檔位 → 亮徽章、發星星、頂部提示。一次跳多階就把獎勵加總。 */
+async function achvCheck(opts) {
+  opts = opts || {};
+  var m = await achvMetrics();
+  var st = await achvState();
+  var gained = 0, unlocked = [];
+  ACHV_DEFS.forEach(function (def) {
+    var tiers = def.tiers || ACHV_TIERS;
+    var reach = -1;
+    for (var i = 0; i < tiers.length; i++) if ((m[def.key] || 0) >= tiers[i]) reach = i;
+    var cur = st[def.key] || { tier: -1, dates: {} };
+    if (!cur.dates) cur.dates = {};
+    if (reach > cur.tier) {
+      var add = 0;
+      for (var j = (cur.tier + 1); j <= reach; j++) {
+        cur.dates[j] = Date.now();
+        add += achvRewardAt(j);
+      }
+      cur.tier = reach;
+      cur.best = tiers[reach];
+      cur.at = Date.now();
+      gained += add;
+      unlocked.push({ def: def, n: tiers[reach], reward: add });
+    }
+    cur.count = m[def.key] || 0;
+    st[def.key] = cur;
+  });
+  await setSetting('achvState', JSON.stringify(st));
+  if (gained > 0) {
+    var bonus = Number(await getSetting('starBonus', 0)) || 0;
+    await setSetting('starBonus', bonus + gained);
+    try { renderStarBadge(); } catch (e) { /* ignore */ }
+  }
+  if (unlocked.length && !opts.quiet) {
+    if (unlocked.length === 1) {
+      var u = unlocked[0];
+      achvPop('解鎖新里程碑', u.def.name + ' ' + u.n + ' ' + u.def.unit + '！獲得 ' + u.reward + ' 星。');
+    } else {
+      achvPop('解鎖新里程碑', '一次點亮 ' + unlocked.length + ' 枚徽章 · 共 +' + gained + ' 星');
+    }
+  }
+  return { unlocked: unlocked, gained: gained, metrics: m };
+}
+var achvRun = Promise.resolve();
+function achvSoon() {
+  achvRun = achvRun.then(function () { return achvCheck(); }).catch(function () { /* 靜默 */ });
+  return achvRun;
+}
+function achvPop(title, sub) {
+  var wrap = document.getElementById('achvPopWrap');
+  if (!wrap) {
+    wrap = document.createElement('div');
+    wrap.id = 'achvPopWrap';
+    wrap.className = 'ach-pop-wrap';
+    document.body.appendChild(wrap);
+  }
+  var el = document.createElement('div');
+  el.className = 'ach-pop';
+  el.innerHTML = '<span class="pp-ic"><i data-lucide="sparkles"></i></span>' +
+    '<span class="pp-tx"><b>' + esc(title) + '</b><span>' + esc(sub) + '</span></span>';
+  wrap.appendChild(el);
+  if (window.lucide) lucide.createIcons(el);
+  setTimeout(function () {
+    el.classList.add('out');
+    setTimeout(function () { el.remove(); }, 320);
+  }, 3600);
+}
+
+/* 第一次開啟這個版本：把既有的休眠卡補進計數，已達到的檔位補發一次（只提示一句） */
+async function achvInit() {
+  try {
+    var had = await getSetting('achvState', '');
+    if (!String(await getSetting('achvCounters', ''))) {
+      var sleeping = 0;
+      try {
+        var cards = await ldb.cards.toArray();
+        sleeping = cards.filter(function (c) { return c && c.isSleeping; }).length;
+      } catch (e) { /* ignore */ }
+      await setSetting('achvCounters', JSON.stringify({ rest: 0, draft: 0, sleep: sleeping }));
+    }
+    var res = await achvCheck({ quiet: true });
+    if (!had && res.unlocked.length) {
+      achvPop('過去的累積亮起來了', '點亮 ' + res.unlocked.length + ' 枚徽章 · +' + res.gained + ' 星');
+    }
+  } catch (e) { /* 成就壞了也不影響主流程 */ }
+}
+
+function achvCellHTML(def, cur, n, on, idx) {
+  var t = ACHV_TONES[def.tone] || ACHV_TONES.sage;
+  var style = 'animation-delay:' + (idx * 45) + 'ms;' + (on ? ('--ach-ink:' + t.ink + ';--ach-bd:' + t.bd + ';--ach-bg:' + t.bg) : '');
+  var aria = on ? (def.name + '，已累積 ' + n + ' ' + def.unit) : '尚未點亮的徽章';
+  return '<button type="button" class="ach-cell ' + (on ? 'on' : 'lock') + '" style="' + style + '" aria-label="' + esc(aria) + '" onclick="achvDetail(\'' + def.key + '\')">' +
+    '<span class="ach-badge">' + achvFrameSVG(def.shape, !on) +
+      '<span class="ach-ic"><i data-lucide="' + def.icon + '"></i></span></span>' +
+    (on
+      ? '<span class="ach-num">' + n + '</span><span class="ach-name">' + esc(def.name) + '</span>'
+      : '<span class="ach-num q">???</span><span class="ach-name q">尚未點亮</span>') +
+  '</button>';
+}
+async function openAchieve() {
+  closeDrawer();
+  /* 進頁面先對一次帳：就算某次事件沒觸發，這裡也會把該亮的補亮。
+     靜默處理——驚喜留在事件發生的那一刻，不在打開頁面時。 */
+  await achvCheck({ quiet: true });
+  var m = await achvMetrics();
+  var st = await achvState();
+  var custom = await achvCustom();
+  var onCount = 0;
+  var cells = ACHV_DEFS.map(function (def, i) {
+    var cur = st[def.key] || {};
+    var on = (cur.tier != null && cur.tier >= 0);
+    if (on) onCount++;
+    return achvCellHTML(def, cur, m[def.key] || 0, on, i);
+  }).join('');
+
+  var cst = custom.length ? custom.map(function (it) {
+    var dstr = it.date ? achvDateCN(parseDate(it.date).getTime()) : achvDateCN(it.ts || Date.now());
+    return '<button type="button" class="ach-cst" onclick="achvCustomDetail(\'' + esc(it.id) + '\')">' +
+      '<span class="cst-ic"><i data-lucide="flag"></i></span>' +
+      '<span class="cst-tx"><b>' + esc(it.name) + '</b><small>' + esc(dstr) + (it.note ? ' · ' + esc(it.note) : '') + '</small></span>' +
+      '<span class="cst-go"><i data-lucide="chevron-right"></i></span></button>';
+  }).join('') : '<div class="ach-empty">還沒有自己記下的。第一支影片、第一次一個人旅行，都值得一枚。</div>';
+
+  openModal(
+    '<div class="m-head"><h2><i data-lucide="trophy"></i> 成就</h2>' +
+    '<button class="m-close" onclick="closeModal()" aria-label="關閉"><i data-lucide="x"></i></button></div>' +
+    '<div class="ach-lead">只有累積，沒有等級。下一階藏在後面，累積到了它會自己亮。<br>已點亮 ' + onCount + ' 枚 · 獎勵直接進商店的星星。</div>' +
+    '<div class="ach-grid">' + cells + '</div>' +
+    '<div class="ach-sec"><b>自己記下的</b><span class="ln"></span></div>' +
+    cst +
+    '<button type="button" class="ach-add" onclick="achvAddForm()"><i data-lucide="plus"></i>紀錄里程碑</button>'
+  );
+  $('#modalBox').classList.add('ach-modal');
+  if (window.lucide) lucide.createIcons($('#modalBox'));
+}
+
+async function achvDetail(key) {
+  var def = achvDef(key);
+  var m = await achvMetrics();
+  var st = await achvState();
+  var cur = st[key] || {};
+  var on = (cur.tier != null && cur.tier >= 0);
+  var n = m[key] || 0;
+  var t = ACHV_TONES[def.tone] || ACHV_TONES.sage;
+  var html;
+  if (on) {
+    var at = (cur.dates && cur.dates[cur.tier]) || cur.at || Date.now();
+    html = '<div class="ach-det" style="--ach-ink:' + t.ink + ';--ach-bd:' + t.bd + ';--ach-bg:' + t.bg + '">' +
+      '<div class="ach-det-badge">' + achvFrameSVG(def.shape, false) +
+        '<span class="ach-ic"><i data-lucide="' + def.icon + '"></i></span></div>' +
+      '<div class="ach-det-num">' + n + '</div>' +
+      '<div class="ach-det-name">' + esc(def.name) + '</div>' +
+      '<div class="ach-when">' + achvDateCN(at) + '</div>' +
+      '<p class="ach-quote">' + esc(def.quote(n)) + '</p>' +
+      '<div class="ach-mystery"><i data-lucide="sparkles"></i><span>下一個里程碑還藏著。累積到了，它會自己亮。</span></div>' +
+      '<button type="button" class="btn btn-soft btn-block" onclick="openAchieve()">收好</button>' +
+    '</div>';
+  } else {
+    html = '<div class="ach-det" style="--ach-ink:#A79FB6;--ach-bd:#D9D3E2;--ach-bg:#F7F6FA">' +
+      '<div class="ach-det-badge">' + achvFrameSVG(def.shape, true) +
+        '<span class="ach-ic"><i data-lucide="' + def.icon + '"></i></span></div>' +
+      '<div class="ach-det-num q">???</div>' +
+      '<p class="ach-quote">繼續在生活中累積，這個徽章正在等你。<br>目前已累積 <b>' + n + '</b> ' + def.unit + '。</p>' +
+      '<div class="ach-mystery"><i data-lucide="sparkles"></i><span>不告訴你還差多少。這樣才算驚喜。</span></div>' +
+      '<button type="button" class="btn btn-soft btn-block" onclick="openAchieve()">回去繼續</button>' +
+    '</div>';
+  }
+  openModal(html);
+  $('#modalBox').classList.add('ach-modal');
+  if (window.lucide) lucide.createIcons($('#modalBox'));
+}
+
+/* ---------- 自訂里程碑 ---------- */
+function achvAddForm() {
+  openModal(
+    '<div class="m-head">' +
+      '<button type="button" class="rest-back" onclick="openAchieve()" aria-label="返回"><i data-lucide="chevron-left"></i></button>' +
+      '<h2 style="flex:1;margin-left:4px"><i data-lucide="flag"></i> 記一個里程碑</h2>' +
+      '<button class="m-close" onclick="closeModal()" aria-label="關閉"><i data-lucide="x"></i></button></div>' +
+    '<div class="field"><label>這是什麼事</label>' +
+      '<input class="input" id="achvName" maxlength="24" placeholder="例如：完成第一支影片" autocomplete="off"></div>' +
+    '<div class="field" style="margin-top:12px"><label>日期</label>' +
+      '<input class="input" id="achvDate" type="date" value="' + todayStr() + '"></div>' +
+    '<div class="field ach-note-field" style="margin-top:12px"><label>想留下的話 <span class="hint">（可留空）</span></label>' +
+      '<textarea class="input" id="achvNote" maxlength="120" placeholder="那天發生了什麼，或你想對自己說什麼。"></textarea></div>' +
+    '<button type="button" class="btn btn-primary btn-big btn-block" style="margin-top:16px" onclick="achvAddSave()">記下來</button>'
+  );
+  $('#modalBox').classList.remove('ach-modal');
+  if (window.lucide) lucide.createIcons($('#modalBox'));
+  setTimeout(function () { var el = document.getElementById('achvName'); if (el) el.focus(); }, 120);
+}
+async function achvAddSave() {
+  var nameEl = document.getElementById('achvName');
+  var name = nameEl ? nameEl.value.trim() : '';
+  if (!name) { toast('先寫下這是一件什麼事'); if (nameEl) nameEl.focus(); return; }
+  var dateEl = document.getElementById('achvDate');
+  var date = (dateEl && dateEl.value) || todayStr();
+  var noteEl = document.getElementById('achvNote');
+  var note = noteEl ? noteEl.value.trim() : '';
+  var list = await achvCustom();
+  list.unshift({ id: 'c' + Date.now(), name: name, date: date, note: note, ts: Date.now() });
+  await setSetting('achvCustom', JSON.stringify(list));
+  toast('記下了，這是你的里程碑');
+  openAchieve();
+}
+async function achvCustomDetail(id) {
+  var list = await achvCustom();
+  var it = list.filter(function (x) { return x.id === id; })[0];
+  if (!it) { toast('這則里程碑不在了'); openAchieve(); return; }
+  var dstr = it.date ? achvDateCN(parseDate(it.date).getTime()) : achvDateCN(it.ts || Date.now());
+  var t = ACHV_TONES.butter;
+  openModal(
+    '<div class="ach-det" style="--ach-ink:' + t.ink + ';--ach-bd:' + t.bd + ';--ach-bg:' + t.bg + '">' +
+      '<div class="ach-det-badge">' + achvFrameSVG('circle', false) +
+        '<span class="ach-ic"><i data-lucide="flag"></i></span></div>' +
+      '<p class="ach-quote" style="font-size:18px;font-weight:900;margin-top:4px">' + esc(it.name) + '</p>' +
+      '<div class="ach-when">' + esc(dstr) + '</div>' +
+      '<p class="ach-quote">' + esc(it.note || '這一天，你把它記下來了。') + '</p>' +
+      '<button type="button" class="ach-del" id="achvDel" onclick="achvDelAsk(this,\'' + esc(it.id) + '\')">刪除這則里程碑</button>' +
+      '<button type="button" class="btn btn-soft btn-block" style="margin-top:6px" onclick="openAchieve()">收好</button>' +
+    '</div>'
+  );
+  $('#modalBox').classList.add('ach-modal');
+  if (window.lucide) lucide.createIcons($('#modalBox'));
+}
+function achvDelAsk(btn, id) {
+  if (!btn) return;
+  if (btn.dataset.ask === '1') { achvCustomDel(id); return; }
+  btn.dataset.ask = '1';
+  btn.textContent = '再按一次，刪除這則里程碑';
+  btn.classList.add('ask');
+  setTimeout(function () {
+    if (!btn.isConnected) return;
+    btn.dataset.ask = '';
+    btn.textContent = '刪除這則里程碑';
+    btn.classList.remove('ask');
+  }, 2800);
+}
+async function achvCustomDel(id) {
+  var list = await achvCustom();
+  await setSetting('achvCustom', JSON.stringify(list.filter(function (x) { return x.id !== id; })));
+  toast('已移除這則里程碑');
+  openAchieve();
+}
+
 /* ---------------- 獎勵商店 ----------------
    星星 = 賺來的、會花掉的（跟 XP 不同：XP 只增不減，記你成為誰）
    收入直接從 records / dailyLogs 推算，不另存餘額，避免兩份帳對不上；
@@ -10249,6 +10756,9 @@ async function starStats() {
     earned += 3;
     if (String(l.date) >= cutDay) week += 3;
   });
+  /* 成就徽章的獎勵：一次性記在 starBonus，跟完成卡片一樣算進收入 */
+  var bonus = Number(await getSetting('starBonus', 0)) || 0;
+  earned += bonus;
   var spent = Number(await getSetting('starSpent', 0)) || 0;
   return { earned: earned, spent: spent, bal: Math.max(0, earned - spent), week: week };
 }
@@ -10956,6 +11466,83 @@ function tagSection(label, arr, type){
   return '<div class="tg-sec"><div class="tg-gt">' + esc(label) +
     '<small>' + arr.length + '</small></div>' + tagGrid(arr, type) + '</div>';
 }
+/* ---------- 長按狀態標籤：換組 ---------- */
+async function tgOpenGroup(name){
+  if (!name || tgDrag) return;
+  /* 收起未儲存的改名條，避免它留在面板後面顯示舊名字 */
+  if (tgEditName) { tgEditName = null; tgDelAt = 0; renderTagManager(); }
+  var rec = await ldb.tags.get(['state', name]);
+  var cur = (rec && rec.cat) || stateCat(name);
+  var list = await getTags('state');
+  var counts = {};
+  STATE_CAT_ORDER.forEach(function (k) { counts[k] = 0; });
+  list.forEach(function (t) {
+    var k = t.cat || stateCat(t.name);
+    counts[k] = (counts[k] || 0) + 1;
+  });
+  tgCloseGroup(true);
+  var wrap = document.createElement('div');
+  wrap.id = 'tgSheet';
+  wrap.className = 'tg-sheet-wrap';
+  wrap.innerHTML = '<div class="tg-sheet-bd"></div>' +
+    '<div class="tg-sheet" role="dialog" aria-label="狀態標籤換組">' +
+      '<div class="tg-sh-grip"></div>' +
+      '<div class="tg-sh-hd"><b>「' + esc(name) + '」換組</b>' +
+        '<small>選一個分類，記錄頁的排列也會一起移動。</small></div>' +
+      STATE_CAT_ORDER.map(function (k) {
+        var on = k === cur;
+        return '<button type="button" class="tg-sh-opt' + (on ? ' on' : '') + '" data-cat="' + k + '">' +
+          '<span class="tg-sh-tick"><i data-lucide="check"></i></span>' +
+          '<span class="tg-sh-nm">' + esc(STATE_CATS[k].name) + (on ? ' · 目前' : '') + '</span>' +
+          '<span class="tg-sh-ct">' + (counts[k] || 0) + '</span></button>';
+      }).join('') +
+      '<button type="button" class="tg-sh-cancel">取消</button>' +
+    '</div>';
+  var root = document.getElementById('modalBox') || document.body;
+  root.appendChild(wrap);
+  wrap.querySelectorAll('.tg-sh-opt').forEach(function (b) {
+    b.onclick = function () { tgSetStateCat(name, b.dataset.cat); };
+  });
+  wrap.querySelector('.tg-sh-cancel').onclick = function () { tgCloseGroup(); };
+  wrap.querySelector('.tg-sheet-bd').onclick = function () { tgCloseGroup(); };
+  if (window.lucide) lucide.createIcons(wrap);
+  requestAnimationFrame(function () { wrap.classList.add('show'); });
+  tgSuppressTapUntil = Date.now() + 500;
+}
+function tgCloseGroup(now){
+  var el = document.getElementById('tgSheet');
+  if (!el) return;
+  if (now) { el.remove(); return; }
+  el.classList.remove('show');
+  setTimeout(function () { if (el.parentElement) el.remove(); }, 260);
+}
+async function tgSetStateCat(name, cat){
+  if (!STATE_CATS[cat]) return;
+  var rec = await ldb.tags.get(['state', name]);
+  if (!rec) { tgCloseGroup(); return; }
+  var cur = rec.cat || stateCat(name);
+  if (cur === cat) { tgCloseGroup(); return; }
+  /* 先把目前順序固化成 ord，再排到新組最後（未編號的會排在編號後面，故要先統一） */
+  await normalizeTagOrder('state');
+  rec = await ldb.tags.get(['state', name]);
+  if (!rec) { tgCloseGroup(); return; }
+  rec.cat = cat;
+  rec.updatedAt = Date.now();
+  var maxOrd = -1;
+  (await ldb.tags.where('type').equals('state').toArray()).forEach(function (x) {
+    if (typeof x.ord === 'number' && x.ord > maxOrd) maxOrd = x.ord;
+  });
+  rec.ord = maxOrd + 10;
+  await ldb.tags.put(rec);
+  CloudSync.notifyLocalChange('tags', null);
+  tgCloseGroup(true);
+  await renderTagManager();
+  /* 記錄頁的分組快取立即同步，不用等重新載入 */
+  state.stateCatMap = state.stateCatMap || {};
+  state.stateCatMap[name] = cat;
+  if (document.getElementById('stateGroups')) renderStateGroups();
+  toast('已移到「' + STATE_CATS[cat].name + '」');
+}
 function tagEditHTML(){
   if (!tgEditName) return '';
   var ics = '';
@@ -10984,7 +11571,9 @@ async function renderTagManager(){
     '<button type="button" class="' + (tagMgrType === 'activity' ? 'on' : '') + '" onclick="switchTagMgr(\'activity\')">活動</button>' +
     '<button type="button" class="' + (tagMgrType === 'card' ? 'on' : '') + '" onclick="switchTagMgr(\'card\')">卡片</button>' +
     '</div>';
-  var tip = '<div class="tg-tip"><i data-lucide="check"></i><span><b>點一下改名</b>　<b>長按拖動排序</b>　改動自動記住</span></div>';
+  var tip = tagMgrType === 'state'
+    ? '<div class="tg-tip"><i data-lucide="check"></i><span><b>點一下改名</b>　<b>長按換組</b>　拖動排序</span></div>'
+    : '<div class="tg-tip"><i data-lucide="check"></i><span><b>點一下改名</b>　<b>長按拖動排序</b>　改動自動記住</span></div>';
 
   /* 卡片分頁 */
   if (tagMgrType === 'card') {
@@ -11152,6 +11741,7 @@ async function addTagFromManager(){
   });
   extra.ord = ordMax + 10;
   await tagTombClear(tagMgrType, n);
+  await tagRetiredClear(tagMgrType, n);
   await ldb.tags.put(Object.assign({ type: tagMgrType, name: n, useCount:0, lastUsedAt:0, pinned:0, updatedAt:Date.now() }, extra));
   CloudSync.notifyLocalChange('tags', null);
   inp.value = '';
@@ -11188,9 +11778,33 @@ async function tagTombClear(type, name){
   delete m[type + '|' + name];
   await setSetting('tagTomb', JSON.stringify(m));
 }
+/* ---------- 改過名的標籤（舊名→新名）：改名不算刪除，但種子仍會把舊名補回來 ---------- */
+async function tagRetiredMap(){
+  try { return JSON.parse(await getSetting('tagRetired', '{}') || '{}') || {}; } catch (e) { return {}; }
+}
+async function tagRetiredSet(type, oldName, newName){
+  var m = await tagRetiredMap();
+  m[type + '|' + oldName] = { to: newName, ts: Date.now() };
+  await setSetting('tagRetired', JSON.stringify(m));
+}
+async function tagRetiredClear(type, name){
+  var m = await tagRetiredMap();
+  if (!m[type + '|' + name]) return;
+  delete m[type + '|' + name];
+  await setSetting('tagRetired', JSON.stringify(m));
+}
+/* 已刪除／已改名的名字集合（給復盤統計用：歷史紀錄裡還留著的舊名不再參與） */
+async function tagHiddenSet(type){
+  var out = {}, pre = type + '|';
+  var t = await tagTombMap(), r = await tagRetiredMap();
+  Object.keys(t).forEach(function (k) { if (k.indexOf(pre) === 0) out[k.slice(pre.length)] = 1; });
+  Object.keys(r).forEach(function (k) { if (k.indexOf(pre) === 0) out[k.slice(pre.length)] = 1; });
+  return out;
+}
 /* ---------- 標籤手勢：點一下改名、長按 280ms 抓住、拖動排序 ---------- */
 var tgDrag = null;
 var tgPressTimer = 0;
+var tgHoldTimer = 0;
 var tgTouch = null;
 var tgMouse = null;
 var tgSuppressTapUntil = 0;
@@ -11198,7 +11812,13 @@ var tgSuppressTapUntil = 0;
 function bindTagGestures(host){
   if (host.dataset.tgG === '1') return;
   host.dataset.tgG = '1';
-  host.addEventListener('contextmenu', function (e) { if (e.target.closest('.tg-cell')) e.preventDefault(); });
+  host.addEventListener('contextmenu', function (e) {
+    var cell = e.target.closest('.tg-cell');
+    if (!cell) return;
+    e.preventDefault();
+    if (tgDrag || Date.now() < tgSuppressTapUntil) return;
+    if (tagMgrType === 'state' && cell.dataset.kind === 'pill' && cell.dataset.tag) tgOpenGroup(cell.dataset.tag);
+  });
   host.addEventListener('touchstart', tgTouchStart, { passive: true });
   host.addEventListener('touchmove', tgTouchMove, { passive: false });
   host.addEventListener('touchend', tgTouchEnd);
@@ -11208,6 +11828,7 @@ function bindTagGestures(host){
 }
 function tgResetGesture(){
   clearTimeout(tgPressTimer);
+  clearTimeout(tgHoldTimer);
   if (tgDrag) {
     if (tgDrag.ph && tgDrag.ph.parentElement) tgDrag.ph.parentElement.insertBefore(tgDrag.chip, tgDrag.ph);
     if (tgDrag.ph) tgDrag.ph.remove();
@@ -11222,6 +11843,15 @@ function tgMouseDown(e){
   var cell = e.target.closest('.tg-cell');
   if (!cell) return;
   tgMouse = { chip: cell, x0: e.clientX, y0: e.clientY, moved: false };
+  clearTimeout(tgHoldTimer);
+  /* 桌面：按住不動 0.5 秒也等於長按（狀態標籤 → 換組） */
+  if (tagMgrType === 'state' && cell.dataset.kind === 'pill' && cell.dataset.tag) {
+    tgHoldTimer = setTimeout(function () {
+      if (!tgMouse || tgMouse.moved || tgDrag) return;
+      tgSuppressTapUntil = Date.now() + 900;
+      tgOpenGroup(cell.dataset.tag);
+    }, 520);
+  }
   document.addEventListener('mousemove', tgMouseMove);
   document.addEventListener('mouseup', tgMouseUp);
 }
@@ -11230,11 +11860,13 @@ function tgMouseMove(e){
   if (tgDrag) { e.preventDefault(); moveChipDrag(e.clientX, e.clientY); return; }
   if (Math.abs(e.clientX - tgMouse.x0) > 5 || Math.abs(e.clientY - tgMouse.y0) > 5) {
     tgMouse.moved = true;
+    clearTimeout(tgHoldTimer);
     startChipDrag(tgMouse.chip, tgMouse.x0, tgMouse.y0);
     moveChipDrag(e.clientX, e.clientY);
   }
 }
 function tgMouseUp(){
+  clearTimeout(tgHoldTimer);
   document.removeEventListener('mousemove', tgMouseMove);
   document.removeEventListener('mouseup', tgMouseUp);
   var had = !!tgDrag;
@@ -11300,7 +11932,7 @@ function startChipDrag(cell, x, y){
   cell.style.height = Math.round(r.height) + 'px';
   cell.style.left = Math.round(r.left) + 'px';
   cell.style.top = Math.round(r.top) + 'px';
-  tgDrag = { chip: cell, ph: ph, wall: wall, dx: x - r.left, dy: y - r.top, moved: false, pin: tgPinModal() };
+  tgDrag = { chip: cell, ph: ph, wall: wall, dx: x - r.left, dy: y - r.top, ox: x, oy: y, moved: false, pin: tgPinModal() };
   tgSuppressTapUntil = Date.now() + 900;
 }
 function chipRects(wall){
@@ -11337,7 +11969,8 @@ function moveChipDrag(x, y){
   var d = tgDrag; if (!d) return;
   d.chip.style.left = (x - d.dx) + 'px';
   d.chip.style.top = (y - d.dy) + 'px';
-  d.moved = true;
+  /* 手指抖動不算拖動：位移超過 6px 才視為排序，否則放手＝長按換組 */
+  if (!d.moved && (Math.abs(x - d.ox) > 6 || Math.abs(y - d.oy) > 6)) d.moved = true;
   var wall = d.wall;
   var sc = wall.closest('.tag-walls');
   if (sc) {
@@ -11381,6 +12014,9 @@ function finishChipDrag(){
   tgTouch = null;
   tgSuppressTapUntil = Date.now() + 420;
   if (d.moved) persistTagOrder(d.wall);
+  else if (tagMgrType === 'state' && d.chip.dataset.kind === 'pill' && d.chip.dataset.tag) {
+    tgOpenGroup(d.chip.dataset.tag);
+  }
 }
 async function persistTagOrder(wall){
   var names = [];
@@ -11459,6 +12095,10 @@ async function renameTag(type, oldName, rawNew){
 
     await ldb.tags.put(Object.assign({}, rec, { name: newName, updatedAt: Date.now() }));
     await ldb.tags.delete([type, oldName]);
+    /* 改名不是刪除，但種子與雲端舊資料會把舊名補回來；記下舊名→新名擋住它 */
+    await tagRetiredSet(type, oldName, newName);
+    await tagTombClear(type, newName);
+    await tagRetiredClear(type, newName);
   }
 
   if (type === 'state' || type === 'activity' || type === 'emotion') {
@@ -11514,7 +12154,7 @@ async function renameTag(type, oldName, rawNew){
   await renderTagManager();
   if (state.tab === 'record') await renderTagGroups();
   if (typeof renderThemeStrip === 'function') await renderThemeStrip();
-  toast('已改名為「' + newName + '」');
+  toast('已改名為「' + newName + '」，舊名不會再補回來');
 }
 /* ---------- 卡片標籤庫：增 / 減 ---------- */
 async function addCardTagToLibrary() {
@@ -12903,6 +13543,7 @@ const CloudSync = {
     const remoteCloudIds = {};
     let seenMaxUpd = 0; // 已接受（或確認本地更新）的雲端版本號，防止下輪 push 把「遠端已刪、本地未改」的行復活
     const tomb = (name === 'tags') ? await tagTombMap() : null;
+    const retired = (name === 'tags') ? await tagRetiredMap() : null;
     const localNames = {};
     if (name === 'tags') localRows.forEach((r) => { (localNames[r.name] = localNames[r.name] || []).push(r.type); });
     for (const row of remote) {
@@ -12914,6 +13555,14 @@ const CloudSync = {
       /* 使用者刪過的標籤：雲端舊資料不再拉回，並排進刪除佇列清掉遠端 */
       if (tomb && tomb[k]) {
         try { await ldb.syncDel.add({ table: 'tags', cloudId: cloudId, ts: Date.now() }); } catch (e) { /* 已排過 */ }
+        continue;
+      }
+      /* 改過名的舊標籤：不再從雲端拉回舊名；
+         若本地已沒有這筆雲端記錄（改名後又刪了），順手把遠端殘留清掉 */
+      if (retired && retired[k]) {
+        if (!byCloud[cloudId]) {
+          try { await ldb.syncDel.add({ table: 'tags', cloudId: cloudId, ts: Date.now() }); } catch (e) { /* 已排過 */ }
+        }
         continue;
       }
       /* 舊版曾把情緒／卡片標籤推成「狀態」，本地已有同名情緒或卡片標籤時不要重複建立 */
@@ -13091,6 +13740,7 @@ async function init() {
   await seedTags();
   await seedEmotions();
   await seedActivityExtras();
+  await achvInit();
   bindEvents();
 
   (function () {
@@ -13589,7 +14239,7 @@ function asEndLabel(ms, hi) {
   return m.name + (hi ? '高' : '低');
 }
 
-function asFactors(logs, iconMap) {
+function asFactors(logs, iconMap, hidden) {
   var fs = [], seen = {};
   function push(name, icon, test, label) {
     if (seen[name]) return;
@@ -13599,7 +14249,8 @@ function asFactors(logs, iconMap) {
   var act = {};
   logs.forEach(function (l) {
     (Array.isArray(l.activityTags) ? l.activityTags : []).forEach(function (t) {
-      if (t) act[t] = (act[t] || 0) + 1;
+      if (!t || (hidden && hidden[t])) return;
+      act[t] = (act[t] || 0) + 1;
     });
   });
   var names = Object.keys(act).filter(function (n) { return act[n] >= 2; });
@@ -13811,7 +14462,7 @@ async function s2RenderAssoc(monday) {
     chips.push({ key: c.g.key, name: c.g.name, on: c === cur });
   });
 
-  var fs = asFactors(logs, iconMap);
+  var fs = asFactors(logs, iconMap, await tagHiddenSet('activity'));
   var base = {};
   fs.forEach(function (f) { var b = asStat(f, rows); if (b) base[f.name] = b; });
 
@@ -14306,10 +14957,11 @@ async function s2RenderObserve() {
   var top = Object.keys(tc).sort(function (a, b) { return tc[b] - tc[a]; })[0];
   /* 活動標籤幾乎每天都有，比「完成卡片」更撐得住這張觀察卡 */
   var ac = {};
+  var hiddenAct = await tagHiddenSet('activity');
   logs.forEach(function (l) {
     var seen = {};
     (Array.isArray(l.activityTags) ? l.activityTags : []).forEach(function (t) {
-      if (!t || seen[t]) return;
+      if (!t || seen[t] || hiddenAct[t]) return;
       seen[t] = 1; ac[t] = (ac[t] || 0) + 1;
     });
   });
