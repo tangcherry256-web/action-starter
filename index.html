@@ -565,9 +565,9 @@ body { font-family:'Nunito',system-ui,sans-serif; background:var(--bg); color:va
 
 
 /* ---------- P45：腸道 / 運動追蹤卡 ---------- */
-.sec.tk { padding:13px 14px 14px; }
-.tk .inner { margin-top:11px; display:flex; flex-direction:column; gap:10px; }
-.tk .sec-h small { font-variant-numeric:tabular-nums; }
+.sec.trk { padding:13px 14px 14px; }
+.trk .inner { margin-top:11px; display:flex; flex-direction:column; gap:10px; }
+.trk .sec-h small { font-variant-numeric:tabular-nums; }
 /* 近 7 天節奏條 */
 .tk-strip { display:grid; grid-template-columns:repeat(7,1fr); gap:4px; }
 .tk-day { display:flex; flex-direction:column; align-items:center; gap:4px; }
@@ -2626,6 +2626,53 @@ body.c2-dragmode .tabbar{pointer-events:none}
 .mo-row.m-mint{--moc:var(--c-mint-ink)}
 .mo-empty{font-size:11.5px;font-weight:700;color:var(--muted);line-height:1.7;margin:6px 0 2px}
 
+/* ---------- 月報：身體節律（日曆熱力圖 / 頻率圖） ---------- */
+.rh-card{padding:20px 18px 15px}
+.rh-card[data-m="water"]{--rh:#5C85AB;--rh-bg:#E5F1FB}
+.rh-card[data-m="exercise"]{--rh:#618E70;--rh-bg:#E8F3E9}
+.rh-card[data-m="bowel"]{--rh:#A48048;--rh-bg:#FBF3E4}
+.rh-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;background:var(--bg);
+  border:1px solid var(--bd);border-radius:13px;padding:3px;margin:12px auto 0;max-width:520px}
+.rh-tabs button{border:0;background:none;font-family:inherit;height:32px;border-radius:10px;
+  font-size:11.5px;font-weight:900;color:var(--muted);display:inline-flex;align-items:center;
+  justify-content:center;gap:5px;cursor:pointer;-webkit-tap-highlight-color:transparent;
+  transition:background .18s ease,color .18s ease,box-shadow .18s ease}
+.rh-tabs button svg{width:13px;height:13px}
+.rh-tabs button.on{background:#fff;color:var(--rh);box-shadow:0 3px 10px -8px rgba(70,60,50,.6)}
+.rh-bar{display:flex;align-items:center;gap:6px;margin:10px auto 0;max-width:520px}
+.rh-seg{display:inline-flex;background:var(--bg);border-radius:99px;padding:2px}
+.rh-seg button{border:0;background:none;font-family:inherit;font-size:9.5px;font-weight:900;
+  color:var(--muted);padding:5px 9px;border-radius:99px;cursor:pointer;white-space:nowrap;
+  transition:background .16s ease,color .16s ease,box-shadow .16s ease}
+.rh-seg button.on{background:#fff;color:var(--ink);box-shadow:0 2px 7px -5px rgba(70,60,50,.65)}
+.rh-bar .go{margin-left:auto}
+.rh-chart{margin:13px auto 0;max-width:520px}
+.rh-chart svg{display:block;width:100%;height:auto;overflow:visible}
+.rh-chart svg text{font-family:inherit;user-select:none}
+.rh-foot{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin:11px auto 0;max-width:520px}
+.rh-sum{font-size:10px;font-weight:800;color:var(--muted);line-height:1.65;min-width:0}
+.rh-sum b{font-weight:900;color:var(--ink);font-variant-numeric:tabular-nums}
+.rh-leg{display:flex;align-items:center;gap:3px;font-size:8.5px;font-weight:800;color:var(--muted);
+  flex:0 0 auto;padding-bottom:1px;letter-spacing:.01em}
+.rh-leg i{width:8px;height:8px;border-radius:2.5px;display:inline-block}
+.rh-empty{font-size:10.5px;font-weight:700;color:var(--muted);text-align:center;padding:24px 0 20px;line-height:1.75}
+@media (min-width:760px){.rh-card{max-width:640px;margin-left:auto;margin-right:auto}}
+.rh-empty svg{width:17px;height:17px;display:block;margin:0 auto 6px;color:var(--rh);opacity:.6}
+
+/* 年曆紙帶：一條連續的 53 週橫向滑動，左邊是更早的月份 */
+.rh-strip{display:flex;align-items:flex-start;gap:7px;margin-top:1px}
+.rh-strip>.rh-wd{flex:0 0 25px;width:25px;height:auto;display:block;overflow:visible}
+.rh-scroll{flex:1 1 auto;min-width:0;overflow-x:auto;overflow-y:hidden;cursor:grab;
+  scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+.rh-scroll.grab{cursor:grabbing}
+.rh-scroll::-webkit-scrollbar{display:none}
+.rh-scroll:focus-visible{outline:2px solid var(--rh);outline-offset:3px;border-radius:9px}
+.rh-scroll>svg{display:block;width:auto;height:auto;max-width:none;overflow:visible}
+.rh-hint{display:flex;align-items:center;gap:3px;font-size:9px;font-weight:800;color:#B6B0C2;
+  letter-spacing:.01em;margin-top:7px;transition:opacity .22s ease}
+.rh-hint .ar{font-size:12px;font-weight:900;line-height:1;margin-top:-1.5px}
+.rh-hint.off{opacity:0}
+
 /* 小票撕線入口 */
 .mo-stub{position:relative;display:flex;align-items:center;gap:10px;width:100%;margin-top:19px;
   padding:15px 1px 1px;background:none;border:0;font-family:inherit;text-align:left;cursor:pointer;
@@ -2765,6 +2812,48 @@ body.c2-dragmode .tabbar{pointer-events:none}
 .tf-pills{display:flex;gap:6px;flex-wrap:wrap;padding-top:10px}
 .tf-pills span{font-size:9.5px;font-weight:900;padding:4px 9px;border-radius:99px;background:#fff;color:var(--muted);border:1px solid var(--bd)}
 .tf-foot{font-size:9.5px;font-weight:800;color:#ACA6BE;margin-top:8px}
+/* ---------- 意義：表單只留已選＋一顆「選意義」，其餘進底部面板 ---------- */
+.why-picked{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:4px}
+.wp-chip{display:inline-flex;align-items:center;gap:5px;min-height:33px;padding:0 8px 0 12px;border-radius:99px;
+  border:1px solid #DCD8F2;background:var(--soft);color:var(--primary-dark);font-family:inherit;
+  font-size:12px;font-weight:800;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.wp-chip svg{width:12px;height:12px;stroke-width:2.6;opacity:.62}
+.wp-chip:active{opacity:.75}
+.wp-add{display:inline-flex;align-items:center;gap:4px;min-height:33px;padding:0 13px;border-radius:99px;
+  border:1px dashed #D5D1E6;background:#fff;color:var(--muted);font-family:inherit;
+  font-size:12px;font-weight:800;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.wp-add svg{width:13px;height:13px;stroke-width:2.4}
+.wp-add:active{background:var(--soft)}
+.ws-body{max-height:52vh;overflow-y:auto;overscroll-behavior:contain;margin:0 -16px;padding:0 16px 12px;scrollbar-width:none;
+  -webkit-mask-image:linear-gradient(to bottom,#000 calc(100% - 22px),transparent);
+  mask-image:linear-gradient(to bottom,#000 calc(100% - 22px),transparent)}
+.ws-body::-webkit-scrollbar{display:none}
+.ws-gt{font-size:10px;font-weight:900;color:var(--muted);letter-spacing:.06em;margin:13px 0 6px}
+.ws-gt:first-child{margin-top:2px}
+.ws-chips{display:flex;flex-wrap:wrap;gap:7px}
+.wy-chip{display:inline-flex;align-items:center;min-height:33px;padding:0 12px;border-radius:99px;
+  border:1px solid var(--bd);background:#fff;font-family:inherit;font-size:12px;font-weight:800;
+  color:#5A5468;cursor:pointer;-webkit-tap-highlight-color:transparent;
+  transition:background .15s,border-color .15s,color .15s,opacity .15s}
+.wy-chip:active{transform:scale(.97)}
+.wy-chip.on{background:var(--soft);border-color:#C9C6F0;color:var(--primary-dark)}
+.wy-chip.dim{opacity:.34}
+.ws-done{width:100%;margin-top:12px;border:none;border-radius:14px;padding:13px;background:var(--primary);
+  color:#fff;font-family:inherit;font-size:13.5px;font-weight:900;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.ws-done:active{opacity:.9}
+/* ---------- 意義復盤長條 ---------- */
+.wr-sum{font-size:12.5px;font-weight:800;color:#5A5468;line-height:1.7}
+.wr-row{display:flex;align-items:center;gap:9px;margin-top:9px}
+.wr-k{flex:0 0 46px;font-size:11px;font-weight:900;color:#5A5468}
+.wr-bar{flex:1;height:9px;border-radius:99px;background:var(--track);overflow:hidden}
+.wr-bar i{display:block;height:100%;border-radius:99px;background:var(--primary);opacity:.6}
+.wr-row[data-g="care"] .wr-bar i{background:#C4889C}
+.wr-row[data-g="bond"] .wr-bar i{background:#5D84C6}
+.wr-row[data-g="base"] .wr-bar i{background:#B39A4E}
+.wr-row[data-g="soul"] .wr-bar i{background:#9785B9}
+.wr-row[data-g="honest"] .wr-bar i{background:#8B94A8}
+.wr-n{flex:0 0 auto;font-size:11px;font-weight:900;color:var(--muted);font-variant-numeric:tabular-nums;min-width:14px;text-align:right}
+.wr-foot{font-size:10px;font-weight:700;color:var(--muted);margin-top:11px}
 .tf-draft{align-self:flex-start;margin-top:8px;border:1px solid #DDD7EE;background:#fff;color:#6C63B8;
   border-radius:99px;padding:5px 10px;font-family:inherit;font-size:9.5px;font-weight:900;cursor:pointer;
   display:inline-flex;align-items:center;gap:4px}
@@ -2982,6 +3071,184 @@ body.c2-dragmode .tabbar{pointer-events:none}
 .wish-add2 .input{flex:1;min-width:0}
 .wish-add2 .btn{flex:0 0 auto}
 .wish-empty{font-size:10.5px;font-weight:700;color:var(--muted);line-height:1.7;margin-top:10px}
+
+/* ---------- 願望箱：想去的地點 / 展期 / 地圖 / 連結 ---------- */
+.wb-h{display:flex;align-items:center;gap:6px;font-size:11px;font-weight:900;color:var(--ink);letter-spacing:.02em}
+.wb-h>svg{width:13px;height:13px;color:#A9ABDA;flex:0 0 auto}
+.wb-h .c{margin-left:auto;font-size:9.5px;font-weight:800;color:var(--muted);font-variant-numeric:tabular-nums}
+.wb-sub{font-size:10px;font-weight:700;color:var(--muted);line-height:1.7;margin-top:5px}
+.wb-row{display:flex;align-items:stretch;border-top:1px solid #F4F1EA}
+.wb-row:first-child{border-top:none}
+.wb-item{display:flex;align-items:flex-start;gap:8px;flex:1 1 auto;min-width:0;padding:10px 0 10px;
+  background:none;border:none;font-family:inherit;text-align:left;cursor:pointer}
+.wb-item:active{opacity:.72}
+.wb-item .ic{width:26px;height:26px;border-radius:9px;background:var(--soft);color:var(--primary);
+  display:grid;place-items:center;flex:0 0 auto;margin-top:1px}
+.wb-item .ic svg{width:13px;height:13px;stroke-width:2}
+.wb-item .tx{min-width:0;flex:1 1 auto}
+.wb-item .nm{display:block;font-size:12.5px;font-weight:900;color:var(--ink);line-height:1.4;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.wb-item .mt{display:block;min-width:0;font-size:9.5px;font-weight:800;color:var(--muted);
+  margin-top:3px;line-height:1.55}
+.wb-item .mt .ln{display:flex;align-items:center;gap:5px;min-width:0;overflow:hidden;
+  text-overflow:ellipsis;white-space:nowrap;color:var(--muted)}
+.wb-item .mt .ln:nth-child(2){color:#A8A2B6}
+.wb-item .mt .ln svg{width:10px;height:10px;flex:0 0 auto;stroke-width:2.2;opacity:.75}
+.wb-item .mt .end{flex:0 0 auto;color:#B08A5A;background:#FBF3E4;border-radius:5px;padding:1px 4px;
+  font-size:8.5px;font-style:normal}
+.wb-item .rp{flex:0 0 auto;max-width:62px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+  font-size:8.5px;font-weight:900;color:#9A93AE;background:#F5F2FA;border-radius:6px;padding:2px 5px;margin-top:2px}
+.wb-item.off .nm{color:#8B849C}
+.wb-item.off .ic{background:#F4F2F7;color:#B3ACC4}
+.wb-lk{flex:0 0 auto;width:32px;display:grid;place-items:center;color:#B7B1C6;text-decoration:none;
+  align-self:flex-start;height:28px;margin-top:3px;border-radius:9px}
+.wb-lk:active{background:#F7F5FA;color:var(--primary)}
+.wb-lk svg{width:13px;height:13px}
+.wb-chev{flex:0 0 auto;width:18px;display:grid;place-items:center;color:#CFC9DC;
+  align-self:flex-start;height:28px;margin-top:3px}
+.wb-chev svg{width:13px;height:13px}
+.wb-add{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;margin-top:11px;
+  padding:10px;border:1px dashed #E2DCEB;border-radius:12px;background:none;font-family:inherit;
+  font-size:10.5px;font-weight:900;color:#8B86A8;cursor:pointer;letter-spacing:.02em}
+.wb-add svg{width:12px;height:12px;color:#B3AEC6;flex:0 0 auto}
+.wb-add:active{background:#FBFAF6}
+.wb-empty{font-size:10px;font-weight:700;color:var(--muted);line-height:1.75;margin:9px 0 2px}
+
+/* 挑選頁：兌換前先看想去哪 */
+.pk-wish{display:flex;align-items:center;gap:8px;width:100%;padding:8px 13px;flex:0 0 auto;
+  border:none;border-top:1px solid #F2EEE7;background:#FCFBF7;font-family:inherit;text-align:left;cursor:pointer}
+.pk-wish:active{background:#F7F5EE}
+.pk-wish .pi{width:23px;height:23px;border-radius:8px;background:var(--soft);color:var(--primary);
+  display:grid;place-items:center;flex:0 0 auto}
+.pk-wish .pi svg{width:12px;height:12px}
+.pk-wish .tx{min-width:0;flex:1 1 auto;font-size:11px;font-weight:900;color:var(--ink);line-height:1.3;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pk-wish .tx small{display:block;font-size:9px;font-weight:800;color:var(--muted);margin-top:2px;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pk-wish .go{width:13px;height:13px;color:#CFC9DC;flex:0 0 auto}
+
+/* 願望編輯 / 清單面板 */
+.wp-field{margin-bottom:12px}
+.wp-lab{display:flex;align-items:baseline;gap:6px;font-size:10.5px;font-weight:900;color:var(--ink);
+  margin-bottom:6px;letter-spacing:.02em}
+.wp-lab .opt{font-size:9px;font-weight:800;color:#ADA7BC;letter-spacing:0}
+/* 日期：觸發列 */
+.wp-date{display:flex;align-items:center;gap:9px;width:100%;height:44px;padding:0 12px;background:var(--bg);
+  border:1.5px solid transparent;border-radius:12px;font-family:inherit;text-align:left;cursor:pointer;
+  transition:border-color .16s ease,background .16s ease;-webkit-tap-highlight-color:transparent}
+.wp-date:active{background:#F5F3EC}
+.wp-date.on{background:#fff;border-color:#E3E1F3}
+.wp-date .ic{width:15px;height:15px;color:#A9A3BC;flex:0 0 auto;stroke-width:2.1}
+.wp-date.on .ic{color:var(--primary)}
+.wp-date .tx{flex:1 1 auto;min-width:0;font-size:12.5px;font-weight:800;color:var(--ink);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums}
+.wp-date.empty .tx{color:#ADA7BC;font-weight:700}
+.wp-date .len{flex:0 0 auto;font-size:9px;font-weight:900;color:#6F73CF;background:#EEEFFC;
+  border-radius:99px;padding:2px 7px;font-variant-numeric:tabular-nums}
+.wp-date .cv{width:13px;height:13px;color:#CFC9DC;flex:0 0 auto}
+
+/* 日期：月曆面板（像訂票那樣點開始→點結束） */
+.wp-cal-wrap{position:fixed;inset:0;z-index:90;display:flex;align-items:flex-end;justify-content:center}
+.wp-cal-bd{position:absolute;inset:0;background:rgba(30,28,60,.44);opacity:0;transition:opacity .2s ease}
+.wp-cal-wrap.show .wp-cal-bd{opacity:1}
+.wp-cal{position:relative;width:100%;max-width:420px;max-height:92vh;overflow-y:auto;background:var(--card);
+  border-radius:24px 24px 0 0;padding:10px 16px calc(12px + env(safe-area-inset-bottom));
+  box-shadow:0 -18px 44px -20px rgba(40,28,60,.42);transform:translateY(102%);
+  transition:transform .3s cubic-bezier(.3,.85,.3,1);scrollbar-width:none}
+.wp-cal::-webkit-scrollbar{display:none}
+.wp-cal-wrap.show .wp-cal{transform:translateY(0)}
+.wc-hd{display:flex;align-items:flex-start;gap:10px;padding:0 2px 10px}
+.wc-hd b{display:block;font-size:14px;font-weight:900;color:var(--ink);line-height:1.3}
+.wc-hd small{display:block;font-size:10px;font-weight:700;color:var(--muted);margin-top:3px}
+.wc-x{margin-left:auto;flex:0 0 auto;width:28px;height:28px;border-radius:9px;border:none;background:#F5F3FA;
+  color:#8C86A0;display:grid;place-items:center;cursor:pointer}
+.wc-x svg{width:14px;height:14px;stroke-width:2.4}
+.wc-sum{display:flex;align-items:center;gap:8px;min-height:40px;padding:8px 12px;border-radius:12px;
+  background:#FBFAF6;border:1px solid #F1EEE7;margin-bottom:11px}
+.wc-sum .tx{flex:1 1 auto;min-width:0;font-size:11.5px;font-weight:900;color:var(--ink);
+  font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wc-sum .tx.mute{color:#B4AEC0;font-weight:800;font-size:10.5px}
+.wc-sum .len{flex:0 0 auto;font-size:9.5px;font-weight:900;color:#8A6A1E;background:#FBF1D8;
+  border-radius:99px;padding:2px 8px}
+.wc-mo{display:flex;align-items:center;gap:4px;margin-bottom:2px}
+.wc-mo b{flex:1 1 auto;text-align:center;font-size:12px;font-weight:900;color:var(--ink);letter-spacing:.01em}
+.wc-mo button{width:34px;height:34px;border-radius:10px;border:none;background:none;color:#8C86A0;
+  display:grid;place-items:center;cursor:pointer;flex:0 0 auto}
+.wc-mo button:active{background:#F5F3FA}
+.wc-mo button svg{width:15px;height:15px;stroke-width:2.4}
+.wc-wk{display:grid;grid-template-columns:repeat(7,1fr);margin-top:4px}
+.wc-wk span{text-align:center;font-size:9.5px;font-weight:900;color:#B3ADC0;padding:4px 0 6px}
+.wc-wk span:nth-child(1),.wc-wk span:nth-child(7){color:#C6A9AE}
+.wc-grid{display:grid;grid-template-columns:repeat(7,1fr)}
+.wc-d{position:relative;height:40px;padding:0;border:none;background:none;font-family:inherit;cursor:pointer;
+  -webkit-tap-highlight-color:transparent}
+.wc-d::before{content:'';position:absolute;top:4px;bottom:4px;left:0;right:0;background:#EEEFFC;opacity:0;
+  transition:opacity .12s ease}
+.wc-d.in::before{opacity:1}
+.wc-d.start::before{left:50%;border-radius:99px 0 0 99px}
+.wc-d.end::before{right:50%;border-radius:0 99px 99px 0}
+.wc-d.edgeR::before{display:none}
+.wc-d.edgeL::before{display:none}
+.wc-d .n{position:relative;z-index:1;display:grid;place-items:center;width:32px;height:32px;margin:4px auto 0;
+  border-radius:50%;font-size:12px;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums;
+  transition:background .14s ease,color .14s ease}
+.wc-d.out{cursor:pointer}
+.wc-d.out .n{color:#D3CEDE}
+.wc-d.past .n{color:#BBB5C8}
+.wc-d.today .n{box-shadow:inset 0 0 0 1.5px #DCD8EA}
+.wc-d.sel .n{background:var(--primary);color:#fff;font-weight:900;
+  box-shadow:0 6px 14px -7px rgba(124,128,220,.85)}
+.wc-d.sel.today .n{box-shadow:0 0 0 3px #EEEFFC}
+.wc-d:not(.sel):not(.out):active .n{background:#F1EFE8}
+.wc-ft{display:flex;align-items:center;gap:8px;margin-top:12px;padding-top:12px;border-top:1px solid #F4F1EA}
+.wc-clear{flex:0 0 auto;border:none;background:none;font-family:inherit;font-size:10.5px;font-weight:900;
+  color:#AFA9BE;padding:10px 8px;border-radius:9px;cursor:pointer}
+.wc-clear:active{background:#F7F5FA}
+.wc-ft .btn{flex:1 1 auto;padding:12px;font-size:13px}
+.wc-ft .btn[disabled]{opacity:1;background:#EEEFFC;color:#B3ADC8;box-shadow:none;pointer-events:none}
+
+/* 地圖卡：底層設計佔位 + 嵌入地圖 + 明確的開啟按鈕 */
+.wp-map{position:relative;margin-top:7px;height:152px;border-radius:14px;overflow:hidden;
+  border:1px solid #E9E5F3;background:#F3F0FA;cursor:pointer}
+.wp-map .ph{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:7px;padding:0 18px 28px;text-align:center}
+.wp-map .ph::before{content:'';position:absolute;inset:0;background-image:
+  linear-gradient(90deg,#E7E3F2 1px,transparent 1px),linear-gradient(#E7E3F2 1px,transparent 1px);
+  background-size:30px 30px;background-position:center;opacity:.7;
+  -webkit-mask-image:radial-gradient(120% 92% at 50% 40%,#000 26%,transparent 76%);
+  mask-image:radial-gradient(120% 92% at 50% 40%,#000 26%,transparent 76%)}
+.wp-map .ph .pin{position:relative;z-index:1;width:34px;height:34px;border-radius:50%;background:#fff;
+  color:var(--primary);display:grid;place-items:center;box-shadow:0 8px 18px -10px rgba(70,60,110,.7)}
+.wp-map .ph .pin::after{content:'';position:absolute;inset:-9px;border-radius:50%;border:1px dashed #D9D4EB}
+.wp-map .ph .pin svg{width:15px;height:15px;stroke-width:2.2}
+.wp-map .ph .ad{position:relative;z-index:1;font-size:9.5px;font-weight:800;color:#9C96AC;line-height:1.55;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.wp-map iframe{position:relative;z-index:1;display:block;width:100%;height:100%;border:0;
+  pointer-events:none;filter:saturate(.94)}
+.wp-mgo{position:absolute;left:8px;bottom:8px;z-index:3;display:inline-flex;align-items:center;gap:5px;
+  height:30px;padding:0 10px;border:none;border-radius:9px;background:rgba(255,255,255,.95);
+  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);color:#5C5772;font-family:inherit;
+  font-size:9.5px;font-weight:900;letter-spacing:.01em;cursor:pointer;
+  box-shadow:0 8px 18px -12px rgba(30,28,60,.9)}
+.wp-mgo svg{width:11px;height:11px;stroke-width:2.3}
+.wp-mgo svg.ext{color:#9C9FD9}
+.wp-mgo:active{background:#fff}
+.wp-map.empty{display:flex;align-items:center;justify-content:center;gap:5px;height:62px;cursor:default;
+  border-style:dashed;font-size:9.5px;font-weight:800;color:#B0AABC;letter-spacing:.01em}
+.wp-map.empty svg{width:12px;height:12px}
+.wp-url-row{display:flex;align-items:center;gap:7px}
+.wp-url-row .input{flex:1 1 auto;min-width:0}
+.wp-url-row .wp-open{flex:0 0 auto;width:38px;height:38px;border-radius:11px;border:1px solid #E6E1F0;
+  background:#fff;color:var(--primary);display:grid;place-items:center;text-decoration:none}
+.wp-url-row .wp-open svg{width:14px;height:14px}
+.wp-acts{display:flex;align-items:center;gap:8px;margin-top:14px;padding-top:12px;border-top:1px solid #F4F1EA}
+.wp-acts .btn{flex:1 1 auto}
+.wp-del{flex:0 0 auto;border:none;background:none;font-family:inherit;font-size:10px;font-weight:900;
+  color:#B8A9B4;padding:9px 6px;cursor:pointer;letter-spacing:.01em}
+.wp-del.arm{color:#C2606A;background:#FCF1F2;border-radius:9px}
+.wp-note{font-size:9px;font-weight:700;color:#ADA7BC;line-height:1.6;margin-top:6px}
+.wp-list-gap{height:2px}
+.wp-lead{font-size:10px;font-weight:700;color:var(--muted);line-height:1.7;margin:0 2px 10px}
 
 .free-rest{margin:14px 4px 0;font-size:10px;font-weight:700;color:var(--muted);line-height:1.85;letter-spacing:.01em}
 .free-rest b{color:#6E6A80;font-weight:900}
@@ -3237,7 +3504,7 @@ body.c2-dragmode .tabbar{pointer-events:none}
         <div class="acc-bd"><div class="acc-in"><div id="stateGroups"></div></div></div>
       </div>
       <div class="sec"><div class="sec-h"><span class="ic-circle c-mint"><i data-lucide="droplets"></i></span>今日飲品<small>每杯 400mL</small></div><div class="inner"><div class="drk-row" id="drinkRow"></div><div class="drk-sub" id="drinkSub">點 <b>＋</b> 記下今天喝的每一杯</div></div></div>
-      <div class="sec tk" id="wkCard">
+      <div class="sec trk" id="wkCard">
         <div class="sec-h"><span class="ic-circle c-green"><i data-lucide="activity"></i></span>運動<small id="wkHead">近 7 天</small></div>
         <div class="inner">
           <div class="wk-quick" id="wkQuick" role="group" aria-label="運動類型"></div>
@@ -3245,7 +3512,7 @@ body.c2-dragmode .tabbar{pointer-events:none}
           <div class="wk-today" id="wkToday"></div>
         </div>
       </div>
-      <div class="sec tk" id="bowelCard">
+      <div class="sec trk" id="bowelCard">
         <div class="sec-h"><span class="ic-circle c-butter"><i data-lucide="check"></i></span>腸道<small id="bowelHead">近 7 天</small></div>
         <div class="inner">
           <div class="bseg" id="bowelSeg" role="group" aria-label="今天的排便次數"></div>
@@ -5984,6 +6251,8 @@ async function confirmCompletion(cardId) {
     duration: doneMin,
     completed: true,
     energyMode: mode,
+    whyTags: Array.isArray(card.whyTags) ? card.whyTags.filter(Boolean).slice(0, 2) : [],
+    why: card.why || '',
     updatedAt: Date.now(),
   });
   CloudSync.notifyLocalChange('records', null);
@@ -6642,6 +6911,7 @@ async function renderCards(beforeRects) {
       const ci = cardCi(c);
       const steps = Array.isArray(c.steps) ? c.steps : [];
       const hasDraft = !!pcDraftForCard(c.id);
+      const cWhy = whyTextOf(c);
       const startedDraft = draftStartedToday(c.id);
       const draftBtn = '<button type="button" class="ci-draft' + (startedDraft ? ' started' : '') +
           '" onclick="event.stopPropagation();startDraftTimer(' + c.id + ')" title="1 分鐘草稿：先做 1 分鐘，不算完成" aria-label="1 分鐘草稿"><i data-lucide="timer"></i></button>';
@@ -6673,7 +6943,7 @@ async function renderCards(beforeRects) {
         (c.deadline ? '<span class="dlpil' + deadlineClass(c.deadline) + '" title="截止 ' + mdShort(c.deadline) + '">' +
           '<i data-lucide="flag"></i>' + dlLabel(c.deadline) + '</span>' : '') +
         '</div>' +
-        (c.why ? '<div class="c2why" title="' + esc(c.why) + '"><i data-lucide="star"></i><span>' + esc(c.why) + '</span></div>' : '') +
+        (cWhy ? '<div class="c2why" title="' + esc(cWhy) + '"><i data-lucide="star"></i><span>' + esc(cWhy) + '</span></div>' : '') +
         '<div class="c2acts">' +
         '<button type="button" class="c2btn c2edit" onclick="editCard(' + c.id + ')"><i data-lucide="pencil"></i>編輯</button>' +
         '<button type="button" class="c2btn c2split' + (hasDraft ? ' has-draft' : '') + '" onclick="s2SplitFromCard(' + c.id + ')"><i data-lucide="' + (hasDraft ? 'rotate-ccw' : 'list-checks') + '"></i>' + (hasDraft ? '繼續拆解' : '拆步驟') + '</button>' +
@@ -6715,10 +6985,11 @@ async function renderProjectCards(list) {
       const meta = TYPE_META[c.type] || TYPE_META['自我成長'];
       const ci = cardCi(c);
       const kd = doneIds.has(c.id);
+      const why = whyTextOf(c);
       return '<div class="pkid' + (kd ? ' done' : '') + '" data-card="' + c.id + '">' +
         '<span class="k-ic ' + ci + '" style="background:var(--' + ci + '-bg);color:var(--' + ci + '-ink)"><i data-lucide="' + esc(c.icon || meta.icon) + '"></i></span>' +
         '<span class="k-n">' + esc(c.name) + '</span>' +
-        (c.why ? '<span class="pk-why" title="' + esc(c.why) + '">✦ ' + esc(c.why) + '</span>' : '') +
+        (why ? '<span class="pk-why" title="' + esc(why) + '">✦ ' + esc(why) + '</span>' : '') +
         '<span class="k-m">' + c.duration + ' 分' + (kd ? ' · ✓' : '') + '</span></div>';
     }).join('') + '</div>' : '';
     return '<div class="pcard' + (open ? ' open' : '') + '" data-proj="' + esc(name) + '">' +
@@ -6731,6 +7002,129 @@ async function renderProjectCards(list) {
       '<span class="pstat' + (complete ? ' done' : '') + '">' + (complete ? '已完成' : '進行中') + '</span></div>' +
       kids + '</div>';
   }).join('');
+}
+
+/* ===== 意義膠囊：為了什麼 =====
+   12 個預設（每組 2 個）＋「更多」展開其餘；最多選 2 個，可不選。 */
+var WHY_GROUPS = [
+  { key: 'become', name: '成為', items: ['練成拿手的事', '做出一個東西', '開始動手', '做給自己看'] },
+  { key: 'care',   name: '照顧', items: ['讓身體好過一點', '睡個好覺', '留一口氣給自己', '老後也走得動'] },
+  { key: 'bond',   name: '連結', items: ['讓重要的人安心', '不讓關係自然死掉', '陪家人多一點', '練習說出需要'] },
+  { key: 'base',   name: '地基', items: ['讓日子順一點', '以後不用趕', '讓錢包鬆一口氣', '家裡有空間呼吸'] },
+  { key: 'soul',   name: '心靈', items: ['保留一點好奇', '練習專注', '和自己相處', '做一件沒用但喜歡的事'] },
+  { key: 'honest', name: '誠實', items: ['只是想要', '轉換心情', '因為答應了人', '拖久更麻煩', '打發時間'] }
+];
+function whyGroupOf(name) {
+  for (var i = 0; i < WHY_GROUPS.length; i++) {
+    if (WHY_GROUPS[i].items.indexOf(name) >= 0) return WHY_GROUPS[i];
+  }
+  return null;
+}
+function whyTextOf(c) {
+  if (!c) return '';
+  var t = Array.isArray(c.whyTags) ? c.whyTags.filter(Boolean) : [];
+  if (t.length) return t.join(' · ');
+  return c.why || '';
+}
+function whyPickedHtml(sel) {
+  sel = Array.isArray(sel) ? sel.filter(Boolean).slice(0, 2) : [];
+  var h = sel.map(function (n) {
+    return '<button type="button" class="wp-chip" data-wp="' + esc(n) + '">' + esc(n) +
+      '<i data-lucide="x"></i></button>';
+  }).join('');
+  if (sel.length < 2) {
+    h += '<button type="button" class="wp-add" id="fWhyAdd"><i data-lucide="plus"></i>選意義</button>';
+  }
+  return h;
+}
+function renderWhyPicked(cur) {
+  var host = $('#fWhyPicked');
+  if (!host) return;
+  host.innerHTML = whyPickedHtml(cur.whyTags);
+  if (window.lucide) lucide.createIcons(host);
+  var arr = Array.isArray(cur.whyTags) ? cur.whyTags : [];
+  var cnt = $('#fWhyCnt');
+  if (cnt) cnt.textContent = arr.length + '/2';
+  var add = $('#fWhyAdd');
+  if (add) add.onclick = function () { openWhySheet(cur); };
+  Array.prototype.forEach.call(host.querySelectorAll('.wp-chip'), function (b) {
+    b.onclick = function () {
+      cur.whyTags = (cur.whyTags || []).filter(function (x) { return x !== b.dataset.wp; });
+      renderWhyPicked(cur);
+      syncWhySheet(cur);
+    };
+  });
+}
+function renderWhySheet(cur) {
+  var body = document.getElementById('wsBody');
+  if (!body) return;
+  var sel = Array.isArray(cur.whyTags) ? cur.whyTags : [];
+  var full = sel.length >= 2;
+  var h = '';
+  WHY_GROUPS.forEach(function (g) {
+    h += '<div class="ws-gt">' + esc(g.name) + '</div><div class="ws-chips">';
+    g.items.forEach(function (n) {
+      var on = sel.indexOf(n) >= 0;
+      h += '<button type="button" class="wy-chip' + (on ? ' on' : '') +
+        (!on && full ? ' dim' : '') + '" data-wy="' + esc(n) + '">' + esc(n) + '</button>';
+    });
+    h += '</div>';
+  });
+  body.innerHTML = h;
+}
+function syncWhySheet(cur) {
+  var body = document.getElementById('wsBody');
+  if (!body) return;
+  var sel = Array.isArray(cur.whyTags) ? cur.whyTags : [];
+  var full = sel.length >= 2;
+  Array.prototype.forEach.call(body.querySelectorAll('.wy-chip'), function (c) {
+    var on = sel.indexOf(c.dataset.wy) >= 0;
+    c.classList.toggle('on', on);
+    c.classList.toggle('dim', !on && full);
+  });
+}
+function openWhySheet(cur) {
+  closeWhySheet(true);
+  var wrap = document.createElement('div');
+  wrap.id = 'whySheet';
+  wrap.className = 'tg-sheet-wrap';
+  wrap.innerHTML = '<div class="tg-sheet-bd"></div>' +
+    '<div class="tg-sheet" role="dialog" aria-label="選擇意義">' +
+      '<div class="tg-sh-grip"></div>' +
+      '<div class="tg-sh-hd"><b>為了什麼？</b>' +
+        '<small>選 1–2 個；想不到就留空。卡面只帶一句，不佔位。</small></div>' +
+      '<div class="ws-body" id="wsBody"></div>' +
+      '<button type="button" class="ws-done">完成</button>' +
+    '</div>';
+  document.body.appendChild(wrap);
+  var body = wrap.querySelector('#wsBody');
+  renderWhySheet(cur);
+  body.addEventListener('click', function (e) {
+    var chip = e.target.closest ? e.target.closest('.wy-chip') : null;
+    if (!chip) return;
+    var name = chip.dataset.wy;
+    var arr = Array.isArray(cur.whyTags) ? cur.whyTags.slice() : [];
+    var i = arr.indexOf(name);
+    if (i >= 0) arr.splice(i, 1);
+    else {
+      if (arr.length >= 2) { toast('最多選 2 個'); return; }
+      arr.push(name);
+    }
+    cur.whyTags = arr;
+    syncWhySheet(cur);
+    renderWhyPicked(cur);
+  });
+  wrap.querySelector('.ws-done').onclick = function () { closeWhySheet(); };
+  wrap.querySelector('.tg-sheet-bd').onclick = function () { closeWhySheet(); };
+  if (window.lucide) lucide.createIcons(wrap);
+  requestAnimationFrame(function () { wrap.classList.add('show'); });
+}
+function closeWhySheet(now) {
+  var el = document.getElementById('whySheet');
+  if (!el) return;
+  if (now) { el.remove(); return; }
+  el.classList.remove('show');
+  setTimeout(function () { if (el.parentElement) el.remove(); }, 260);
 }
 
 function cardForm(card) {
@@ -6758,9 +7152,10 @@ function cardForm(card) {
   $('#formTitle').textContent = isEdit ? '編輯卡片' : '新增卡片';
   $('#formBody').innerHTML =
     '<div class="fld"><label>卡名</label><input type="text" id="fName" class="input" placeholder="例如：寫3句話" value="' + esc(c.name) + '"></div>' +
-    '<div class="fld"><label>為什麼做這件事？ <span class="hint">選填</span></label>' +
-    '<input type="text" id="fWhy" class="input" placeholder="例如：學剪輯是為了紀錄生活" value="' + esc(c.why || '') + '">' +
-    '<div class="hint2">卡面會用 ★ 顯示在標題下方；想不到可以先空著</div></div>' +
+    '<div class="fld"><label>為了什麼？ <span class="hint" id="fWhyCnt">' + Math.min(2, (Array.isArray(c.whyTags) ? c.whyTags.filter(Boolean).length : 0)) + '/2</span></label>' +
+    '<div class="why-picked" id="fWhyPicked">' + whyPickedHtml(c.whyTags) + '</div></div>' +
+    '<div class="fld"><label>或者自己寫一句 <span class="hint">選填 · 有選上面就不顯示</span></label>' +
+    '<input type="text" id="fWhy" class="input" placeholder="例如：學剪輯是為了紀錄生活" value="' + esc(c.why || '') + '"></div>' +
     '<div class="fld"><label>給 AI 的補充 <span class="hint">選填 · 只給 AI 看</span></label>' +
     '<textarea class="input" id="fAction" rows="2" placeholder="例如：想做一支 3 分鐘的生活 vlog，先從整理素材開始，不要叫我買器材">' + esc(c.action) + '</textarea>' +
     '<div class="hint2">卡名寫不下的細節寫這裡；AI 拆步驟會參考，卡面不會顯示</div></div>' +
@@ -6968,6 +7363,7 @@ function bindCardFormSegs(c) {
     if (h) h.textContent = cur.isRepeating ? '循環：可反覆做，完成後也能收進成就牆' : '一次性：完成後可選擇歸檔移除';
   });
   window._cardDraft = cur;
+  renderWhyPicked(cur);
   cur.tags = Array.isArray(c.tags) ? c.tags.filter(Boolean).slice(0, 8) : [];
   renderCardTagEditor(cur);
   const _tagInp = $('#fTagInput');
@@ -7193,6 +7589,7 @@ async function saveCard(id) {
     icon: draft.icon || '',
     color: draft.color || '',
     why: $('#fWhy') ? $('#fWhy').value.trim() : '',
+    whyTags: Array.isArray(draft.whyTags) ? draft.whyTags.filter(Boolean).slice(0, 2) : [],
     tip: $('#fTip') ? $('#fTip').value.trim() : ((old && old.tip) || ''),
     deadline: draft.deadline || '',
     isRepeating: !!draft.isRepeating,
@@ -9975,29 +10372,21 @@ async function renderReview() {
   logs.forEach(function (l) { cur.daySet[l.date] = true; });
   s2RenderWeekCard(cur, hasPrev ? s2WeekMetrics(prevLogs) : {}, monday, sunday);
 
+  /* 飲品／運動／腸道／經期已移到月報（見 renderMonthReport）：月與年的形狀才看得出來 */
   $('#reviewBody').innerHTML =
-    '<div class="rv-card" id="cycleCard"><div class="rv-h"><span class="ic-circle c-pink"><i data-lucide="droplet"></i></span><b>經期</b>' +
-      '<span class="rv-right">週期與心情</span></div><div id="cycleBody"></div></div>' +
     '<div class="rv-card"><div class="rv-h"><span class="ic-circle c-butter"><i data-lucide="moon"></i></span><b>睡眠作息</b>' +
       '<div class="slp-nav"><button onclick="s2SleepShift(-1)" title="上個月">‹</button><span id="slpTitle">—</span>' +
       '<button id="slpNextBtn" onclick="s2SleepShift(1)" title="下個月">›</button></div></div>' +
       '<div class="rv-sub">一條＝當天幾點睡到幾點起，越長睡越久</div>' +
       '<div class="slp-wrap"><canvas id="slpChart"></canvas><div class="slp-empty" id="slpEmpty" style="display:none"></div></div>' +
       '<div class="slp-cmp" id="slpCmp"></div></div>' +
-    '<div class="rv-card drk-report" id="drinkReport"><div class="rv-h"><span class="ic-circle c-mint"><i data-lucide="droplets"></i></span><b>飲品</b>' +
-      '<span class="rv-right">這週</span></div><div id="drinkReportBody"></div></div>' +
-    '<div class="rv-card" id="wkReport"><div class="rv-h"><span class="ic-circle c-sage-l"><i data-lucide="footprints"></i></span><b>運動</b>' +
-      '<span class="rv-right">這週</span></div><div id="wkReportBody"></div></div>' +
-    '<div class="rv-card" id="bowelReportCard"><div class="rv-h"><span class="ic-circle c-butter"><i data-lucide="check"></i></span><b>腸道</b>' +
-      '<span class="rv-right">這週</span></div><div id="bowelReportBody"></div></div>' +
+    '<div class="rv-card" id="whyReport"><div class="rv-h"><span class="ic-circle c-mauve-l"><i data-lucide="compass"></i></span><b>為了什麼</b>' +
+      '<span class="rv-right">這週</span></div><div id="whyReportBody"></div></div>' +
     '';
 
   Promise.resolve(s2RenderWheel(span, pr, seq)).catch(function (e) { console.warn('[s2] wheel', e); });
   Promise.resolve(s2RenderMoodMap(logs, monday, sunday)).catch(function (e) { console.warn('[s2] moodmap', e); });
-  Promise.resolve(s2RenderCycleCard()).catch(function (e) { console.warn('[s2] cycle', e); });
-  Promise.resolve(s2RenderDrinkReport(logs)).catch(function (e) { console.warn('[s2] drinkReport', e); });
-  Promise.resolve(s2RenderWorkoutReport(days)).catch(function (e) { console.warn('[s2] wkReport', e); });
-  Promise.resolve(s2RenderBowelReport(days)).catch(function (e) { console.warn('[s2] bowelReport', e); });
+  try { s2RenderWhyReport(records); } catch (e) { console.warn('[s2] whyReport', e); }
   Promise.resolve(s2RenderReviewExtras(logs, records, days, monday)).catch(function (e) { console.warn('[s2] review extras', e); });
 }
 
@@ -10094,14 +10483,540 @@ async function renderMonthReport(seq) {
       '<span class="mo-stub-tx"><b>把這個月打成小票</b><small>先看一眼，再存成 PNG</small></span>' +
       '<span class="mo-stub-go"><i data-lucide="download"></i></span>' +
     '</button>' +
-  '</div>';
+  '</div>' +
+  /* 身體節律：喝水／運動／腸道，日曆熱力圖 ↔ 頻率圖，月 ↔ 年 */
+  '<div class="rv-card rh-card" id="rhythmCard" data-m="water">' +
+    '<div class="rv-h"><span class="ic-circle c-mint"><i data-lucide="layout-grid"></i></span><b>身體節律</b>' +
+      '<span class="rv-right" id="rhHead">—</span></div>' +
+    '<div class="rh-tabs" id="rhTabs" role="tablist" aria-label="選擇要看的紀錄">' +
+      '<button type="button" data-rhm="water" role="tab"><i data-lucide="droplets"></i>喝水</button>' +
+      '<button type="button" data-rhm="exercise" role="tab"><i data-lucide="footprints"></i>運動</button>' +
+      '<button type="button" data-rhm="bowel" role="tab"><i data-lucide="check"></i>腸道</button>' +
+    '</div>' +
+    '<div class="rh-bar">' +
+      '<div class="rh-seg" id="rhRange" role="tablist" aria-label="時間範圍">' +
+        '<button type="button" data-rhr="month" role="tab">1 個月</button>' +
+        '<button type="button" data-rhr="year" role="tab">1 年</button>' +
+      '</div>' +
+      '<div class="rh-seg go" id="rhView" role="tablist" aria-label="圖表形式">' +
+        '<button type="button" data-rhv="cal" role="tab">日曆</button>' +
+        '<button type="button" data-rhv="freq" role="tab">頻率</button>' +
+      '</div>' +
+    '</div>' +
+    '<div class="rh-chart" id="rhChart"></div>' +
+    '<div class="rh-foot" id="rhFoot"></div>' +
+  '</div>' +
+  '<div class="rv-card" id="cycleCard"><div class="rv-h"><span class="ic-circle c-pink"><i data-lucide="droplet"></i></span><b>經期</b>' +
+    '<span class="rv-right">週期與心情</span></div><div id="cycleBody"></div></div>';
 
   if (window.lucide) lucide.createIcons(host);
   const stub = document.getElementById('moStub');
   if (stub) stub.addEventListener('click', openMonthReceipt);
+  const rhCard = document.getElementById('rhythmCard');
+  if (rhCard) rhCard.addEventListener('click', onRhythmTap);
+  Promise.resolve(s2RenderRhythm(sel)).catch(function (e) { console.warn('[s2] rhythm', e); });
+  Promise.resolve(s2RenderCycleCard()).catch(function (e) { console.warn('[s2] cycle', e); });
   monthReceiptCache = { sel: sel, cur: cur, prev: prev, isCur: isCur, hasPrev: hasPrev, prevSel: prevSel,
     logs: logs.length, recs: recs.length, start: r.start, end: isCur ? today : r.end };
 }
+
+/* ==================================================================
+   S2-R：月報「身體節律」——喝水／運動／腸道
+   兩種看法：日曆（哪幾天做了）／頻率（哪個月、星期幾最常）
+   範圍：1 個月／近 1 年。七個小方塊一列＝一週。
+   ================================================================== */
+var RH = { metric: 'water', view: 'cal', range: 'year' };
+var RH_META = {
+  water:    { name: '喝水', unit: '杯' },
+  exercise: { name: '運動', unit: '分' },
+  bowel:    { name: '腸道', unit: '次' }
+};
+var RH_COLORS = {
+  water:    ['#F5F7FA', '#EAF3FA', '#CDE3F3', '#A4C8E3', '#5C85AB'],
+  exercise: ['#F5F7F4', '#EDF5EE', '#D2E5D5', '#A6C6AF', '#618E70'],
+  bowel:    ['#F8F6F1', '#F8EFDA', '#EBD9B4', '#D3B77F', '#A48048']
+};
+var RH_DAYS = ['日', '一', '二', '三', '四', '五', '六'];
+
+/* 一天一個值；null＝那天沒紀錄。腸道「有記但 0 次」回 0，跟空白分開 */
+function rhValueOf(log, metric) {
+  if (!log) return null;
+  if (metric === 'water') {
+    var n = logDrinks(log).length;
+    return n > 0 ? n : null;
+  }
+  if (metric === 'exercise') {
+    var w = logWorkout(log);
+    if (!w) return null;
+    return Math.max(1, w.min || 0);
+  }
+  if (metric === 'bowel') {
+    var b = bowelStateOf(log);
+    return b.logged ? b.count : null;
+  }
+  return null;
+}
+
+function rhLevel(metric, v) {
+  if (v == null) return 0;
+  if (metric === 'water') return v <= 1 ? 1 : v <= 2 ? 2 : v <= 4 ? 3 : 4;
+  if (metric === 'exercise') return v < 20 ? 1 : v < 40 ? 2 : v < 60 ? 3 : 4;
+  return v <= 0 ? 1 : v === 1 ? 2 : v === 2 ? 3 : 4;
+}
+
+function rhRangeOf(sel) {
+  var start = new Date(sel.y, sel.m - 1, 1);
+  var end = new Date(sel.y, sel.m, 0);
+  if (RH.range === 'month') return { start: start, end: end };
+  var s = addDays(end, -363);
+  s = addDays(s, -s.getDay());          /* 對齊週日，讓每一直行是一整週 */
+  return { start: s, end: end };
+}
+
+function rhRangeLabel(range) {
+  var a = range.start, b = range.end;
+  if (RH.range === 'month') return a.getFullYear() + '.' + (a.getMonth() + 1);
+  return a.getFullYear() === b.getFullYear()
+    ? (a.getFullYear() + '.' + (a.getMonth() + 1) + ' – ' + (b.getMonth() + 1))
+    : (a.getFullYear() + '.' + (a.getMonth() + 1) + ' – ' + b.getFullYear() + '.' + (b.getMonth() + 1));
+}
+
+async function rhLogsMap(range) {
+  var td = parseDate(todayStr());
+  var end = range.end > td ? td : range.end;
+  if (range.start > end) return {};
+  var rows = await ldb.dailyLogs.where('date').between(dateStr(range.start), dateStr(end), true, true).toArray();
+  var map = {};
+  rows.forEach(function (l) { if (l && l.date) map[l.date] = l; });
+  return map;
+}
+
+/* 範圍內的總量：days＝到今天的天數，n＝有紀錄的天數 */
+function rhStatsOf(range, map, metric) {
+  var td = parseDate(todayStr());
+  var end = range.end > td ? td : range.end;
+  var st = { days: 0, n: 0, total: 0, max: 0 };
+  if (range.start > end) return st;
+  for (var d = new Date(range.start); d <= end; d = addDays(d, 1)) {
+    st.days++;
+    var v = rhValueOf(map[dateStr(d)], metric);
+    if (v == null) continue;
+    st.n++; st.total += v;
+    if (v > st.max) st.max = v;
+  }
+  return st;
+}
+
+function rhTip(ds, metric, v, log) {
+  var d = parseDate(ds);
+  var head = (d.getMonth() + 1) + '.' + d.getDate() + ' 週' + RH_DAYS[d.getDay()];
+  if (v == null) return head + ' · 沒有紀錄';
+  if (metric === 'water') {
+    var by = {};
+    logDrinks(log).forEach(function (x) { by[x.t] = (by[x.t] || 0) + 1; });
+    var sub = DRINK_KEYS.filter(function (k) { return by[k]; })
+      .map(function (k) { return DRINK_TYPES[k].name + ' ' + by[k]; }).join(' · ');
+    return head + ' · ' + sub;
+  }
+  if (metric === 'exercise') {
+    var w = logWorkout(log);
+    var t = w ? (WORKOUT_TYPES[w.type] || WORKOUT_TYPES.other).name : '運動';
+    return head + ' · ' + t + (w && w.min ? ' ' + w.min + ' 分' : '');
+  }
+  var b = bowelStateOf(log);
+  return head + ' · ' + (b.count ? b.count + ' 次' : '沒排便') + (b.type ? ' · ' + BOWEL_TX[b.type].name : '');
+}
+
+/* 日曆：每一直行是一整週（週日→週六七行）。
+   手機放不下 53 列，就分成幾段；每段列數隨寬度算，窄螢幕多分幾段、寬螢幕一段到底。 */
+function rhCalSVG(metric, range, map, W) {
+  var td = todayStr(), isYear = RH.range === 'year';
+  var LABW = 25, GAPX = 3, GAPY = 3, TOP = 12, SEGGAP = 14;
+  var inner = W - LABW;
+  var first = isYear ? range.start : addDays(range.start, -range.start.getDay());
+  var last = addDays(range.end, 6 - range.end.getDay());
+  var total = Math.ceil((last - first + 86400000) / 604800000);
+  var perRow, rows;
+  if (isYear) {
+    var cap = Math.min(total, Math.min(30, Math.floor((inner + GAPX) / (11 + GAPX))));
+    rows = Math.ceil(total / cap);
+    perRow = Math.ceil(total / rows);
+  } else {
+    perRow = total; rows = 1;
+  }
+  var cell = (inner - (perRow - 1) * GAPX) / perRow;
+  if (!isYear) cell = Math.min(cell, 42);
+  var gridW = perRow * cell + (perRow - 1) * GAPX;
+  var ox = Math.max(0, (inner - gridW) / 2);
+  var pal = RH_COLORS[metric];
+  var out = '', y = 0;
+
+  for (var si = 0; si < rows; si++) {
+    var segStart = addDays(first, si * perRow * 7);
+    var segWeeks = Math.min(perRow, total - si * perRow);
+    if (segWeeks <= 0) break;
+    /* 段標籤只標起點月：段是按週切的，寫「4–7 月」會和上一段的「…2026.4」重疊 */
+    var a = segStart > range.start ? segStart : range.start;
+    var sy = a.getFullYear(), sm = a.getMonth() + 1;
+    var capTx = !isYear
+      ? (sy + ' 年 ' + sm + ' 月')
+      : (si === 0 || sm === 1 || sy !== range.start.getFullYear() ? (sy + '.' + sm) : (sm + ' 月'));
+    out += '<text x="' + ox.toFixed(1) + '" y="' + (y + 9) + '" font-size="9" font-weight="800" fill="#B0AABC">' + capTx + '</text>';
+
+    if (si === 0) {
+      for (var r0 = 0; r0 < 7; r0++) {
+        var ly = y + TOP + r0 * (cell + GAPY) + cell / 2 + 3.1;
+        out += '<text x="' + (ox + gridW + 8).toFixed(1) + '" y="' + ly.toFixed(1) +
+          '" font-size="8.4" font-weight="700" fill="#B0AABC">週' + RH_DAYS[r0] + '</text>';
+      }
+    }
+    for (var c = 0; c < segWeeks; c++) {
+      for (var r2 = 0; r2 < 7; r2++) {
+        var d = addDays(segStart, c * 7 + r2), ds = dateStr(d);
+        var inRange = d >= range.start && d <= range.end;
+        if (!inRange && isYear) continue;      /* 年曆太長，範圍外的週不必畫 */
+        var future = ds > td;
+        var log = inRange ? (map[ds] || null) : null;
+        var v = inRange ? rhValueOf(log, metric) : null;
+        var lv = rhLevel(metric, v);
+        var fill = !inRange ? '#FAF9FC' : (future ? '#F8F6FB' : pal[lv]);
+        var x = ox + c * (cell + GAPX), yy = y + TOP + r2 * (cell + GAPY);
+        var rx = Math.min(5, cell * 0.2);
+        var tip = (inRange && !future) ? rhTip(ds, metric, v, log) : '';
+        var isToday = ds === td;
+        out += '<rect x="' + x.toFixed(1) + '" y="' + yy.toFixed(1) + '" width="' + cell.toFixed(1) +
+          '" height="' + cell.toFixed(1) + '" rx="' + rx.toFixed(1) + '" fill="' + fill + '"' +
+          (isToday && cell < 24 ? ' stroke="#7C80DC" stroke-width="1.7" stroke-opacity=".85"' : '') +
+          (tip ? ' data-tip="' + esc(tip) + '" class="rh-c" style="cursor:pointer"' : '') + '/>';
+        /* 大格（月曆）用右上角一粒金點標今天：不管底色深淺都看得見 */
+        if (isToday && cell >= 24) {
+          out += '<circle cx="' + (x + cell - 7).toFixed(1) + '" cy="' + (yy + 7).toFixed(1) +
+            '" r="2.3" fill="#E3B25B"/>';
+        }
+        /* 單月格子夠大，直接把日號寫進去；年曆太密就不寫 */
+        if (cell >= 24) {
+          var fs = Math.round(cell * 0.34);
+          var tcol = !inRange ? '#E4DFEC' : future ? '#D5D0E0' : (lv >= 4 ? '#FFFFFF' : lv === 3 ? '#4A4458' : '#ADA7BA');
+          out += '<text x="' + (x + cell / 2).toFixed(1) + '" y="' + (yy + cell / 2 + fs * 0.36).toFixed(1) +
+            '" text-anchor="middle" font-size="' + fs + '" font-weight="800" fill="' + tcol + '">' + d.getDate() + '</text>';
+        }
+      }
+    }
+    y += TOP + 7 * cell + 6 * GAPY + SEGGAP;
+  }
+
+  var H = Math.max(40, y - SEGGAP + 2);
+  return '<svg viewBox="0 0 ' + W + ' ' + H + '" width="' + W + '" height="' + H +
+    '" role="img" aria-label="' + RH_META[metric].name + '日曆熱力圖">' + out + '</svg>';
+}
+
+/* 年曆：一條連續的 53 週紙帶，七格一列、不分段折行。
+   手機一次看到 2–4 個月，起始停在最新的右端，往左滑看更早的月份。
+   欄寬用「一屏剛好整數欄」反推，左右兩端都落在欄位邊界，不會有被切一半的格子。 */
+function rhYearStrip(metric, range, map, W) {
+  var td = todayStr();
+  var first = range.start;                          /* 已對齊週日 */
+  var last = addDays(range.end, 6 - range.end.getDay());
+  var cols = Math.ceil((last - first + 86400000) / 604800000);
+  var inner = Math.max(140, W - 32);                /* 扣掉左邊星期欄 25 + 間距 7 */
+  var vis = Math.max(8, Math.round(inner / 21.5));  /* 一屏放幾欄 */
+  var pitch = inner / vis;
+  var gap = pitch >= 23 ? 4 : 3;
+  var cell = pitch - gap;
+  var LABH = 15;
+  var H = LABH + 7 * cell + 6 * gap + 2;
+  var TW = cols * pitch;                            /* 尾端留一格間距，滾到底剛好對齊 */
+  var pal = RH_COLORS[metric];
+  var out = '', c, r, d, ds, x, y;
+
+  /* 月份標籤落在「那一週有 1 號」的那一直行，跟紙本月曆一樣。
+     第一欄若正好跨月（例如 12/28–1/3），標籤屬於 1 月，不要漏掉它。 */
+  var marks = [];
+  for (c = 0; c < cols; c++) {
+    var hit = null;
+    for (r = 0; r < 7; r++) {
+      d = addDays(first, c * 7 + r);
+      if (d.getDate() === 1 && d >= range.start && d <= range.end) { hit = d; break; }
+    }
+    if (c === 0 && !hit) hit = range.start;
+    if (!hit) continue;
+    marks.push({ c: c, y: hit.getFullYear(), m: hit.getMonth() + 1 });
+  }
+  /* 頭兩個標籤太近就讓給後面那個（第一欄只放得下「12 月」、放不下「2025.12」） */
+  if (marks.length > 1 && (marks[1].c - marks[0].c) * pitch < 34) marks.shift();
+  marks.forEach(function (k) {
+    var isJan = k.m === 1;
+    out += '<text x="' + (k.c * pitch).toFixed(1) + '" y="9" font-size="8.8" font-weight="800" fill="#B0AABC">' +
+      ((k.c === 0 || isJan) ? (k.y + '.' + k.m) : (k.m + ' 月')) + '</text>';
+  });
+
+  for (c = 0; c < cols; c++) {
+    for (r = 0; r < 7; r++) {
+      d = addDays(first, c * 7 + r);
+      if (d < range.start || d > range.end) continue;
+      ds = dateStr(d);
+      var future = ds > td;
+      var log = map[ds] || null;
+      var v = rhValueOf(log, metric);
+      var lv = rhLevel(metric, v);
+      var fill = future ? '#F8F6FB' : pal[lv];
+      x = c * pitch; y = LABH + r * (cell + gap);
+      var rx = Math.min(4.2, cell * 0.22);
+      var tip = future ? '' : rhTip(ds, metric, v, log);
+      out += '<rect x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" width="' + cell.toFixed(1) + '" height="' + cell.toFixed(1) +
+        '" rx="' + rx.toFixed(1) + '" fill="' + fill + '"' +
+        (tip ? ' data-tip="' + esc(tip) + '" class="rh-c" style="cursor:pointer"' : '') + '/>';
+      /* 今天：右上角一粒金點（格子小，不搶色階） */
+      if (ds === td) {
+        out += '<circle cx="' + (x + cell - Math.min(5.6, cell * 0.3)).toFixed(1) +
+          '" cy="' + (y + Math.min(5.6, cell * 0.3)).toFixed(1) + '" r="2.1" fill="#E3B25B"/>';
+      }
+    }
+  }
+
+  var wd = '';
+  for (r = 0; r < 7; r++) {
+    wd += '<text x="24" y="' + (LABH + r * pitch + cell / 2 + 3.1).toFixed(1) +
+      '" text-anchor="end" font-size="8.4" font-weight="700" fill="#B0AABC">週' + RH_DAYS[r] + '</text>';
+  }
+
+  return '<div class="rh-strip">' +
+      '<svg class="rh-wd" viewBox="0 0 25 ' + H.toFixed(1) + '" width="25" height="' + H.toFixed(1) + '" aria-hidden="true">' + wd + '</svg>' +
+      '<div class="rh-scroll" id="rhScroll" tabindex="0" role="group" aria-label="每日紀錄，可左右滑動" data-pitch="' + pitch.toFixed(2) + '">' +
+        '<svg viewBox="0 0 ' + TW.toFixed(1) + ' ' + H.toFixed(1) + '" width="' + TW.toFixed(1) + '" height="' + H.toFixed(1) + '" role="img" ' +
+          'aria-label="' + RH_META[metric].name + ' 一年日曆熱力圖，可左右滑動">' + out + '</svg>' +
+      '</div>' +
+    '</div>' +
+    '<div class="rh-hint' + (RH.hintSeen ? ' off' : '') + '" id="rhHint"><span class="ar">‹</span>左右滑動看整年</div>';
+}
+
+/* 紙帶畫完後：先停在最右（最新），左右滑動時收起提示 */
+function rhStripAfter(ratio) {
+  var sc = document.getElementById('rhScroll');
+  if (!sc) return;
+  var max = Math.max(0, sc.scrollWidth - sc.clientWidth);
+  sc.scrollLeft = ratio == null ? max : Math.round(ratio * max);
+  var hint = document.getElementById('rhHint');
+  var pitch = parseFloat(sc.getAttribute('data-pitch')) || 0;
+  var touched = false, mark = function () { touched = true; };
+  sc.addEventListener('pointerdown', mark, { passive: true });
+  sc.addEventListener('touchstart', mark, { passive: true });
+  sc.addEventListener('wheel', mark, { passive: true });
+
+  /* 滑完停下來時對回欄位邊界，左右兩端就不會停在半截格子 */
+  var settle = 0;
+  function snap() {
+    if (!pitch) return;
+    var mx = Math.max(0, sc.scrollWidth - sc.clientWidth);
+    var t = Math.min(mx, Math.max(0, Math.round(sc.scrollLeft / pitch) * pitch));
+    if (Math.abs(t - sc.scrollLeft) > 0.8) sc.scrollLeft = t;
+  }
+  sc.addEventListener('scroll', function () {
+    if (touched && hint) { hint.classList.add('off'); RH.hintSeen = true; }
+    if (!pitch) return;
+    clearTimeout(settle);
+    settle = setTimeout(snap, 260);
+  }, { passive: true });
+
+  /* 桌機沒有觸控：滑鼠按住也能拉紙帶（拖過就不觸發點格提示） */
+  var drag = null, moved = 0;
+  sc.addEventListener('pointerdown', function (e) {
+    if (e.pointerType !== 'mouse') return;
+    drag = { x: e.clientX, left: sc.scrollLeft };
+    moved = 0;
+    sc.classList.add('grab');
+  });
+  sc.addEventListener('pointermove', function (e) {
+    if (!drag) return;
+    var dx = e.clientX - drag.x;
+    if (Math.abs(dx) > 3) { moved = 1; sc.scrollLeft = drag.left - dx; }
+  });
+  function endDrag() {
+    if (!drag) return;
+    drag = null;
+    sc.classList.remove('grab');
+    clearTimeout(settle);
+    settle = setTimeout(snap, 60);
+  }
+  sc.addEventListener('pointerup', endDrag);
+  sc.addEventListener('pointerleave', endDrag);
+  sc.addEventListener('pointercancel', endDrag);
+  sc.addEventListener('click', function (e) {
+    if (!moved) return;
+    moved = 0;
+    e.stopPropagation();
+    e.preventDefault();
+  }, true);
+}
+
+/* 頻率：縱軸星期、橫軸月份（月模式為週）；圓越大＝累積越多 */
+function rhFreqSVG(metric, range, map, W) {
+  var isYear = RH.range === 'year';
+  var cols = [], i, d;
+  if (isYear) {
+    var ey = range.end.getFullYear(), em = range.end.getMonth();
+    for (i = 11; i >= 0; i--) {
+      d = new Date(ey, em - i, 1);
+      cols.push({ y: d.getFullYear(), m: d.getMonth() });
+    }
+  } else {
+    var s0 = addDays(range.start, -range.start.getDay());
+    /* 只畫到本週，未來那幾週留白會讓圖看起來空一半 */
+    var td0 = parseDate(todayStr());
+    var endD = range.end > td0 ? td0 : range.end;
+    var nc = Math.ceil((addDays(endD, 6 - endD.getDay()) - s0 + 86400000) / 604800000);
+    for (i = 0; i < nc; i++) cols.push({ start: addDays(s0, i * 7) });
+  }
+
+  var vals = cols.map(function () { return [0, 0, 0, 0, 0, 0, 0]; });
+  var max = 0;
+  for (d = new Date(range.start); d <= range.end; d = addDays(d, 1)) {
+    var v = rhValueOf(map[dateStr(d)], metric);
+    if (v == null) continue;
+    var ci = isYear ? ((d.getFullYear() - cols[0].y) * 12 + d.getMonth() - cols[0].m)
+                    : Math.floor((d - s0) / 604800000);
+    if (ci < 0 || ci >= cols.length) continue;
+    vals[ci][d.getDay()] += v;
+    if (vals[ci][d.getDay()] > max) max = vals[ci][d.getDay()];
+  }
+  if (!max) return '';
+
+  var LABW = 25, TOP = 8, BOT = 17;
+  var rowH = isYear ? 33 : 42;
+  var colW = (W - LABW) / cols.length;
+  var maxR = Math.min(colW * 0.36, rowH * 0.40, isYear ? 12 : 16);
+  var H = TOP + 7 * rowH + BOT;
+  var pal = RH_COLORS[metric];
+  var out = '';
+
+  for (var r = 0; r < 7; r++) {
+    var ly = TOP + r * rowH + rowH / 2;
+    out += '<line x1="0" y1="' + (ly).toFixed(1) + '" x2="' + (W - LABW) + '" y2="' + (ly).toFixed(1) +
+       '" stroke="#F1EDF6" stroke-width="1" stroke-dasharray="2 5"/>';
+    out += '<text x="' + (W - LABW + 8) + '" y="' + (ly + 3).toFixed(1) +
+      '" font-size="8.4" font-weight="700" fill="#B0AABC">週' + RH_DAYS[r] + '</text>';
+  }
+
+  cols.forEach(function (col, ci) {
+    var cx = colW * ci + colW / 2;
+    for (var r2 = 0; r2 < 7; r2++) {
+      var val = vals[ci][r2];
+      if (!val) continue;
+      var ratio = val / max;
+      var rad = Math.max(2, maxR * (0.3 + 0.7 * ratio));
+      var lv = ratio > 0.72 ? 4 : ratio > 0.45 ? 3 : ratio > 0.18 ? 2 : 1;
+      var label = isYear ? ((col.m + 1) + ' 月') : ((col.start.getMonth() + 1) + '.' + col.start.getDate() + ' 起');
+      var unit = metric === 'water' ? ' 杯' : metric === 'exercise' ? ' 分鐘' : ' 次';
+      out += '<circle cx="' + cx.toFixed(1) + '" cy="' + (TOP + r2 * rowH + rowH / 2).toFixed(1) +
+        '" r="' + rad.toFixed(1) + '" fill="' + pal[Math.max(2, lv)] + '" opacity="' + (0.7 + 0.3 * ratio).toFixed(2) +
+        '" data-tip="' + esc(label + ' 週' + RH_DAYS[r2] + ' · 共 ' + val + unit) + '" style="cursor:pointer"/>';
+    }
+    var tx = isYear ? ((W >= 400 ? (col.m + 1) + ' 月' : String(col.m + 1)))
+                    : ((col.start.getMonth() + 1) + '.' + col.start.getDate());
+    out += '<text x="' + cx.toFixed(1) + '" y="' + (H - 4) + '" text-anchor="middle" font-size="' +
+      (isYear ? 7.6 : 7.4) + '" font-weight="800" fill="#B0AABC">' + tx + '</text>';
+  });
+
+  return '<svg viewBox="0 0 ' + W + ' ' + H + '" width="' + W + '" height="' + H +
+    '" role="img" aria-label="' + RH_META[metric].name + '頻率圖">' + out + '</svg>';
+}
+
+function rhSummaryHTML(metric, st) {
+  if (!st.n) return '這段時間還沒有紀錄。<br>有記就會慢慢長出形狀。';
+  if (metric === 'water') {
+    var avg = st.total / Math.max(1, st.days);
+    return '<b>' + st.n + '</b> 天有喝 · 共 <b>' + st.total + '</b> 杯 · 日均 <b>' + avg.toFixed(1) + '</b> 杯';
+  }
+  if (metric === 'exercise') {
+    var h = st.total / 60;
+    return '<b>' + st.n + '</b> 天運動 · 共 <b>' + (h >= 10 ? Math.round(h) : h.toFixed(1)) + '</b> 小時 · 每次 <b>' +
+      Math.round(st.total / st.n) + '</b> 分';
+  }
+  return '<b>' + st.n + '</b> 天有記 · 平均 <b>' + (st.total / st.n).toFixed(1) + '</b> 次';
+}
+
+async function s2RenderRhythm(sel) {
+  var card = document.getElementById('rhythmCard');
+  var chart = document.getElementById('rhChart');
+  var foot = document.getElementById('rhFoot');
+  if (!card || !chart || !foot) return;
+  card.dataset.m = RH.metric;
+
+  card.querySelectorAll('#rhTabs [data-rhm]').forEach(function (b) {
+    var on = b.getAttribute('data-rhm') === RH.metric;
+    b.classList.toggle('on', on);
+    b.setAttribute('aria-selected', on ? 'true' : 'false');
+  });
+  card.querySelectorAll('#rhRange [data-rhr]').forEach(function (b) {
+    var on = b.getAttribute('data-rhr') === RH.range;
+    b.classList.toggle('on', on);
+    b.setAttribute('aria-selected', on ? 'true' : 'false');
+  });
+  card.querySelectorAll('#rhView [data-rhv]').forEach(function (b) {
+    var on = b.getAttribute('data-rhv') === RH.view;
+    b.classList.toggle('on', on);
+    b.setAttribute('aria-selected', on ? 'true' : 'false');
+  });
+
+  var head = document.getElementById('rhHead');
+  var range = rhRangeOf(sel);
+  if (head) head.textContent = rhRangeLabel(range);
+
+  var map = await rhLogsMap(range);
+  var W = Math.max(232, Math.round(chart.clientWidth || (card.clientWidth || 300) - 37));
+  var st = rhStatsOf(range, map, RH.metric);
+  var key = dateStr(range.start) + '|' + dateStr(range.end);
+
+  /* 完全沒有資料時不要攤開一整片空方格，留一句話就好 */
+  if (!st.n) {
+    chart.innerHTML = '<div class="rh-empty"><i data-lucide="' + (RH.metric === 'water' ? 'droplets' :
+      RH.metric === 'exercise' ? 'footprints' : 'check') + '"></i>' +
+      (RH.range === 'year' ? '這一年' : '這個月') + '還沒有' + RH_META[RH.metric].name + '的紀錄。<br>' +
+      '記一筆，這裡就會開始長出形狀。</div>';
+    foot.innerHTML = '';
+    if (window.lucide) lucide.createIcons(chart);
+    return;
+  }
+
+  /* 換指標／轉向時不要把紙帶彈回最右，記住看到哪 */
+  var scOld = document.getElementById('rhScroll');
+  if (scOld) RH.scrollRatio = scOld.scrollLeft / Math.max(1, scOld.scrollWidth - scOld.clientWidth);
+
+  var isYearCal = RH.range === 'year' && RH.view === 'cal';
+  var svg = RH.view === 'cal'
+    ? (isYearCal ? rhYearStrip(RH.metric, range, map, W) : rhCalSVG(RH.metric, range, map, W))
+    : rhFreqSVG(RH.metric, range, map, W);
+  chart.innerHTML = svg;
+
+  if (isYearCal) rhStripAfter(key === RH.rangeKey ? RH.scrollRatio : null);
+  RH.rangeKey = key;
+
+  var pal = RH_COLORS[RH.metric];
+  foot.innerHTML = '<div class="rh-sum">' + rhSummaryHTML(RH.metric, st) + '</div>' +
+    '<div class="rh-leg">少' +
+      [1, 2, 3, 4].map(function (i) { return '<i style="background:' + pal[i] + '"></i>'; }).join('') +
+    '多</div>';
+  if (window.lucide) lucide.createIcons(foot);
+}
+
+function onRhythmTap(e) {
+  var b = e.target.closest('[data-rhm]');
+  if (b) { RH.metric = b.getAttribute('data-rhm'); s2RenderRhythm(monthInit()); return; }
+  b = e.target.closest('[data-rhr]');
+  if (b) { RH.range = b.getAttribute('data-rhr'); s2RenderRhythm(monthInit()); return; }
+  b = e.target.closest('[data-rhv]');
+  if (b) { RH.view = b.getAttribute('data-rhv'); s2RenderRhythm(monthInit()); return; }
+  var t = e.target.closest('[data-tip]');
+  if (t) toast(t.getAttribute('data-tip'));
+}
+
+/* 轉向或改視窗寬度：SVG 是照當下寬度畫的，重畫一次才不會字變形 */
+var rhResizeT = 0;
+window.addEventListener('resize', function () {
+  if (reviewMode !== 'month' || !document.getElementById('rhythmCard')) return;
+  clearTimeout(rhResizeT);
+  rhResizeT = setTimeout(function () { s2RenderRhythm(monthInit()); }, 220);
+});
 
 /* ---------- 小票：畫成一張 PNG ---------- */
 function receiptItemsOf(d) {
@@ -10791,7 +11706,7 @@ function shopListHTML(bal, owned) {
   return '<div class="shop-card tier-card">' + rows + '</div>' +
     '<div class="shop-note">為你排的：咖啡與甜、貓、手作、展與演出、<br>一個人約會。沒有酒精、花和曬太陽的戶外。</div>';
 }
-function shopPickHTML(bal, owned) {
+function shopPickHTML(bal, owned, wps) {
   var t = shopTier(shopView.tierKey);
   var rows = SHOP_POOL[t.key].map(function (r) {
     var used = owned[r[0]] || 0;
@@ -10805,11 +11720,14 @@ function shopPickHTML(bal, owned) {
     '<div class="pk-head"><button type="button" class="pk-back" id="pkBack" aria-label="返回"><i data-lucide="chevron-left"></i></button>' +
     '<span class="pk-tt">' + t.name + ' · ' + t.price + ' 星</span></div>' +
     '<div class="pk-list">' + rows + '</div>' +
+    wishPickRowHTML(wps, shopView.pick) +
     '<div class="pk-conf"><span class="lp">' +
-    (shopView.pick ? '兌換後剩 ' + (bal - t.price) + ' 星' : '餘額 ' + bal + ' 星') + '</span>' +
+    (shopView.pick
+      ? (can ? '兌換後剩 ' + (bal - t.price) + ' 星' : '還差 ' + (t.price - bal) + ' 星')
+      : '餘額 ' + bal + ' 星') + '</span>' +
     '<button class="btn btn-primary btn-sm" id="pkGo"' + (!shopView.pick || !can ? ' disabled' : '') + '>' +
     (can ? '兌換' : '還差 ' + (t.price - bal) + ' 星') + '</button></div></div>' +
-    '<div class="shop-note">兌換後會記進圖鑑。</div>';
+    '<div class="shop-note">兌換後會記進圖鑑；想去哪，可以先放進願望箱。</div>';
 }
 /* ---------------- 兌換券：撕開＋禮花 ----------------
    撕券取代原本的扭蛋：券面只在「撕開」那一刻才真正兌換（先撕、後扣星），
@@ -11143,6 +12061,550 @@ function shopTapOk() {
   shopTapAt = n;
   return true;
 }
+/* ---------------- 願望箱：地點 / 展期 / 地圖 / 連結 ----------------
+   跟上面的「終極心願」不同：那邊是「想要什麼東西、要存幾顆星」，
+   這裡是「這個獎勵，我想去哪一間、哪個展」，一條一個地點，
+   所以兌換之前就能看見自己打算去哪裡。 */
+var WISH_REWARD_NAME = {};
+SHOP_TIERS.forEach(function (t) {
+  SHOP_POOL[t.key].forEach(function (r) { WISH_REWARD_NAME[r[0]] = r[1]; });
+});
+
+function wishNormUrl(u) {
+  u = String(u || '').trim();
+  if (!u) return '';
+  if (/^(javascript|data|vbscript|file):/i.test(u)) return '';
+  if (!/^https?:\/\//i.test(u)) u = 'https://' + u.replace(/^\/+/, '');
+  return u;
+}
+
+function wishDateRange(from, to) {
+  function part(d) {
+    var p = String(d || '').split('-');
+    return (p.length === 3 && p[0].length === 4) ? p : null;
+  }
+  var a = part(from), b = part(to);
+  if (!a && !b) return '';
+  var sameYear = (a && b) ? a[0] === b[0] : true;
+  function fmt(x) { return sameYear ? (x[1] + '.' + x[2]) : (x[0] + '.' + x[1] + '.' + x[2]); }
+  if (a && b) return (from === to) ? fmt(a) : (fmt(a) + ' – ' + fmt(b));
+  if (a) return fmt(a) + ' 起';
+  return '至 ' + fmt(b);
+}
+
+/* ---------- 月曆選日期：點一天＝單日，再點另一天＝期間 ---------- */
+var WC_WD = ['日', '一', '二', '三', '四', '五', '六'];
+function wcKey(y, m, d) {
+  return y + '-' + ('0' + (m + 1)).slice(-2) + '-' + ('0' + d).slice(-2);
+}
+function wcParts(s) {
+  var p = String(s || '').split('-');
+  if (p.length !== 3 || p[0].length !== 4) return null;
+  return { y: +p[0], m: +p[1] - 1, d: +p[2] };
+}
+function wcLabel(s) {
+  var o = wcParts(s);
+  if (!o) return '';
+  return (o.m + 1) + '.' + ('0' + o.d).slice(-2);
+}
+function wcWeek(s) {
+  var o = wcParts(s);
+  if (!o) return '';
+  return '週' + WC_WD[new Date(o.y, o.m, o.d, 12).getDay()];
+}
+function wcDays(a, b) {
+  var x = wcParts(a), y = wcParts(b);
+  if (!x || !y) return 1;
+  return Math.round((new Date(y.y, y.m, y.d, 12) - new Date(x.y, x.m, x.d, 12)) / 86400000) + 1;
+}
+function wishDateTriggerText(from, to) {
+  if (!from) return '';
+  var a = wcParts(from), b = wcParts(to);
+  if (to && to !== from && b) {
+    if (a && a.y !== b.y) return a.y + '.' + wcLabel(from) + ' – ' + b.y + '.' + wcLabel(to);
+    return wcLabel(from) + ' – ' + wcLabel(to);
+  }
+  return wcLabel(from);
+}
+
+function wishCalOpen(cur, done) {
+  var old = document.getElementById('wpCal');
+  if (old) old.remove();
+  var st = { from: (cur && cur.from) || '', to: (cur && cur.to) || '' };
+  var mode = (st.from && st.to && st.from !== st.to) ? 'adjust' : 'pick';
+  var ref = wcParts(st.from) || wcParts(todayStr()) || { y: 2026, m: 0, d: 1 };
+  var vy = ref.y, vm = ref.m;
+
+  var wrap = document.createElement('div');
+  wrap.id = 'wpCal';
+  wrap.className = 'wp-cal-wrap';
+  wrap.innerHTML =
+    '<div class="wp-cal-bd"></div>' +
+    '<div class="wp-cal" role="dialog" aria-label="選擇日期">' +
+      '<div class="tg-sh-grip"></div>' +
+      '<div class="wc-hd"><div><b>選展出日期</b>' +
+        '<small>點一天＝只有一天 · 再點另一天＝整個期間</small></div>' +
+        '<button type="button" class="wc-x" id="wcX" aria-label="關閉"><i data-lucide="x"></i></button></div>' +
+      '<div class="wc-sum"><span class="tx mute" id="wcSum">點一下日曆上的日子</span>' +
+        '<span class="len" id="wcLen" hidden></span></div>' +
+      '<div class="wc-mo"><button type="button" id="wcPrev" aria-label="上個月"><i data-lucide="chevron-left"></i></button>' +
+        '<b id="wcMon"></b>' +
+        '<button type="button" id="wcNext" aria-label="下個月"><i data-lucide="chevron-right"></i></button></div>' +
+      '<div class="wc-wk">' + WC_WD.map(function (w) { return '<span>' + w + '</span>'; }).join('') + '</div>' +
+      '<div class="wc-grid" id="wcGrid"></div>' +
+      '<div class="wc-ft"><button type="button" class="wc-clear" id="wcClear">清除</button>' +
+        '<button type="button" class="btn btn-primary" id="wcOk" disabled>確定</button></div>' +
+    '</div>';
+  document.body.appendChild(wrap);
+
+  var $c = function (s) { return wrap.querySelector(s); };
+  var grid = $c('#wcGrid'), mon = $c('#wcMon'), sum = $c('#wcSum'), len = $c('#wcLen'), ok = $c('#wcOk');
+
+  function paintGrid() {
+    var today = todayStr();
+    var lead = new Date(vy, vm, 1, 12).getDay();
+    var a = st.from, b = st.to || st.from;
+    var html = '', i, k, c, dt, out, col;
+    for (i = 0; i < 42; i++) {
+      dt = new Date(vy, vm, 1 - lead + i, 12);
+      k = wcKey(dt.getFullYear(), dt.getMonth(), dt.getDate());
+      out = dt.getMonth() !== vm;
+      col = i % 7;
+      c = 'wc-d' + (out ? ' out' : '');
+      if (a && b && k > a && k < b) c += ' in';
+      if (a && k === a) c += ' start' + (col === 6 ? ' edgeR' : '');
+      if (b && k === b) c += ' end' + (col === 0 ? ' edgeL' : '');
+      if ((a && k === a) || (b && k === b)) c += ' sel';
+      if (k < today) c += ' past';
+      if (k === today) c += ' today';
+      html += '<button type="button" class="' + c + '" data-d="' + k + '"><span class="n">' + dt.getDate() + '</span></button>';
+    }
+    grid.innerHTML = html;
+    mon.textContent = vy + ' 年 ' + (vm + 1) + ' 月';
+  }
+
+  function paintHead() {
+    if (!st.from) {
+      sum.textContent = '點一下日曆上的日子';
+      sum.className = 'tx mute';
+      len.hidden = true;
+      ok.disabled = true;
+      return;
+    }
+    if (st.to && st.to !== st.from) {
+      var A = wcParts(st.from), B = wcParts(st.to);
+      var py = (A && B && A.y !== B.y);
+      sum.textContent = (py ? A.y + '.' : '') + wcLabel(st.from) + ' ' + wcWeek(st.from) +
+        ' → ' + (py ? B.y + '.' : '') + wcLabel(st.to) + ' ' + wcWeek(st.to);
+      len.hidden = false;
+      len.textContent = wcDays(st.from, st.to) + ' 天';
+    } else {
+      sum.textContent = wcLabel(st.from) + ' ' + wcWeek(st.from);
+      len.hidden = false;
+      len.textContent = '單日';
+    }
+    sum.className = 'tx';
+    ok.disabled = false;
+  }
+
+  function paint() { paintGrid(); paintHead(); }
+
+  function tapDay(k) {
+    if (mode === 'pick') {
+      st.from = k; st.to = k; mode = 'extend';
+    } else if (mode === 'extend') {
+      if (k > st.from) { st.to = k; mode = 'adjust'; }
+      else if (k < st.from) { st.from = k; st.to = k; }
+      else { st.to = st.from; mode = 'adjust'; }
+    } else {
+      if (k < st.from) { st.from = k; }
+      else if (k > st.to) { st.to = k; }
+      else if (k > st.from && k < st.to) { st.to = k; }
+      else { st.to = st.from; mode = 'extend'; }
+    }
+    paint();
+  }
+
+  function closeCal() {
+    wrap.classList.remove('show');
+    setTimeout(function () { if (wrap.parentElement) wrap.remove(); }, 280);
+  }
+
+  grid.addEventListener('click', function (e) {
+    var b = (e.target && e.target.closest) ? e.target.closest('[data-d]') : null;
+    if (!b) return;
+    var k = b.getAttribute('data-d');
+    var p = wcParts(k);
+    if (p && (p.y !== vy || p.m !== vm)) { vy = p.y; vm = p.m; }
+    tapDay(k);
+  });
+  $c('#wcPrev').onclick = function () { if (--vm < 0) { vm = 11; vy--; } paintGrid(); };
+  $c('#wcNext').onclick = function () { if (++vm > 11) { vm = 0; vy++; } paintGrid(); };
+  $c('#wcClear').onclick = function () {
+    if (done) done({ from: '', to: '' });
+    closeCal();
+  };
+  ok.onclick = function () {
+    if (!st.from) return;
+    if (done) done({ from: st.from, to: st.to || st.from });
+    closeCal();
+  };
+  $c('#wcX').onclick = closeCal;
+  wrap.querySelector('.wp-cal-bd').onclick = closeCal;
+
+  paint();
+  if (window.lucide) lucide.createIcons(wrap);
+  requestAnimationFrame(function () { wrap.classList.add('show'); });
+}
+
+async function wishPlaces() {
+  var w = await getSetting('wishPlaces', []);
+  return Array.isArray(w) ? w.filter(function (x) { return x && x.title; }) : [];
+}
+
+/* 還未結束的排前面、日期近的排前面；沒填日期的排在最後 */
+function wishSort(list) {
+  var today = todayStr();
+  return list.slice().sort(function (a, b) {
+    var ae = (a.to && a.to < today) ? 1 : 0;
+    var be = (b.to && b.to < today) ? 1 : 0;
+    if (ae !== be) return ae - be;
+    var af = a.from || '9999-99-99';
+    var bf = b.from || '9999-99-99';
+    if (af !== bf) return af < bf ? -1 : 1;
+    return (b.ts || 0) - (a.ts || 0);
+  });
+}
+
+/* 外部連結：先開新分頁，被擋（App 內建瀏覽器常攔 target=_blank）就同頁跳轉，
+   免得按了只跳出「已複製連結」卻留在原地。 */
+function openExternal(url) {
+  url = String(url || '').trim();
+  if (!url) return;
+  var w = null;
+  try { w = window.open(url, '_blank'); } catch (e) { w = null; }
+  if (w) { try { w.opener = null; } catch (e2) {} return; }
+  try { location.href = url; } catch (e3) {}
+}
+function openMaps(addr) {
+  addr = String(addr || '').trim();
+  if (!addr) return;
+  openExternal('https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(addr));
+}
+document.addEventListener('click', function (e) {
+  var a = (e.target && e.target.closest) ? e.target.closest('a[data-ext]') : null;
+  if (!a) return;
+  e.preventDefault();
+  openExternal(a.getAttribute('href'));
+});
+
+function wishMapHTML(addr) {
+  addr = String(addr || '').trim();
+  if (!addr) {
+    return '<div class="wp-map empty"><i data-lucide="map-pin"></i>填地址後，這裡會出現地圖</div>';
+  }
+  var q = encodeURIComponent(addr);
+  return '<div class="wp-map" data-maps="' + esc(addr) + '">' +
+    '<div class="ph"><span class="pin"><i data-lucide="map-pin"></i></span>' +
+      '<span class="ad">' + esc(addr) + '</span></div>' +
+    '<iframe src="https://maps.google.com/maps?q=' + q + '&t=&z=15&ie=UTF8&iwloc=&output=embed&hl=zh-TW" ' +
+      'referrerpolicy="no-referrer-when-downgrade" title="地圖預覽"></iframe>' +
+    '<button type="button" class="wp-mgo" data-maps="' + esc(addr) + '">' +
+      '<i data-lucide="map-pin"></i>在 Google Maps 開啟<i data-lucide="external-link" class="ext"></i>' +
+    '</button>' +
+  '</div>';
+}
+
+function wishPlaceRowHTML(p) {
+  var today = todayStr();
+  var ended = !!(p.to && p.to < today);
+  var d = wishDateRange(p.from, p.to);
+  var lines = '';
+  if (d) lines += '<span class="ln"><i data-lucide="calendar"></i>' + esc(d) + (ended ? '<em class="end">已結束</em>' : '') + '</span>';
+  if (p.addr) lines += '<span class="ln"><i data-lucide="map-pin"></i>' + esc(p.addr) + '</span>';
+  var url = wishNormUrl(p.url);
+  return '<div class="wb-row">' +
+    '<button type="button" class="wb-item' + (ended ? ' off' : '') + '" data-wp="' + esc(p.id) + '">' +
+      '<span class="ic"><i data-lucide="map-pin"></i></span>' +
+      '<span class="tx"><b class="nm">' + esc(p.title) + '</b>' +
+        (lines ? '<span class="mt">' + lines + '</span>' : '') +
+      '</span>' +
+      (p.rname ? '<span class="rp">' + esc(p.rname) + '</span>' : '') +
+    '</button>' +
+    (url
+      ? '<a class="wb-lk" href="' + esc(url) + '" data-ext="1" target="_blank" rel="noopener noreferrer" ' +
+        'aria-label="開啟原始連結"><i data-lucide="external-link"></i></a>'
+      : '<span class="wb-chev"><i data-lucide="chevron-right"></i></span>') +
+  '</div>';
+}
+
+function wishBoxHTML(list) {
+  var sorted = wishSort(list);
+  var show = sorted.slice(0, 3);
+  var extra = sorted.length - show.length;
+  var head = '<div class="wb-h"><i data-lucide="map-pin"></i>願望箱' +
+    (sorted.length ? '<span class="c">' + sorted.length + '</span>' : '') + '</div>';
+  if (!sorted.length) {
+    return '<div class="shop-card" id="wishBox">' + head +
+      '<div class="wb-empty">兌換之前，先想好要去哪一間、哪個展。<br>寫下名字、展期、地址，貼上那條 Instagram。</div>' +
+      '<button type="button" class="wb-add" id="wishBoxAdd"><i data-lucide="plus"></i>記下第一個想去的地方</button></div>';
+  }
+  var h = '<div class="shop-card" id="wishBox">' + head +
+    '<div class="wb-sub">想去的都在這；按一下可以改。</div>' +
+    show.map(wishPlaceRowHTML).join('');
+  if (extra > 0) {
+    h += '<button type="button" class="wb-add" id="wbAll"><i data-lucide="ellipsis"></i>' +
+      '還有 ' + extra + ' 個 · 看全部</button>';
+  } else {
+    h += '<button type="button" class="wb-add" id="wishBoxAdd"><i data-lucide="plus"></i>' +
+      '再記一個想去的地方</button>';
+  }
+  return h + '</div>';
+}
+
+function wishPickRowHTML(wps, rid) {
+  if (!rid) return '';
+  var mine = (wps || []).filter(function (x) { return x.rid === rid; });
+  var sub;
+  if (!mine.length) sub = '先記下地點、展期和連結';
+  else if (mine.length === 1) sub = '已記：' + mine[0].title;
+  else sub = '已記 ' + mine.length + ' 個地方';
+  return '<button type="button" class="pk-wish" id="pkWish">' +
+    '<span class="pi"><i data-lucide="map-pin"></i></span>' +
+    '<span class="tx">想去哪？<small>' + esc(sub) + '</small></span>' +
+    '<i data-lucide="chevron-right" class="go"></i></button>';
+}
+
+function wishSheetClose(now) {
+  var cal = document.getElementById('wpCal');
+  if (cal) cal.remove();
+  var el = document.getElementById('wishSheet');
+  if (!el) return;
+  if (now) { el.remove(); return; }
+  el.classList.remove('show');
+  setTimeout(function () { if (el.parentElement) el.remove(); }, 260);
+}
+
+/* 重畫商店，但保留列表捲動位置（挑選頁很長） */
+async function wishRerender() {
+  var box = document.getElementById('modalBox');
+  var keepBox = box ? box.scrollTop : 0;
+  var list = document.querySelector('.pk-list');
+  var keepList = list ? list.scrollTop : 0;
+  await renderShop();
+  if (box) box.scrollTop = keepBox;
+  var l2 = document.querySelector('.pk-list');
+  if (l2) l2.scrollTop = keepList;
+}
+
+async function wishEditOpen(opt) {
+  opt = opt || {};
+  wishSheetClose(true);
+  var all = await wishPlaces();
+  var p = opt.id ? all.filter(function (x) { return x.id === opt.id; })[0] : null;
+  var rid = p ? (p.rid || '') : (opt.rid || '');
+  var rname = p ? (p.rname || '') : (opt.rname || WISH_REWARD_NAME[opt.rid] || '');
+  var v = p || { title: '', from: '', to: '', addr: '', url: '', note: '' };
+  var wrap = document.createElement('div');
+  wrap.id = 'wishSheet';
+  wrap.className = 'tg-sheet-wrap';
+  wrap.innerHTML =
+    '<div class="tg-sheet-bd"></div>' +
+    '<div class="tg-sheet" role="dialog" aria-label="想去的地方">' +
+      '<div class="tg-sh-grip"></div>' +
+      '<div class="tg-sh-hd"><b>' + (p ? '改這個願望' : '記下想去的地方') + '</b>' +
+        '<small>' + (rname ? '獎勵：' + esc(rname) : '展覽、手作班、一間店，都可以。') + '</small></div>' +
+      '<div class="wp-field"><div class="wp-lab">名字 <span class="opt">必填</span></div>' +
+        '<input class="input" id="wpTitle" maxlength="40" placeholder="例如：M+ 希克展 / 拉坯體驗班" value="' + esc(v.title) + '"></div>' +
+      '<div class="wp-field"><div class="wp-lab">展出／舉辦日期 <span class="opt">選填</span></div>' +
+        '<button type="button" class="wp-date' + (v.from ? ' on' : ' empty') + '" id="wpDateBtn">' +
+          '<i data-lucide="calendar" class="ic"></i>' +
+          '<span class="tx" id="wpDateTx">' +
+            (v.from ? esc(wishDateTriggerText(v.from, v.to)) : '選日期 · 只去一天就點一天') + '</span>' +
+          '<span class="len" id="wpDateLen"' + (v.from ? '' : ' hidden') + '>' +
+            (v.from ? esc((v.to && v.to !== v.from) ? wcDays(v.from, v.to) + ' 天' : '單日') : '') + '</span>' +
+          '<i data-lucide="chevron-right" class="cv"></i>' +
+        '</button><div class="wp-note">點一天＝當天；再點另一天＝期間。</div></div>' +
+      '<div class="wp-field"><div class="wp-lab">地址 <span class="opt">選填 · 會顯示地圖</span></div>' +
+        '<input class="input" id="wpAddr" maxlength="80" placeholder="例如：西九文化區 M+ 博物館" value="' + esc(v.addr || '') + '">' +
+        '<div id="wpMapWrap">' + wishMapHTML(v.addr) + '</div></div>' +
+      '<div class="wp-field"><div class="wp-lab">網址 <span class="opt">選填 · IG / 購票 / 官網</span></div>' +
+        '<div class="wp-url-row">' +
+          '<input class="input" id="wpUrl" inputmode="url" maxlength="300" placeholder="instagram.com/p/…" value="' + esc(v.url || '') + '">' +
+          '<a class="wp-open" id="wpUrlOpen" href="#" data-ext="1" target="_blank" rel="noopener noreferrer" aria-label="開啟網址">' +
+            '<i data-lucide="external-link"></i></a>' +
+        '</div></div>' +
+      '<div class="wp-field"><div class="wp-lab">備註 <span class="opt">選填</span></div>' +
+        '<input class="input" id="wpNote" maxlength="60" placeholder="例如：週一休、要預約" value="' + esc(v.note || '') + '"></div>' +
+      '<div class="wp-acts">' +
+        '<button type="button" class="btn btn-primary" id="wpSave">儲存</button>' +
+        (p ? '<button type="button" class="wp-del" id="wpDel">刪除</button>' : '') +
+      '</div>' +
+    '</div>';
+  document.body.appendChild(wrap);
+
+  var q = function (s) { return wrap.querySelector(s); };
+  var urlIn = q('#wpUrl'), urlOpen = q('#wpUrlOpen');
+  function syncUrl() {
+    var u = wishNormUrl(urlIn.value);
+    if (u) {
+      urlOpen.href = u;
+      urlOpen.style.opacity = '1';
+      urlOpen.style.pointerEvents = 'auto';
+    } else {
+      urlOpen.removeAttribute('href');
+      urlOpen.style.opacity = '.35';
+      urlOpen.style.pointerEvents = 'none';
+    }
+  }
+  urlIn.addEventListener('input', syncUrl);
+  syncUrl();
+
+  /* 日期：開月曆選，不叫系統 date picker */
+  var dateSel = { from: v.from || '', to: v.to || '' };
+  var dateBtn = q('#wpDateBtn');
+  function paintDate() {
+    var tx = q('#wpDateTx'), len = q('#wpDateLen');
+    if (dateSel.from) {
+      dateBtn.classList.add('on');
+      dateBtn.classList.remove('empty');
+      tx.textContent = wishDateTriggerText(dateSel.from, dateSel.to);
+      len.hidden = false;
+      len.textContent = (dateSel.to && dateSel.to !== dateSel.from)
+        ? wcDays(dateSel.from, dateSel.to) + ' 天' : '單日';
+    } else {
+      dateBtn.classList.remove('on');
+      dateBtn.classList.add('empty');
+      tx.textContent = '選日期 · 只去一天就點一天';
+      len.hidden = true;
+    }
+  }
+  dateBtn.onclick = function () {
+    wishCalOpen({ from: dateSel.from, to: dateSel.to }, function (r) {
+      dateSel.from = r.from;
+      dateSel.to = r.to;
+      paintDate();
+    });
+  };
+  paintDate();
+
+  var addrIn = q('#wpAddr'), mapWrap = q('#wpMapWrap'), mapT = 0, mapAddr = (v.addr || '').trim();
+  function paintMap() {
+    var a = addrIn.value.trim();
+    if (a === mapAddr) return;
+    mapAddr = a;
+    mapWrap.innerHTML = wishMapHTML(a);
+    if (window.lucide) lucide.createIcons(mapWrap);
+  }
+  addrIn.addEventListener('input', function () {
+    clearTimeout(mapT);
+    mapT = setTimeout(paintMap, 700);
+  });
+  addrIn.addEventListener('blur', paintMap);
+  addrIn.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter') { e.preventDefault(); clearTimeout(mapT); paintMap(); }
+  });
+  /* 整張地圖卡都可以按：地圖 iframe 是 pointer-events:none，點擊落在這裡 */
+  mapWrap.addEventListener('click', function (e) {
+    var t = (e.target && e.target.closest) ? e.target.closest('[data-maps]') : null;
+    if (t) openMaps(t.getAttribute('data-maps'));
+  });
+
+  async function save() {
+    var title = q('#wpTitle').value.trim().replace(/\s+/g, ' ');
+    if (!title) { toast('先寫下想去哪裡'); q('#wpTitle').focus(); return; }
+    var from = dateSel.from || '';
+    var to = dateSel.to || '';
+    if (from && to && to < from) { toast('結束日期早於開始'); return; }
+    var rawUrl = q('#wpUrl').value.trim();
+    var url = wishNormUrl(rawUrl);
+    if (rawUrl && !url) { toast('這個網址看不明白'); return; }
+    var list = await wishPlaces();
+    var rec = {
+      id: p ? p.id : ('p' + Date.now().toString(36)),
+      rid: rid,
+      rname: rname,
+      title: title,
+      from: from,
+      to: to,
+      addr: q('#wpAddr').value.trim(),
+      url: url,
+      note: q('#wpNote').value.trim(),
+      ts: p ? (p.ts || Date.now()) : Date.now(),
+      updatedAt: Date.now()
+    };
+    if (p) list = list.map(function (x) { return x.id === p.id ? rec : x; });
+    else list.push(rec);
+    await setSetting('wishPlaces', list);
+    wishSheetClose();
+    await wishRerender();
+    toast(p ? '已更新願望' : '已放進願望箱');
+  }
+  q('#wpSave').onclick = save;
+
+  var del = q('#wpDel');
+  if (del) {
+    var armed = false, armT = 0;
+    del.onclick = async function () {
+      if (!armed) {
+        armed = true;
+        del.textContent = '再按一次刪除';
+        del.classList.add('arm');
+        armT = setTimeout(function () {
+          armed = false;
+          del.textContent = '刪除';
+          del.classList.remove('arm');
+        }, 3000);
+        return;
+      }
+      clearTimeout(armT);
+      var list = (await wishPlaces()).filter(function (x) { return x.id !== p.id; });
+      await setSetting('wishPlaces', list);
+      wishSheetClose();
+      await wishRerender();
+      toast('已從願望箱移除');
+    };
+  }
+
+  wrap.querySelector('.tg-sheet-bd').onclick = function () { wishSheetClose(); };
+  if (window.lucide) lucide.createIcons(wrap);
+  requestAnimationFrame(function () { wrap.classList.add('show'); });
+}
+
+async function wishListOpen(opt) {
+  opt = opt || {};
+  wishSheetClose(true);
+  var all = await wishPlaces();
+  var list = opt.rid ? all.filter(function (x) { return x.rid === opt.rid; }) : all;
+  if (opt.rid && !list.length) {
+    wishEditOpen({ rid: opt.rid, rname: WISH_REWARD_NAME[opt.rid] || '' });
+    return;
+  }
+  var title = opt.rid ? ((WISH_REWARD_NAME[opt.rid] || '這個獎勵') + ' · 想去哪') : '願望箱';
+  var wrap = document.createElement('div');
+  wrap.id = 'wishSheet';
+  wrap.className = 'tg-sheet-wrap';
+  wrap.innerHTML =
+    '<div class="tg-sheet-bd"></div>' +
+    '<div class="tg-sheet" role="dialog" aria-label="願望箱">' +
+      '<div class="tg-sh-grip"></div>' +
+      '<div class="tg-sh-hd"><b>' + esc(title) + '</b>' +
+        '<small>' + (list.length ? list.length + ' 個 · ' : '') + '按一下可以改名字、日期、地址或連結。</small></div>' +
+      '<div id="wpList">' + wishSort(list).map(wishPlaceRowHTML).join('') + '</div>' +
+      '<button type="button" class="ws-done" id="wpAdd">＋ 記下一個想去的地方</button>' +
+    '</div>';
+  document.body.appendChild(wrap);
+  wrap.querySelectorAll('[data-wp]').forEach(function (b) {
+    b.addEventListener('click', function () { wishEditOpen({ id: b.dataset.wp }); });
+  });
+  wrap.querySelector('#wpAdd').onclick = function () {
+    wishEditOpen({ rid: opt.rid || '', rname: WISH_REWARD_NAME[opt.rid] || '' });
+  };
+  wrap.querySelector('.tg-sheet-bd').onclick = function () { wishSheetClose(); };
+  if (window.lucide) lucide.createIcons(wrap);
+  requestAnimationFrame(function () { wrap.classList.add('show'); });
+}
+
 async function shopWishes() {
   var w = await getSetting('starWishes', []);
   return Array.isArray(w) ? w : [];
@@ -11153,13 +12615,15 @@ async function renderShop() {
   if (!host) return;
   var st = await starStats();
   var owned = (await getSetting('starOwned', {})) || {};
+  var wps = await wishPlaces();
   var body = '';
-  if (shopView.mode === 'pick') body += shopPickHTML(st.bal, owned);
+  if (shopView.mode === 'pick') body += shopPickHTML(st.bal, owned, wps);
   else {
     body += '<div class="shop-bal"><div><div class="k">星星</div>' +
       '<div class="v"><i data-lucide="star"></i>' + st.bal + '<small>星</small></div></div>' +
       '<div class="wk">近七天<br>+' + st.week + '</div></div>';
     body += shopListHTML(st.bal, owned);
+    body += wishBoxHTML(wps);
     body += await shopWishHTML(st.bal, st.week);
     body += shopDexHTML(owned);
     body += '<div class="free-rest"><b>不用星星的三件事</b>：睡飽八小時、看一集喜歡的劇、' +
@@ -11208,6 +12672,18 @@ function bindShop(host) {
   }
   var go = document.getElementById('pkGo');
   if (go) go.addEventListener('click', function () { if (shopTapOk()) redeemTier(); });
+  /* 願望箱：卡片條目 → 編輯；「＋」→ 新增；挑選頁那一行 → 該獎勵的願望 */
+  host.querySelectorAll('[data-wp]').forEach(function (b) {
+    b.addEventListener('click', function () { wishEditOpen({ id: b.dataset.wp }); });
+  });
+  var wbAdd = document.getElementById('wishBoxAdd');
+  if (wbAdd) wbAdd.addEventListener('click', function () { wishEditOpen({}); });
+  var wbAll = document.getElementById('wbAll');
+  if (wbAll) wbAll.addEventListener('click', function () { wishListOpen({}); });
+  var pkWish = document.getElementById('pkWish');
+  if (pkWish) pkWish.addEventListener('click', function () {
+    if (shopView.pick) wishListOpen({ rid: shopView.pick });
+  });
   host.querySelectorAll('[data-wish]').forEach(function (b) {
     b.addEventListener('click', function () { if (shopTapOk()) redeemWish(b.dataset.wish); });
   });
@@ -14712,6 +16188,51 @@ async function s2RenderMoodMap(logs, monday, sunday) {
   host.innerHTML = '<div class="mf-chart">' + mfSVG(days, W) + '</div><div class="mf-leg">' + leg + '</div>';
 }
 
+/* 復盤：這週為了什麼（只計有選意義的已完成任務，不評分、不排名） */
+function s2RenderWhyReport(records) {
+  var host = document.getElementById('whyReportBody');
+  if (!host) return;
+  var cnt = {}, total = 0, tasks = 0;
+  (records || []).forEach(function (r) {
+    if (!r || !r.completed) return;
+    var tags = Array.isArray(r.whyTags) ? r.whyTags : [];
+    if (!tags.length) return;
+    tasks++;
+    var seen = {};
+    tags.forEach(function (t) {
+      var g = whyGroupOf(t);
+      if (!g || seen[g.key]) return;   /* 同一件事選了同組兩個，只算一件 */
+      seen[g.key] = 1;
+      cnt[g.key] = (cnt[g.key] || 0) + 1;
+      total++;
+    });
+  });
+  if (!total) {
+    host.innerHTML = '<div class="wr-sum">這週完成的任務還沒有標意義。' +
+      '<br><span style="color:var(--muted);font-weight:700;font-size:11.5px">下次完成時順手點一個就好，不用每件都填。</span></div>';
+    return;
+  }
+  var max = 0;
+  WHY_GROUPS.forEach(function (g) { if ((cnt[g.key] || 0) > max) max = cnt[g.key]; });
+  var tops = WHY_GROUPS.filter(function (g) { return (cnt[g.key] || 0) === max; })
+    .map(function (g) { return g.name; });
+  var line = tops.length === 1
+    ? '這週多數是為了「' + tops[0] + '」，' + max + ' 件任務。'
+    : '這週分散在' + tops.map(function (n) { return '「' + n + '」'; }).join('、') +
+      '，各 ' + max + ' 件任務。';
+  var h = '<div class="wr-sum">' + esc(line) + '</div>';
+  WHY_GROUPS.forEach(function (g) {
+    var n = cnt[g.key] || 0;
+    var w = n ? Math.max(7, Math.round(n / max * 100)) : 0;
+    h += '<div class="wr-row" data-g="' + g.key + '">' +
+      '<span class="wr-k">' + esc(g.name) + '</span>' +
+      '<span class="wr-bar"><i style="width:' + w + '%"></i></span>' +
+      '<span class="wr-n">' + n + '</span></div>';
+  });
+  h += '<div class="wr-foot">只計這週已完成、且有選意義的任務。</div>';
+  host.innerHTML = h;
+}
+
 async function s2RenderReviewExtras(logs, records, days, monday) {
   try { await s2RenderAssoc(monday || new Date()); } catch (e) { console.warn('[s2] assoc', e); }
   try { await s2RenderSleep(); } catch (e) { console.warn('[s2] sleep', e); }
@@ -17514,11 +19035,12 @@ getSetting('focusKeepAwake', '0').then(function (v) { s2WakeWant = (v === '1'); 
     var em = ENERGY_MODES[c.energyMode] || ENERGY_MODES['neutral'];
     var all = c.steps || [];
     var steps = all.slice(0, 3);
+    var wt = whyTextOf(c);
     byId('trFront').innerHTML =
       '<div class="tf-top"><span class="tf-cat">' + esc(c.type) + '</span>' +
         '</div>' +
       '<div class="tf-name">' + esc(c.name) + '</div>' +
-      (c.why ? '<div class="tf-why">★ ' + esc(c.why) + '</div>' : '') +
+      (wt ? '<div class="tf-why">★ ' + esc(wt) + '</div>' : '') +
       '<div class="tf-body">' + (steps.length
         ? steps.map(function (s) { return '· ' + esc(s); }).join('<br>') +
           (all.length > 3 ? '<br><span style="color:#B3ADC6">…還有 ' + (all.length - 3) + ' 步</span>' : '')
