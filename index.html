@@ -53,6 +53,22 @@ body { font-family:'Nunito',system-ui,sans-serif; background:var(--bg); color:va
   --c-azure-d-bg:#C7DDF0; --c-azure-d-ink:#5C85AB;  /* 晴空藍·深 */
   --c-mauve-l-bg:#EFE9FA; --c-mauve-l-ink:#9785B9;  /* 薰衣紫·淺 */
   --c-mauve-d-bg:#DCD1EF; --c-mauve-d-ink:#7C69A3;  /* 薰衣紫·深 */
+  /* 午睡 2.0（np2）：蜜糖米沿用 --c-butter-*，其餘只給午睡用 */
+  --np2-line:var(--bd);
+  --np2-edge:#DAD6E6;
+  --np2-inset:var(--bg);
+  --np2-tint:var(--c-butter-bg);
+  --np2-tint-ink:var(--c-butter-ink);
+  --np2-scrim:rgba(32,28,54,.38);
+  --np2-sh:0 -18px 50px -22px rgba(40,28,60,.55);
+  --np2-en-off:#F4F2EC;  --np2-en-off-ink:#9C96AD;
+  --np2-e1:#8E8AA5; --np2-t1:#EDEBF2;
+  --np2-e2:#B78A62; --np2-t2:#F5E6D8;
+  --np2-e3:#A08E52; --np2-t3:#F5EDD4;
+  --np2-e4:#5E8E7C; --np2-t4:#DDECE4;
+  --np2-e5:#5C7FA8; --np2-t5:#DCE8F4;
+  --np2-del:#B4737C; --np2-del-line:#F0DDE1;
+  --np2-bar:rgba(202,155,52,.30); --np2-bar-hi:#D9A441;
 }
 
 /* ---------- 總體佈局 ---------- */
@@ -2379,23 +2395,6 @@ body.c2-dragmode .tabbar{pointer-events:none}
 .stag svg{width:12px;height:12px;}
 .stag.on{background:var(--soft);border-color:var(--primary-text);color:var(--primary-dark);}
 
-/* 午睡 */
-.nap-add{display:flex;align-items:center;gap:7px;margin-top:14px;padding:10px 14px;border-radius:13px;border:1.5px dashed #DCD8E8;background:var(--card);color:var(--primary-dark);font-size:11.5px;font-weight:800;font-family:inherit;cursor:pointer;}
-.nap-add svg{width:14px;height:14px;}
-.nap-chip{display:flex;align-items:center;gap:8px;margin-top:9px;padding:9px 11px;border-radius:13px;background:var(--c-butter-bg);color:var(--c-butter-ink);font-size:10.5px;font-weight:800;font-variant-numeric:tabular-nums;}
-.nap-chip svg{width:14px;height:14px;flex:0 0 auto;}
-.nap-chip b{font-weight:800;}
-.nap-chip .nx{margin-left:auto;width:24px;height:24px;border:none;background:transparent;color:inherit;display:flex;align-items:center;justify-content:center;cursor:pointer;opacity:.7;}
-.nap-chip .nx svg{width:13px;height:13px;}
-
-/* 午睡抽屜 */
-.nap-sheet{position:absolute;inset:0;z-index:4;visibility:hidden;pointer-events:none;}
-.nap-sheet.show{visibility:visible;pointer-events:auto;}
-.nap-backdrop{position:absolute;inset:0;background:rgba(32,28,54,.32);opacity:0;transition:opacity .2s;}
-.nap-sheet.show .nap-backdrop{opacity:1;}
-.nap-panel{position:absolute;left:50%;bottom:0;transform:translate(-50%,100%);width:100%;background:var(--card);border-radius:24px 24px 0 0;padding:8px 20px calc(16px + env(safe-area-inset-bottom));transition:transform .28s cubic-bezier(.22,1,.36,1);box-shadow:0 -16px 40px -18px rgba(40,28,60,.45);}
-.nap-sheet.show .nap-panel{transform:translate(-50%,0);}
-.nap-title{font-size:14px;font-weight:800;text-align:center;color:var(--ink);margin:6px 0 12px;}
 .nap-step{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:4px 6px 10px;}
 .nap-step button{width:46px;height:46px;border-radius:50%;border:none;background:var(--bg);color:var(--ink);display:flex;align-items:center;justify-content:center;cursor:pointer;}
 .nap-step button:disabled{opacity:.35;}
@@ -2409,6 +2408,162 @@ body.c2-dragmode .tabbar{pointer-events:none}
 .sel-wrap{position:relative;display:flex;align-items:center;}
 .sel-wrap select{appearance:none;-webkit-appearance:none;border:none;background:var(--bg);border-radius:11px;padding:9px 30px 9px 12px;font-size:12px;font-weight:800;color:var(--ink);font-family:inherit;}
 .sel-wrap svg{position:absolute;right:10px;width:13px;height:13px;color:var(--muted);pointer-events:none;}
+
+/* ================= 午睡 2.0（np2）：多筆午睡 + 睡前／醒後精力 ================= */
+/* 0. 記錄頁午睡列 */
+.np2-row{display:flex;align-items:center;gap:6px;margin-top:9px;
+  overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding-bottom:1px}
+.np2-row::-webkit-scrollbar{display:none}
+.np2-pill{flex:0 0 auto;display:inline-flex;align-items:center;gap:5px;height:32px;padding:0 11px;
+  border:none;border-radius:99px;background:var(--np2-tint);color:var(--np2-tint-ink);
+  font-family:inherit;font-size:11.5px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums;
+  cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .12s}
+.np2-pill svg{width:13px;height:13px;flex:0 0 auto}
+.np2-pill:active{transform:scale(.96)}
+.np2-add{flex:0 0 auto;display:inline-flex;align-items:center;gap:4px;height:32px;padding:0 11px;
+  border-radius:99px;border:1.5px dashed var(--np2-edge);background:var(--card);color:var(--primary-dark);
+  font-family:inherit;font-size:11.5px;font-weight:800;line-height:1;cursor:pointer;
+  -webkit-tap-highlight-color:transparent;transition:background .16s,border-color .16s,opacity .16s}
+.np2-add svg{width:13px;height:13px}
+.np2-add:active{background:var(--soft);border-color:transparent}
+.np2-add[disabled]{opacity:.4;border-color:var(--np2-line);color:var(--muted);cursor:default;pointer-events:none}
+
+/* 2. 睡眠彈窗午睡列表 */
+.np2-list{display:flex;flex-direction:column;gap:6px;margin-top:9px}
+.np2-item{display:flex;align-items:center;gap:7px;padding:7px 7px 7px 9px;border-radius:13px;
+  background:var(--np2-tint);min-width:0}
+.np2-item-ic{width:26px;height:26px;border-radius:9px;flex:0 0 auto;display:grid;place-items:center;
+  background:var(--card);color:var(--np2-tint-ink)}
+.np2-item-ic svg{width:14px;height:14px}
+.np2-item-b{flex:1;min-width:0;border:none;background:none;padding:3px 2px;border-radius:9px;
+  text-align:left;font-family:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.np2-item-t{display:block;font-size:12.5px;font-weight:800;color:var(--ink);line-height:1.3;
+  letter-spacing:-.01em;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.np2-item-s{display:block;margin-top:2px;font-size:10px;font-weight:800;color:var(--np2-tint-ink);opacity:.8;
+  line-height:1.3;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.np2-item-x{width:32px;height:32px;border-radius:10px;border:none;background:transparent;color:var(--np2-tint-ink);
+  display:grid;place-items:center;flex:0 0 auto;opacity:.7;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.np2-item-x svg{width:14px;height:14px}
+.np2-item-x:active{opacity:1;background:rgba(0,0,0,.05)}
+
+.np2-addbig{display:flex;align-items:center;justify-content:center;gap:7px;width:100%;margin-top:10px;height:44px;
+  border-radius:14px;border:1.5px dashed var(--np2-edge);background:var(--card);color:var(--primary-dark);
+  font-family:inherit;font-size:12px;font-weight:800;cursor:pointer;
+  -webkit-tap-highlight-color:transparent;transition:background .16s,opacity .16s}
+.np2-addbig svg{width:14px;height:14px}
+.np2-addbig:active{background:var(--soft);border-color:transparent}
+.np2-addbig[disabled]{opacity:.42;border-color:var(--np2-line);color:var(--muted);cursor:default;pointer-events:none}
+.np2-cap{margin-top:7px;font-size:10.5px;font-weight:700;color:var(--muted);line-height:1.45;text-align:center}
+.np2-cap.np2-err{color:var(--danger)}
+
+/* 3. 午睡抽屜（body 層級 z 76） */
+.np2-root{position:fixed;inset:0;z-index:76;visibility:hidden;pointer-events:none}
+.np2-root.show{visibility:visible;pointer-events:auto}
+.np2-scrim{position:absolute;inset:0;background:var(--np2-scrim);opacity:0;transition:opacity .24s}
+.np2-root.show .np2-scrim{opacity:1}
+.np2-sheet{position:absolute;left:50%;bottom:0;transform:translate(-50%,100%);width:min(460px,100%);
+  max-height:92vh;max-height:92dvh;background:var(--card);border-radius:26px 26px 0 0;
+  display:flex;flex-direction:column;box-shadow:var(--np2-sh);overflow:hidden;
+  transition:transform .3s cubic-bezier(.22,1,.36,1)}
+.np2-root.show .np2-sheet{transform:translate(-50%,0)}
+.np2-root [hidden]{display:none!important}
+.np2-grab{width:38px;height:4px;border-radius:99px;background:var(--track);margin:8px auto 0;flex:0 0 auto}
+.np2-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding:10px 18px 0;flex:0 0 auto}
+.np2-title{font-size:16px;font-weight:800;color:var(--ink);letter-spacing:-.01em}
+.np2-sub{font-size:10.5px;font-weight:800;color:var(--muted);margin-top:2px;font-variant-numeric:tabular-nums}
+.np2-x{width:32px;height:32px;border-radius:50%;border:none;background:var(--bg);color:var(--muted);
+  display:grid;place-items:center;cursor:pointer;flex:0 0 auto}
+.np2-x svg{width:16px;height:16px}
+.np2-body{flex:1 1 auto;min-height:0;overflow-y:auto;padding:2px 18px 6px;scrollbar-width:none}
+.np2-body::-webkit-scrollbar{display:none}
+.np2-foot{flex:0 0 auto;display:flex;align-items:center;gap:8px;padding:10px 18px calc(14px + env(safe-area-inset-bottom));
+  border-top:1px solid var(--bd);background:var(--card)}
+.np2-foot .btn{flex:1;min-width:0}
+.np2-foot .btn[disabled]{opacity:.45;box-shadow:none}
+.np2-del{flex:0 0 auto;height:44px;padding:0 14px;border-radius:14px;border:1px solid var(--np2-del-line);
+  background:var(--card);color:var(--np2-del);font-family:inherit;font-size:12.5px;font-weight:800;
+  display:inline-flex;align-items:center;gap:5px;cursor:pointer}
+.np2-del svg{width:13px;height:13px}
+
+/* 沿用 .nap-step / .nap-startrow：只收高度、把硬編色換回 token */
+.np2-sheet .nap-step{padding:2px 2px 8px}
+.np2-sheet .nap-step .nv b{font-size:30px}
+.np2-sheet .nap-step button{width:44px;height:44px}
+.np2-sheet .nap-startrow{border-top-color:var(--bd);padding:9px 2px 12px}
+
+/* 4. 精力 5 格 */
+.np2-en-sec{margin-top:13px;border-top:1px dashed var(--bd);padding-top:11px}
+.np2-en-h{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:800;color:var(--ink)}
+.np2-en-h .np2-en-v{margin-left:auto;font-size:10.5px;font-weight:800;color:var(--muted);
+  font-variant-numeric:tabular-nums;white-space:nowrap}
+.np2-en-clear{margin-left:8px;height:26px;padding:0 2px;border:none;background:none;
+  color:var(--primary-text);font-family:inherit;font-size:10px;font-weight:800;cursor:pointer;
+  -webkit-tap-highlight-color:transparent;border-radius:8px}
+.np2-en-clear:active{opacity:.65}
+.np2-en-row{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:7px}
+.np2-en-c{height:30px;border:none;border-radius:10px;background:var(--np2-en-off);color:var(--np2-en-off-ink);
+  font-family:inherit;font-size:12px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums;
+  box-shadow:inset 0 0 0 1.5px transparent;cursor:pointer;-webkit-tap-highlight-color:transparent;
+  transition:background .16s,box-shadow .16s,color .16s,transform .12s}
+.np2-en-c:active{transform:scale(.96)}
+.np2-en-c[aria-checked="true"]{background:var(--tint);box-shadow:inset 0 0 0 1.5px var(--tone);color:var(--ink)}
+.np2-en + .np2-en{margin-top:10px}
+.np2-en-ends{display:flex;justify-content:space-between;margin-top:7px;font-size:10px;font-weight:800;
+  color:var(--muted);opacity:.8;letter-spacing:.01em}
+
+/* 5. 復盤午睡洞察卡 */
+.np2-iv{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:14px 16px}
+.np2-iv-h{display:flex;align-items:center;gap:7px;font-size:12px;font-weight:800;color:var(--ink);letter-spacing:.01em}
+.np2-iv-h .ic-circle{width:22px;height:22px}
+.np2-iv-h .r{margin-left:auto;font-size:10px;font-weight:800;color:var(--muted)}
+.np2-iv-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:10px}
+.np2-iv-c{background:var(--bg);border-radius:12px;padding:8px 9px 9px;min-width:0}
+.np2-iv-c .l{font-size:10px;font-weight:800;color:var(--muted);line-height:1.2;letter-spacing:.01em;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.np2-iv-c .v{margin-top:3px;font-size:17px;font-weight:800;color:var(--ink);line-height:1.1;letter-spacing:-.02em;
+  font-variant-numeric:tabular-nums;white-space:nowrap}
+.np2-iv-c .v small{font-size:10px;font-weight:800;color:var(--muted);margin-left:1px;letter-spacing:0}
+.np2-iv-c .s{margin-top:2px;font-size:9.5px;font-weight:800;color:var(--muted);line-height:1.2;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.np2-iv-note{margin-top:10px;padding-top:9px;border-top:1px dashed var(--bd);font-size:11px;font-weight:700;
+  color:var(--muted);line-height:1.6}
+.np2-iv-note b{font-weight:800;color:var(--ink)}
+.np2-iv-note .up{color:var(--green);font-weight:800}
+.np2-iv-note .down{color:var(--primary-dark);font-weight:800}
+.np2-iv-empty{display:flex;align-items:flex-start;gap:7px;margin-top:10px;font-size:11px;font-weight:700;
+  color:var(--muted);line-height:1.6}
+.np2-iv-empty svg{width:14px;height:14px;margin-top:2px;color:var(--primary-text);flex:0 0 auto}
+
+/* 6. 管家意圖卡：只換柱色（骨架用 b3） */
+.b3-mini.np2-mini .b3-bar{background:var(--np2-bar)}
+.b3-mini.np2-mini .b3-bar.hi{background:var(--np2-bar-hi)}
+.b3-mini.np2-mini .b3-bars-x span.t{color:var(--c-butter-ink)}
+
+/* 7. 響應式 */
+@media (max-width:360px){
+  .np2-iv{padding:13px 13px 12px}
+  .np2-iv-c{padding:7px 8px 8px}
+  .np2-iv-c .v{font-size:16px}
+  .np2-iv-c .l,.np2-iv-c .s{font-size:9px}
+  .np2-iv-note{font-size:10.5px}
+}
+@media (max-width:340px){
+  .np2-head{padding-left:14px;padding-right:14px}
+  .np2-body{padding-left:14px;padding-right:14px}
+  .np2-foot{padding-left:14px;padding-right:14px}
+  .np2-en-row{gap:5px}
+  .np2-sheet .nap-startrow .sel-wrap select{padding-left:10px;padding-right:26px;font-size:11.5px}
+  .np2-item-t{font-size:12px}
+}
+@media (prefers-reduced-motion:reduce){
+  .np2-sheet,.np2-scrim,.np2-en-c,.np2-en-clear,.np2-pill,.np2-add,.np2-addbig{transition:none!important}
+  .np2-pill:active,.np2-en-c:active{transform:none}
+}
+
+/* 8. 焦點 */
+.np2-en-clear:focus-visible,.np2-item-b:focus-visible,.np2-item-x:focus-visible,.np2-x:focus-visible,
+.np2-pill:focus-visible,.np2-add:focus-visible,.np2-addbig:focus-visible,
+.np2-del:focus-visible,.np2-en-c:focus-visible{outline:2px solid var(--primary-text);outline-offset:-2px;border-radius:12px}
 
 /* 經期抽屜（P46） */
 .cy-flow{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:9px}
@@ -2442,7 +2597,7 @@ body.c2-dragmode .tabbar{pointer-events:none}
   .sd-center{width:158px;}
   .sd-hint{font-size:10.5px;}
 }
-@media (prefers-reduced-motion:reduce){.sd-arc,.sm-sheet,.nap-panel,.sm-backdrop,.nap-backdrop,.sd-badge,.q-cell,.stag{transition:none!important;}}
+@media (prefers-reduced-motion:reduce){.sd-arc,.sm-sheet,.sm-backdrop,.sd-badge,.q-cell,.stag{transition:none!important;}}
 
 /* ===== P56：復盤週次切換 ===== */
 .rv-pick-head{padding:calc(4px + env(safe-area-inset-top)) 12px 14px;gap:4px;justify-content:center}
@@ -3453,6 +3608,18 @@ html[data-theme="dark"]{
   --c-azure-d-bg:#2C4257; --c-azure-d-ink:#BCDAF3;
   --c-mauve-l-bg:#322B47; --c-mauve-l-ink:#C3B4E6;
   --c-mauve-d-bg:#40365B; --c-mauve-d-ink:#D6C8F2;
+  /* 午睡 2.0（np2）：tint / tint-ink / line / inset 掛在既有 token 上，深色不需重寫 */
+  --np2-edge:#3D3949;
+  --np2-scrim:rgba(0,0,0,.52);
+  --np2-sh:0 -18px 50px -22px rgba(0,0,0,.72);
+  --np2-en-off:#2A2833;  --np2-en-off-ink:#6B6579;
+  --np2-e1:#B3B5CC; --np2-t1:#34324A;
+  --np2-e2:#D3AE95; --np2-t2:#3A2E28;
+  --np2-e3:#CDBE86; --np2-t3:#3A3423;
+  --np2-e4:#9CC4B2; --np2-t4:#303B36;
+  --np2-e5:#A5BBD9; --np2-t5:#2C3846;
+  --np2-del:#E58D96; --np2-del-line:#4A3038;
+  --np2-bar:rgba(240,204,133,.24); --np2-bar-hi:#E8C173;
 }
 
 html[data-theme="dark"] .vitals-pad{background:linear-gradient(160deg,#272536 0%,#1F1D28 100%);
@@ -4163,7 +4330,7 @@ html[data-theme="dark"]{
           <button class="sleep-sum" id="cySum" type="button"><span class="ss-txt"><span class="ss-main empty" id="cySumMain">未記錄</span><span class="ss-sub" id="cySumSub">點一下記錄</span></span><i data-lucide="chevron-right" class="ss-chev"></i></button>
         </div>
       </div>
-      <div class="sec sleep-sec"><div class="sec-h"><span class="ic-circle c-night"><i data-lucide="moon"></i></span>睡眠</div><div class="inner"><button class="sleep-sum" id="sleepSum" type="button"><span class="ss-txt"><span class="ss-main empty" id="sleepSumMain">尚未記錄</span><span class="ss-sub" id="sleepSumSub">點一下記錄</span></span><i data-lucide="chevron-right" class="ss-chev"></i></button></div></div>
+      <div class="sec sleep-sec"><div class="sec-h"><span class="ic-circle c-night"><i data-lucide="moon"></i></span>睡眠</div><div class="inner"><button class="sleep-sum" id="sleepSum" type="button"><span class="ss-txt"><span class="ss-main empty" id="sleepSumMain">尚未記錄</span><span class="ss-sub" id="sleepSumSub">點一下記錄</span></span><i data-lucide="chevron-right" class="ss-chev"></i></button><div class="np2-row" id="napRow" role="group" aria-label="這天的午睡" tabindex="0"></div></div></div>
       <div hidden aria-hidden="true"><div class="meter" id="logPressure"><i data-v="低"></i><i data-v="中"></i><i data-v="高"></i></div></div>
       <div class="auto-hint" id="workoutAutoHint" hidden></div>
       <button class="btn btn-primary btn-big btn-block save2" id="saveLogBtn" style="margin-top:2px"><i data-lucide="save"></i>儲存今日記錄</button>
@@ -4360,30 +4527,57 @@ html[data-theme="dark"]{
         <div class="sleep-tags" id="sleepTags"></div>
       </div>
 
-      <button class="nap-add" id="napAdd" type="button"><i data-lucide="plus"></i><span id="napAddTxt">新增午睡</span></button>
-      <div class="nap-chip" id="napChip" hidden></div>
+      <div class="np2-list" id="napList" role="list" aria-label="這天的午睡"></div>
+      <button class="np2-addbig" id="napAdd" type="button"><i data-lucide="plus"></i>新增午睡</button>
+      <div class="np2-cap" id="napCap" hidden>今天已記 4 筆午睡，先刪一筆才能再新增</div>
       <div class="auto-hint" id="sleepAutoHint" hidden></div>
     </div>
     <div class="sm-foot">
       <button class="btn btn-primary btn-big btn-block" id="sleepSave" type="button" disabled><i data-lucide="save"></i>儲存睡眠</button>
     </div>
+  </div>
+</div>
 
-    <div class="nap-sheet" id="napSheet" aria-hidden="true">
-      <div class="nap-backdrop" id="napBackdrop"></div>
-      <div class="nap-panel">
-        <div class="sm-grab"></div>
-        <div class="nap-title">午睡</div>
-        <div class="nap-step">
-          <button id="napMinus" type="button" aria-label="減少 5 分鐘"><i data-lucide="minus"></i></button>
-          <div class="nv"><b id="napMinVal">30</b><span>min</span></div>
-          <button id="napPlus" type="button" aria-label="增加 5 分鐘"><i data-lucide="plus"></i></button>
-        </div>
-        <div class="nap-startrow">
-          <div class="k">開始<small id="napEndTxt">結束 14:30</small></div>
-          <div class="sel-wrap"><select id="napStartSel" aria-label="午睡開始時間"></select><i data-lucide="chevron-down"></i></div>
-        </div>
-        <button class="btn btn-primary btn-big btn-block" id="napSaveBtn" type="button">儲存午睡</button>
+
+<div class="np2-root" id="napRoot" aria-hidden="true">
+  <div class="np2-scrim" id="napScrim"></div>
+  <div class="np2-sheet" role="dialog" aria-modal="true" aria-labelledby="np2Title">
+    <div class="np2-grab"></div>
+    <div class="np2-head">
+      <div>
+        <div class="np2-title" id="np2Title" tabindex="-1">新增午睡</div>
+        <div class="np2-sub" id="np2Sub">今天</div>
       </div>
+      <button class="np2-x" id="napClose" type="button" aria-label="關閉"><i data-lucide="x"></i></button>
+    </div>
+    <div class="np2-body">
+      <div class="nap-step">
+        <button id="napMinus" type="button" aria-label="減少 5 分鐘"><i data-lucide="minus"></i></button>
+        <div class="nv"><b id="napMinVal">30</b><span>min</span></div>
+        <button id="napPlus" type="button" aria-label="增加 5 分鐘"><i data-lucide="plus"></i></button>
+      </div>
+      <div class="nap-startrow">
+        <div class="k">開始<small id="napEndTxt">結束 14:30</small></div>
+        <div class="sel-wrap"><select id="napStartSel" aria-label="午睡開始時間"></select><i data-lucide="chevron-down"></i></div>
+      </div>
+      <div class="np2-en-sec">
+        <div class="np2-en">
+          <div class="np2-en-h"><span>睡前精力</span><span class="np2-en-v" id="napPreV">未填</span>
+            <button class="np2-en-clear" id="napPreClear" type="button" hidden aria-label="清除睡前精力">清除</button></div>
+          <div class="np2-en-row" id="napPreRow" role="radiogroup" aria-label="睡前精力"></div>
+        </div>
+        <div class="np2-en">
+          <div class="np2-en-h"><span>醒後精力</span><span class="np2-en-v" id="napPostV">未填</span>
+            <button class="np2-en-clear" id="napPostClear" type="button" hidden aria-label="清除醒後精力">清除</button></div>
+          <div class="np2-en-row" id="napPostRow" role="radiogroup" aria-label="醒後精力"></div>
+        </div>
+        <div class="np2-en-ends"><span>很累</span><span>很有精神</span></div>
+      </div>
+      <div class="np2-cap np2-err" id="np2Err" role="status" aria-live="polite" hidden></div>
+    </div>
+    <div class="np2-foot">
+      <button class="np2-del" id="napDel" type="button" hidden aria-label="刪除這筆午睡"><i data-lucide="trash-2"></i>刪除</button>
+      <button class="btn btn-primary btn-big" id="napSaveBtn" type="button"><i data-lucide="save"></i><span id="napSaveTxt">儲存午睡</span></button>
     </div>
   </div>
 </div>
@@ -8393,14 +8587,17 @@ async function renderRecord(date) {
   /* 運動提示只留時間，避免同一頁重複兩次「電腦端可能沒跑」 */
   const hShort = genAt ? (' · ' + healthAgeLabel(genAt)) : '';
   $('#logNote').value = log ? (log.note || '') : '';
+  /* 午睡：以 naps 為權威，napMin/napStart/napEnd 由 np2ApplyLegacy 派生（不再直接讀 log.napMin） */
+  var _napList = logNaps(log);
+  var _napLeg = np2ApplyLegacy({ naps: _napList });
   state.sleep = log ? {
     start: log.sleepStart || '', end: log.sleepEnd || '',
     hours: log.sleepHours != null ? log.sleepHours : null,
     min: log.sleepMin != null ? log.sleepMin : null,
     quality: log.sleepQuality != null ? log.sleepQuality : null,
     tags: Array.isArray(log.sleepTags) ? log.sleepTags : [],
-    napMin: log.napMin || 0, napStart: log.napStart || null, napEnd: log.napEnd || null
-  } : { start: '', end: '', hours: null, min: null, quality: null, tags: [], napMin: 0, napStart: null, napEnd: null };
+    naps: _napList, napMin: _napLeg.napMin, napStart: _napLeg.napStart, napEnd: _napLeg.napEnd
+  } : { start: '', end: '', hours: null, min: null, quality: null, tags: [], naps: [], napMin: 0, napStart: null, napEnd: null };
   /* 舊紀錄若留著已刪除／已改名的標籤，不要讓它變成看不見的已選項 */
   const _tgTomb = await tagTombMap();
   const _tgRet = await tagRetiredMap();
@@ -8834,10 +9031,9 @@ const SLEEP_TAGS = [
 
 const sleepUI = {
   open: false, date: null, bed: null, wake: null, avg: 7.5, last: null,
-  quality: 3, tags: new Set(), napMin: 0, napStart: 840,
+  quality: 3, tags: new Set(), naps: [],
   dragging: null, prevOverflow: '', arcTimer: null
 };
-const napUI = { min: 30, start: 840 };
 
 function slMod(m) { return ((m % 1440) + 1440) % 1440; }
 function slSnap(m) { return slMod(Math.round(m / 5) * 5); }
@@ -9127,49 +9323,577 @@ function slRenderTags() {
   if (window.lucide) lucide.createIcons(host);
 }
 
-/* 午睡 */
-function slFillNapOptions() {
-  const sel = $('#napStartSel');
-  if (!sel || sel.options.length) return;
-  let html = '';
-  for (let m = 0; m < 1440; m += 15) html += '<option value="' + m + '">' + sl12(m) + '</option>';
-  sel.innerHTML = html;
+/* ===== 午睡 2.0（P47）：一天多筆午睡 + 睡前／醒後精力 =====
+   資料形狀： log.naps = [{ id, start:'HH:MM', min, pre:1..5|null, post:1..5|null }]
+   唯一讀取入口：logNaps(log)；唯一寫入入口：np2Commit(date, naps)
+   寫入時雙寫舊欄位（napMin/napStart/napEnd），讓舊備份與 CSV 不掉資料 */
+var NP2_MAX = 4;
+var NP2_E = [
+  { v: 1, name: '很累',     tone: 'var(--np2-e1)', tint: 'var(--np2-t1)' },
+  { v: 2, name: '有點累',   tone: 'var(--np2-e2)', tint: 'var(--np2-t2)' },
+  { v: 3, name: '一般',     tone: 'var(--np2-e3)', tint: 'var(--np2-t3)' },
+  { v: 4, name: '還不錯',   tone: 'var(--np2-e4)', tint: 'var(--np2-t4)' },
+  { v: 5, name: '很有精神', tone: 'var(--np2-e5)', tint: 'var(--np2-t5)' }
+];
+var np2UI = {
+  date: null, index: null, open: false, naps: [],
+  start: 840, min: 30, pre: null, post: null,
+  lastFocus: null, locked: false
+};
+
+function np2R1(x) { return Math.round(Number(x) * 10) / 10; }
+function np2FmtDiff(x) {
+  var v = np2R1(x);
+  if (Math.abs(v) < 0.05) v = 0;
+  return (v > 0 ? '+' : '') + v.toFixed(1);
 }
-function slRenderNapSheet() {
-  const end = slMod(napUI.start + napUI.min);
-  $('#napMinVal').textContent = napUI.min;
-  $('#napEndTxt').textContent = '結束 ' + sl12(end);
-  $('#napStartSel').value = String(napUI.start);
-  $('#napMinus').disabled = napUI.min <= 5;
-  $('#napPlus').disabled = napUI.min >= 180;
+function np2Clean(n) {
+  n = n || {};
+  var m = Math.round(Number(n.min) / 5) * 5;
+  return {
+    id: String(n.id || ('n' + Date.now().toString(36) + Math.floor(Math.random() * 1e4).toString(36))),
+    start: (typeof n.start === 'string' && /^\d{2}:\d{2}$/.test(n.start)) ? n.start : '14:00',
+    min: Math.min(180, Math.max(5, isFinite(m) ? m : 30)),
+    pre: (n.pre >= 1 && n.pre <= 5) ? Number(n.pre) : null,
+    post: (n.post >= 1 && n.post <= 5) ? Number(n.post) : null
+  };
 }
-function slOpenNap() {
-  if (sleepUI.napMin > 0) { napUI.min = sleepUI.napMin; napUI.start = sleepUI.napStart; }
-  else { napUI.min = 30; napUI.start = 840; }
-  slFillNapOptions();
-  slRenderNapSheet();
-  $('#napSheet').classList.add('show');
-  $('#napSheet').setAttribute('aria-hidden', 'false');
+function np2Sort(a) {
+  return (a || []).slice().sort(function (x, y) { return String(x.start).localeCompare(String(y.start)); });
 }
-function slCloseNap() {
-  $('#napSheet').classList.remove('show');
-  $('#napSheet').setAttribute('aria-hidden', 'true');
+/* 唯一讀取入口：空陣列＝確定沒有午睡，不回退舊欄位（否則刪光會被舊欄位復活） */
+function logNaps(log) {
+  if (!log) return [];
+  if (Array.isArray(log.naps)) return np2Sort(log.naps.map(np2Clean));
+  var m = Number(log.napMin) || 0;
+  if (m > 0) {
+    var st = slHm2min(log.napStart);
+    return [{ id: 'legacy', start: slHm(st == null ? 840 : st), min: Math.min(180, Math.max(5, Math.round(m / 5) * 5)), pre: null, post: null }];
+  }
+  return [];
 }
-function slRenderNap() {
-  const has = sleepUI.napMin > 0;
-  const chip = $('#napChip');
-  if (chip) {
-    chip.hidden = !has;
-    if (has) {
-      chip.innerHTML = '<i data-lucide="bed"></i><span><b>午睡 ' + slDur(sleepUI.napMin) + '</b> · ' +
-        sl12(sleepUI.napStart) + '–' + sl12(sleepUI.napStart + sleepUI.napMin) + '</span>' +
-        '<button class="nx" id="napRemove" type="button" aria-label="移除午睡"><i data-lucide="x"></i></button>';
-      if (window.lucide) lucide.createIcons(chip);
+function np2DayMin(log) {
+  var a = logNaps(log), s = 0;
+  a.forEach(function (n) { s += n.min; });
+  return s;
+}
+function np2HasNapDay(log) { return np2DayMin(log) > 0; }
+function np2ApplyLegacy(rec) {
+  var a = Array.isArray(rec.naps) ? np2Sort(rec.naps.map(np2Clean)) : [];
+  rec.naps = a;
+  var tot = 0;
+  a.forEach(function (n) { tot += n.min; });
+  rec.napMin = tot;
+  rec.napStart = a.length ? a[0].start : null;
+  rec.napEnd = a.length ? slHm(slHm2min(a[0].start) + a[0].min) : null;
+  return rec;
+}
+/* 含跨午夜；相接不算重疊 */
+function np2Overlap(aS, aMin, bS, bMin) {
+  var aE = aS + aMin, bE = bS + bMin;
+  for (var k = -1; k <= 1; k++) if (aS < bE + 1440 * k && bS + 1440 * k < aE) return true;
+  return false;
+}
+function np2Conflict(naps, idx, startMin, min) {
+  var a = naps || [];
+  for (var i = 0; i < a.length; i++) {
+    if (i === idx) continue;
+    var s = slHm2min(a[i] && a[i].start);
+    if (s != null && np2Overlap(startMin, min, s, a[i].min)) return a[i];
+  }
+  return null;
+}
+/* 唯一寫入：先讀最新 record 再合併（不可用 state.sleep 組 record，會蓋掉剛同步進來的欄位） */
+async function np2Commit(date, naps) {
+  var prev = null;
+  try { prev = await ldb.dailyLogs.get(date); } catch (e) { prev = null; }
+  var rec = Object.assign({}, prev || {}, {
+    date: date,
+    naps: np2Sort(naps || []).slice(0, NP2_MAX),
+    updatedAt: Date.now()
+  });
+  np2ApplyLegacy(rec);
+  await ldb.dailyLogs.put(rec);
+  try { CloudSync.notifyLocalChange('dailyLogs', date); } catch (e) {}
+
+  if ((state.recordDate || recordMaxDate()) === date) {
+    state.sleep = Object.assign({}, state.sleep || {}, {
+      napMin: rec.napMin, napStart: rec.napStart, napEnd: rec.napEnd, naps: rec.naps
+    });
+    try { await renderSleepSummary(); } catch (e) {}
+  }
+  if (sleepUI.open && sleepUI.date === date) { sleepUI.naps = rec.naps; np2RenderList(); }
+  try { renderQuick(); } catch (e) {}
+  if (state.tab === 'review') { try { await np2RenderIv(); } catch (e) {} }
+  /* 管家同一意圖 60 秒去重會擋掉重算 → 記完午睡解鎖一次 */
+  if (typeof b3LocalLast !== 'undefined' && b3LocalLast && /^local-nap-/.test(b3LocalLast.key)) b3LocalLast = null;
+  return rec;
+}
+
+/* ---------- 記錄頁午睡列（#napRow） ---------- */
+function np2RenderRow(ds, log) {
+  var host = $('#napRow');
+  if (!host) return;
+  var naps = logNaps(log);
+  var h = '';
+  naps.forEach(function (n, i) {
+    h += '<button class="np2-pill" type="button" data-i="' + i + '" aria-label="編輯 ' +
+      n.start + ' 午睡 ' + n.min + ' 分"><i data-lucide="bed"></i><b>' + n.min + '</b> 分</button>';
+  });
+  var full = naps.length >= NP2_MAX;
+  h += '<button class="np2-add" type="button" id="napRowAdd" aria-disabled="' + (full ? 'true' : 'false') + '"' +
+    (full ? ' disabled' : '') + ' aria-label="新增午睡"><i data-lucide="plus"></i>午睡</button>';
+  host.innerHTML = h;
+  if (window.lucide) lucide.createIcons(host);
+}
+function np2RowClick(e) {
+  var t = e.target && e.target.closest ? e.target : null;
+  if (!t) return;
+  var ds = state.recordDate || recordMaxDate();
+  var pill = t.closest('.np2-pill');
+  if (pill) { np2Open({ date: ds, index: parseInt(pill.getAttribute('data-i'), 10) || 0 }); return; }
+  var add = t.closest('.np2-add');
+  if (add) {
+    if (add.disabled || add.getAttribute('aria-disabled') === 'true') { toast('今天已記 ' + NP2_MAX + ' 筆午睡'); return; }
+    np2Open({ date: ds, index: null });
+  }
+}
+
+/* ---------- 睡眠彈窗午睡列表（#napList） ---------- */
+function np2NapSub(n) {
+  if (n.pre == null && n.post == null) return '未記錄精力';
+  var s = '精力 ' + (n.pre == null ? '—' : n.pre) + ' → ' + (n.post == null ? '—' : n.post);
+  if (n.pre != null && n.post != null) {
+    s += n.post === n.pre ? '（持平）' : ('（' + (n.post > n.pre ? '+' : '') + (n.post - n.pre) + '）');
+  }
+  return s;
+}
+function np2RenderList() {
+  var host = $('#napList'), btn = $('#napAdd'), cap = $('#napCap');
+  if (!host) return;
+  var naps = np2Sort(sleepUI.naps || []);
+  host.innerHTML = naps.length ? naps.map(function (n, i) {
+    var s = slHm2min(n.start);
+    var e = slMod((s == null ? 840 : s) + n.min);
+    return '<div class="np2-item" role="listitem">' +
+      '<span class="np2-item-ic" aria-hidden="true"><i data-lucide="bed"></i></span>' +
+      '<button class="np2-item-b" type="button" data-i="' + i + '">' +
+        '<span class="np2-item-t">' + n.min + ' 分 · ' + sl12(s == null ? 840 : s) + '–' + sl12(e) + '</span>' +
+        '<span class="np2-item-s">' + np2NapSub(n) + '</span></button>' +
+      '<button class="np2-item-x" type="button" data-i="' + i + '" aria-label="刪除 ' + n.start + ' 午睡">' +
+        '<i data-lucide="trash-2"></i></button></div>';
+  }).join('') : '';
+  var full = naps.length >= NP2_MAX;
+  if (btn) { btn.disabled = full; btn.setAttribute('aria-disabled', full ? 'true' : 'false'); }
+  if (cap) cap.hidden = !full;
+  if (window.lucide) lucide.createIcons(host);
+  host.setAttribute('aria-label', '這天的午睡，共 ' + naps.length + ' 筆');
+}
+function np2ListClick(e) {
+  var t = e.target && e.target.closest ? e.target : null;
+  if (!t) return;
+  var date = sleepUI.date || state.recordDate || recordMaxDate();
+  var x = t.closest('.np2-item-x');
+  if (x) {
+    Promise.resolve(np2DeleteAt(date, parseInt(x.getAttribute('data-i'), 10) || 0))
+      .catch(function (err) { console.warn('[np2] del', err); });
+    return;
+  }
+  var b = t.closest('.np2-item-b');
+  if (b) np2Open({ date: date, index: parseInt(b.getAttribute('data-i'), 10) || 0 });
+}
+async function np2DeleteAt(date, i) {
+  var rec = null;
+  try { rec = await ldb.dailyLogs.get(date); } catch (e) { rec = null; }
+  var naps = logNaps(rec);
+  if (!naps[i]) {
+    toast('這筆午睡已經不在了');
+    if (sleepUI.open) { sleepUI.naps = naps; np2RenderList(); }
+    if ((state.recordDate || recordMaxDate()) === date) { try { await renderSleepSummary(); } catch (e) {} }
+    return;
+  }
+  var list = naps.slice();
+  list.splice(i, 1);
+  await np2Commit(date, list);
+  if (np2UI.open && np2UI.date === date) np2Close();
+  toast('已刪除這筆午睡');
+}
+
+/* ---------- 午睡抽屜（#napRoot，body 層 z 76） ---------- */
+function np2DefaultStart(naps) {
+  var a = np2Sort(naps || []);
+  if (!a.length) return 840;
+  var last = a[a.length - 1];
+  var s = slHm2min(last.start);
+  if (s == null) return 840;
+  var t = (Math.ceil((s + last.min + 10) / 15) * 15) % 1440;
+  if (np2Conflict(a, -1, t, 30)) return 840;
+  return t;
+}
+function np2FillStart() {
+  var sel = $('#napStartSel');
+  if (!sel) return;
+  var cur = slMod(Math.round(Number(np2UI.start) / 5) * 5);
+  if (!sel.options.length) {
+    var html = '';
+    for (var m = 0; m < 1440; m += 15) html += '<option value="' + m + '">' + sl12(m) + '</option>';
+    sel.innerHTML = html;
+  }
+  var has = false;
+  for (var i = 0; i < sel.options.length; i++) { if (Number(sel.options[i].value) === cur) { has = true; break; } }
+  if (!has) {
+    var o = document.createElement('option');
+    o.value = String(cur);
+    o.textContent = sl12(cur);
+    sel.appendChild(o);
+  }
+  sel.value = String(cur);
+  np2UI.start = cur;
+}
+function np2RenderEnergy(kind) {
+  var host = $(kind === 'pre' ? '#napPreRow' : '#napPostRow');
+  if (!host) return;
+  var val = kind === 'pre' ? np2UI.pre : np2UI.post;
+  host.innerHTML = NP2_E.map(function (e) {
+    return '<button class="np2-en-c" type="button" role="radio" aria-checked="' + (val === e.v ? 'true' : 'false') +
+      '" aria-label="' + e.v + ' ' + e.name + '" data-v="' + e.v +
+      '" style="--tone:' + e.tone + ';--tint:' + e.tint + '">' + e.v + '</button>';
+  }).join('');
+  var vEl = $(kind === 'pre' ? '#napPreV' : '#napPostV');
+  if (vEl) vEl.textContent = val == null ? '未填' : String(val);
+  var cEl = $(kind === 'pre' ? '#napPreClear' : '#napPostClear');
+  if (cEl) cEl.hidden = val == null;
+}
+function np2SetEnergy(kind, v) {
+  if (kind === 'pre') np2UI.pre = v; else np2UI.post = v;
+  np2RenderEnergy(kind);
+  np2RenderSheet();
+  var host = $(kind === 'pre' ? '#napPreRow' : '#napPostRow');
+  if (!host) return;
+  var t = host.querySelector('.np2-en-c[data-v="' + (v == null ? 1 : v) + '"]');
+  if (t) { try { t.focus({ preventScroll: true }); } catch (e) { try { t.focus(); } catch (e2) {} } }
+}
+function np2ToggleEnergy(kind, v) {
+  var cur = kind === 'pre' ? np2UI.pre : np2UI.post;
+  np2SetEnergy(kind, cur === v ? null : v);
+}
+function np2RenderSheet() {
+  var start = slMod(Math.round(Number(np2UI.start) || 0));
+  var min = Number(np2UI.min) || 0;
+  var minEl = $('#napMinVal'); if (minEl) minEl.textContent = String(min);
+  var endEl = $('#napEndTxt'); if (endEl) endEl.textContent = '結束 ' + sl12(start + min);
+  var mn = $('#napMinus'); if (mn) mn.disabled = min <= 5;
+  var pl = $('#napPlus'); if (pl) pl.disabled = min >= 180;
+  var cur = (np2UI.index != null && np2UI.naps) ? np2UI.naps[np2UI.index] : null;
+
+  var err = '';
+  if (min < 5 || min > 180) err = '午睡要 5 到 180 分鐘';
+  else {
+    var c = np2Conflict(np2UI.naps || [], np2UI.index, start, min);
+    if (c) err = '和 ' + c.start + ' 那筆午睡時間重疊';
+  }
+  var errEl = $('#np2Err');
+  if (errEl) {
+    if (errEl.textContent !== err) errEl.textContent = err;
+    errEl.hidden = !err;
+  }
+  var btn = $('#napSaveBtn');
+  if (btn) {
+    var off = !!err;
+    if (!off && cur) {
+      off = (cur.start === slHm(start) && cur.min === min && cur.pre === np2UI.pre && cur.post === np2UI.post);
+    }
+    btn.disabled = off;
+    btn.setAttribute('aria-disabled', off ? 'true' : 'false');
+  }
+  var dl = $('#napDel'); if (dl) dl.hidden = !cur;
+  var st = $('#napSaveTxt'); if (st) st.textContent = cur ? '更新午睡' : '儲存午睡';
+}
+async function np2Open(opt) {
+  opt = opt || {};
+  var date = opt.date || state.recordDate || recordMaxDate();
+  var index = (opt.index == null) ? null : Number(opt.index);
+  var rec = null;
+  try { rec = await ldb.dailyLogs.get(date); } catch (e) { rec = null; }
+  var naps = logNaps(rec);
+  if (index == null && naps.length >= NP2_MAX) { toast('今天已記 ' + NP2_MAX + ' 筆午睡'); return; }
+  if (index != null && !naps[index]) {
+    toast('這筆午睡已經不在了');
+    if (sleepUI.open) { sleepUI.naps = naps; np2RenderList(); }
+    if ((state.recordDate || recordMaxDate()) === date) { try { await renderSleepSummary(); } catch (e) {} }
+    return;
+  }
+  var cur = index == null ? null : naps[index];
+  np2UI.date = date;
+  np2UI.index = index;
+  np2UI.naps = naps;
+  np2UI.min = cur ? cur.min : 30;
+  np2UI.start = cur ? slHm2min(cur.start) : np2DefaultStart(naps);
+  if (np2UI.start == null) np2UI.start = 840;
+  np2UI.pre = cur ? cur.pre : null;
+  np2UI.post = cur ? cur.post : null;
+  np2UI.lastFocus = document.activeElement || null;
+
+  var tEl = $('#np2Title');
+  if (tEl) tEl.textContent = cur ? '編輯午睡' : '新增午睡';
+  var sEl = $('#np2Sub');
+  if (sEl) {
+    var d = parseDate(date);
+    var isToday = date === todayStr();
+    sEl.textContent = (isToday ? '今天 · ' : '') + mdStr(d) + (isToday ? '' : ' ' + weekDayStr(d));
+  }
+  np2RenderEnergy('pre');
+  np2RenderEnergy('post');
+  np2FillStart();
+  np2RenderSheet();
+
+  if (!np2UI.open) {
+    np2UI.locked = (document.body.style.overflow === 'hidden');
+    document.body.style.overflow = 'hidden';
+    var root = $('#napRoot');
+    if (root) { root.classList.add('show'); root.setAttribute('aria-hidden', 'false'); }
+    np2UI.open = true;
+  }
+  if (window.lucide) lucide.createIcons($('#napRoot'));
+  if (tEl && tEl.focus) { try { tEl.focus({ preventScroll: true }); } catch (e) { try { tEl.focus(); } catch (e2) {} } }
+}
+function np2Close() {
+  if (!np2UI.open) return;
+  np2UI.open = false;
+  var root = $('#napRoot');
+  if (root) { root.classList.remove('show'); root.setAttribute('aria-hidden', 'true'); }
+  /* 睡眠彈窗還鎖著時不可還原成 ''（見 ux 13.17） */
+  document.body.style.overflow = np2UI.locked ? 'hidden' : '';
+  np2UI.locked = false;
+  setTimeout(np2FocusBack, 0);
+}
+function np2FocusBack() {
+  var lf = np2UI.lastFocus;
+  var cands = [lf];
+  if (sleepUI.open) cands.push($('#napAdd'), $('#napRowAdd'));
+  else cands.push($('#napRowAdd'), $('#napAdd'));
+  cands.push(document.querySelector('.tabbar .tab[data-tab="record"]'));
+  for (var i = 0; i < cands.length; i++) {
+    var el = cands[i];
+    if (!el || typeof el.focus !== 'function') continue;
+    if (!document.body.contains(el)) continue;
+    if (el.offsetParent === null) continue;
+    try { el.focus({ preventScroll: true }); return; } catch (e) { try { el.focus(); return; } catch (e2) {} }
+  }
+}
+async function np2Save() {
+  var min = Math.round(Number(np2UI.min) / 5) * 5;
+  var start = slMod(Math.round(Number(np2UI.start) || 0));
+  if (min < 5 || min > 180) return;
+  if (np2Conflict(np2UI.naps || [], np2UI.index, start, min)) return;
+  var list = (np2UI.naps || []).slice();
+  var isNew = np2UI.index == null;
+  var base = isNew ? null : list[np2UI.index];
+  if (isNew && list.length >= NP2_MAX) { toast('今天已記 ' + NP2_MAX + ' 筆午睡'); return; }
+  if (!isNew && !base) { np2Close(); return; }
+  var item = np2Clean({
+    id: base ? base.id : undefined, start: slHm(start), min: min,
+    pre: np2UI.pre, post: np2UI.post
+  });
+  if (isNew) list.push(item); else list[np2UI.index] = item;
+  var date = np2UI.date;
+  await np2Commit(date, list);
+  np2Close();
+  toast(isNew ? ('已記下午睡 ' + item.min + ' 分') : '已更新午睡');
+}
+async function np2DelCur() {
+  if (np2UI.index == null) return;
+  var date = np2UI.date, i = np2UI.index;
+  var list = (np2UI.naps || []).slice();
+  if (!list[i]) { np2Close(); return; }
+  list.splice(i, 1);
+  await np2Commit(date, list);
+  np2Close();
+  toast('已刪除這筆午睡');
+}
+function np2Keydown(e) {
+  if (!np2UI.open) return;
+  var sheet = document.querySelector('#napRoot .np2-sheet');
+  if (!sheet) return;
+  if (e.key === 'Tab') {
+    var nodes = sheet.querySelectorAll('button, select');
+    var list = [];
+    for (var i = 0; i < nodes.length; i++) {
+      var el = nodes[i];
+      if (el.disabled || el.hidden) continue;
+      if (el.closest('[hidden]')) continue;
+      if (el.offsetParent === null) continue;
+      list.push(el);
+    }
+    if (!list.length) return;
+    var first = list[0], last = list[list.length - 1];
+    var ae = document.activeElement;
+    if (!sheet.contains(ae)) { e.preventDefault(); try { first.focus(); } catch (x) {} return; }
+    if (e.shiftKey && ae === first) { e.preventDefault(); try { last.focus(); } catch (x) {} return; }
+    if (!e.shiftKey && ae === last) { e.preventDefault(); try { first.focus(); } catch (x) {} }
+    return;
+  }
+  if (e.key === 'ArrowLeft' || e.key === 'ArrowRight' || e.key === 'Home' || e.key === 'End') {
+    var cell = (e.target && e.target.closest) ? e.target.closest('.np2-en-c') : null;
+    if (!cell) return;
+    var rw = cell.closest('.np2-en-row');
+    if (!rw) return;
+    var kind = rw.id === 'napPreRow' ? 'pre' : 'post';
+    var cv = parseInt(cell.getAttribute('data-v'), 10) || 1;
+    var nv = cv;
+    if (e.key === 'ArrowLeft') nv = Math.max(1, cv - 1);
+    else if (e.key === 'ArrowRight') nv = Math.min(5, cv + 1);
+    else if (e.key === 'Home') nv = 1; else nv = 5;
+    e.preventDefault();
+    np2SetEnergy(kind, nv);
+  }
+}
+function np2Init() {
+  var row = $('#napRow');
+  if (row) row.addEventListener('click', np2RowClick);
+  var list = $('#napList');
+  if (list) list.addEventListener('click', np2ListClick);
+  var add = $('#napAdd');
+  if (add) add.addEventListener('click', function () {
+    if (add.disabled) { toast('今天已記 ' + NP2_MAX + ' 筆午睡'); return; }
+    np2Open({ date: sleepUI.date || state.recordDate || recordMaxDate(), index: null });
+  });
+  var root = $('#napRoot');
+  if (!root) return;
+  root.addEventListener('click', function (e) {
+    var t = e.target && e.target.closest ? e.target : null;
+    if (!t) return;
+    if (t.closest('.np2-scrim') || t.closest('#napClose')) { np2Close(); return; }
+    var c = t.closest('.np2-en-c');
+    if (c) {
+      var rw = c.closest('.np2-en-row');
+      if (rw) np2ToggleEnergy(rw.id === 'napPreRow' ? 'pre' : 'post', parseInt(c.getAttribute('data-v'), 10) || 0);
+    }
+  });
+  var mn = $('#napMinus'), pl = $('#napPlus'), sel = $('#napStartSel');
+  if (mn) mn.addEventListener('click', function () { np2UI.min = Math.max(5, np2UI.min - 5); np2RenderSheet(); });
+  if (pl) pl.addEventListener('click', function () { np2UI.min = Math.min(180, np2UI.min + 5); np2RenderSheet(); });
+  if (sel) sel.addEventListener('change', function () { np2UI.start = parseInt(this.value, 10) || 0; np2RenderSheet(); });
+  var preC = $('#napPreClear'), postC = $('#napPostClear');
+  if (preC) preC.addEventListener('click', function () { np2SetEnergy('pre', null); });
+  if (postC) postC.addEventListener('click', function () { np2SetEnergy('post', null); });
+  var sb = $('#napSaveBtn');
+  if (sb) sb.addEventListener('click', function () { Promise.resolve(np2Save()).catch(function (e) { console.warn('[np2] save', e); }); });
+  var dl = $('#napDel');
+  if (dl) dl.addEventListener('click', function () { Promise.resolve(np2DelCur()).catch(function (e) { console.warn('[np2] del', e); }); });
+  document.addEventListener('keydown', np2Keydown);
+}
+
+/* ---------- 復盤午睡洞察卡（#napIvCard，只週檢視） ---------- */
+function np2IvEmptyHtml(napDays) {
+  return '<div class="np2-iv-empty"><i data-lucide="circle-help"></i><span>再記 ' + (3 - napDays) +
+    ' 天午睡，就能看出午睡和精力、晚上睡眠的關係。</span></div>';
+}
+async function np2RenderIv() {
+  var host0 = document.getElementById('napIvCard');
+  if (!host0) return;
+  var endDs = todayStr();
+  var startDs = dateStr(addDays(parseDate(endDs), -29));
+  var logs = [];
+  try { logs = await ldb.dailyLogs.where('date').between(startDs, endDs, true, true).toArray(); } catch (e) { logs = []; }
+  var host = document.getElementById('napIvCard');
+  if (!host) return;
+
+  var head = '<div class="np2-iv-h"><span class="ic-circle c-butter"><i data-lucide="bed"></i></span>午睡' +
+    '<span class="r">近 30 天</span></div>';
+  var napDays = 0, sumMin = 0, maxDayMin = 0, diffs = [];
+  var aNight = 0, bNight = 0;          /* 有夜間資料的天數（比較句的樣本） */
+  var A = { off: [], durH: [], energy: [] }, B = { off: [], durH: [], energy: [] };
+  (logs || []).forEach(function (l) {
+    if (!l) return;
+    var naps = logNaps(l);
+    var dayMin = 0;
+    naps.forEach(function (n) {
+      dayMin += n.min;
+      if (n.pre != null && n.post != null) diffs.push(n.post - n.pre);
+    });
+    var off = null;
+    try { off = s2SleepOff(l.sleepStart); } catch (e) { off = null; }
+    var dm = null;
+    try { dm = slLogMin(l); } catch (e) { dm = null; }
+    var durH = (dm != null && dm >= 180 && dm <= 840) ? (dm / 60) : null;
+    var en = null;
+    try { en = s2AssocEnergy(l); } catch (e) { en = null; }
+    var box = dayMin > 0 ? A : B;
+    if (dayMin > 0) {
+      napDays++; sumMin += dayMin;
+      if (dayMin > maxDayMin) maxDayMin = dayMin;
+    }
+    if (off != null) box.off.push(off);
+    if (durH != null) box.durH.push(durH);
+    if (en != null) box.energy.push(en);
+    if (off != null || durH != null) { if (dayMin > 0) aNight++; else bNight++; }
+  });
+
+  if (napDays < 3) {
+    host.innerHTML = head + np2IvEmptyHtml(napDays);
+    host.hidden = false;
+    if (window.lucide) lucide.createIcons(host);
+    return;
+  }
+
+  var avgDur = Math.round(sumMin / napDays);
+  var nDiff = diffs.length;
+  var meanDiff = nDiff ? b3Mean(diffs) : null;
+  var vPost = nDiff >= 3 ? (Math.abs(np2R1(meanDiff)) < 0.05 ? '持平' : np2FmtDiff(meanDiff)) : '—';
+  var sPost = nDiff >= 3 ? ('樣本 ' + nDiff + ' 筆') : '樣本不足';
+
+  var grid = '<div class="np2-iv-grid">' +
+    '<div class="np2-iv-c"><div class="l">午睡天數</div><div class="v">' + napDays + '<small>天</small></div>' +
+      '<div class="s">平均每週 ' + np2R1(napDays / 30 * 7) + ' 天</div></div>' +
+    '<div class="np2-iv-c"><div class="l">平均時長</div><div class="v">' + avgDur + '<small>分</small></div>' +
+      '<div class="s">最長 ' + maxDayMin + ' 分</div></div>' +
+    '<div class="np2-iv-c"><div class="l">醒後精力</div><div class="v">' + vPost + '</div>' +
+      '<div class="s">' + sPost + '</div></div>' +
+    '</div>';
+
+  function grpOK(a, b) { return a >= 5 && b >= 5 && (a + b) >= 12; }
+  var offD = grpOK(A.off.length, B.off.length) ? (b3TrimMean(A.off) - b3TrimMean(B.off)) : null;
+  var durD = grpOK(A.durH.length, B.durH.length) ? (b3TrimMean(A.durH) - b3TrimMean(B.durH)) : null;
+  var energyD = grpOK(A.energy.length, B.energy.length) ? (b3TrimMean(A.energy) - b3TrimMean(B.energy)) : null;
+
+  var notes = [];
+  var offHit = (offD != null && Math.abs(offD) >= 15);
+  var durHit = (durD != null && Math.abs(durD) >= 0.2);
+  if (offHit || durHit) {
+    var bits = [];
+    if (offHit) bits.push('當晚入睡 <b>' + (offD > 0 ? '晚 ' : '早 ') + Math.round(Math.abs(offD)) + ' 分</b>');
+    if (durHit) bits.push('夜間睡眠 <b class="' + (durD > 0 ? 'up' : 'down') + '">' + (durD > 0 ? '多 ' : '少 ') +
+      Math.abs(np2R1(durD)).toFixed(1) + ' 小時</b>');
+    notes.push('有午睡的日子，' + bits.join('、') + '（午睡 ' + aNight + ' 天／沒午睡 ' + bNight + ' 天）');
+  }
+  /* 解釋句：B 搬移 > A 補償 > C 本來就累；A 與 C 互斥 */
+  var sB = null, sA = null, sC = null;
+  var pN = nDiff, pMean = nDiff ? b3Mean(diffs) : null;
+  if (pN >= 3 && pMean != null) {
+    var pm = np2FmtDiff(pMean);
+    if (pMean >= 0.8 && ((durD != null && durD <= -0.3) || (offD != null && offD >= 20))) {
+      if (durD != null && durD <= -0.3) {
+        sB = '醒後精力有補回來（' + pm + '），但午睡日晚上睡得較短——比較像把睡眠從晚上搬到中午。';
+      } else {
+        sB = '醒後精力有補回來（' + pm + '），但午睡日晚上較晚入睡——比較像把睡眠從晚上搬到中午。';
+      }
+    } else if (pMean < 0.5) {
+      sA = '午睡後精力沒有明顯回升（' + pm + '）——比較像那天本來就累，或睡太久還沒醒。';
     }
   }
-  const t = $('#napAddTxt');
-  if (t) t.textContent = has ? '編輯午睡' : '新增午睡';
+  if (energyD != null && energyD <= -0.8) {
+    sC = '午睡日的整體精力平均低 ' + np2R1(Math.abs(energyD)) + ' 分——比較像累的日子才會去睡。';
+  }
+  if (sB) { notes.push(sB); if (sC) notes.push(sC); }
+  else if (sA) notes.push(sA);
+  else if (sC) notes.push(sC);
+
+  host.innerHTML = head + grid + notes.map(function (t) { return '<div class="np2-iv-note">' + t + '</div>'; }).join('');
+  host.hidden = false;
+  if (window.lucide) lucide.createIcons(host);
 }
+
 
 async function slAvg7(ds) {
   try {
@@ -9210,8 +9934,7 @@ async function openSleepModal(ds) {
   if (sleepUI.bed != null && sleepUI.wake != null && slDuration() < SL_MIN_DUR) sleepUI.wake = slSnap(sleepUI.bed + SL_MIN_DUR);
   sleepUI.quality = log && log.sleepQuality ? Math.max(1, Math.min(5, log.sleepQuality)) : null;
   sleepUI.tags = new Set(log && Array.isArray(log.sleepTags) ? log.sleepTags : []);
-  sleepUI.napMin = log && log.napMin ? log.napMin : 0;
-  sleepUI.napStart = log && log.napStart ? slHm2min(log.napStart) : 840;
+  sleepUI.naps = logNaps(log);
   sleepUI.dragging = null;
   sleepUI.open = true;
 
@@ -9225,7 +9948,7 @@ async function openSleepModal(ds) {
 
   slRenderQuality();
   slRenderTags();
-  slRenderNap();
+  np2RenderList();
   await slRenderAutoHint(log);
 
   sleepUI.prevOverflow = document.body.style.overflow || '';
@@ -9252,7 +9975,6 @@ function closeSleepModal() {
   sleepUI.open = false;
   slEndDrag();
   $('#sleepRoot').classList.remove('show');
-  slCloseNap();
   document.body.style.overflow = sleepUI.prevOverflow || '';
 }
 
@@ -9278,18 +10000,17 @@ async function saveSleepModal() {
     sleepHours: Math.round(dur / 60 * 100) / 100,
     sleepQuality: sleepUI.quality || null,
     sleepTags: Array.from(sleepUI.tags),
-    napMin: sleepUI.napMin || 0,
-    napStart: sleepUI.napMin ? slHm(sleepUI.napStart) : null,
-    napEnd: sleepUI.napMin ? slHm(sleepUI.napStart + sleepUI.napMin) : null,
+    naps: np2Sort(Array.isArray(sleepUI.naps) ? sleepUI.naps : logNaps(prev)),
     updatedAt: Date.now()
   });
+  np2ApplyLegacy(rec);
   await ldb.dailyLogs.put(rec);
   CloudSync.notifyLocalChange('dailyLogs', ds);
   if (state.recordDate === ds) {
     state.sleep = {
       start: rec.sleepStart, end: rec.sleepEnd, hours: rec.sleepHours, min: rec.sleepMin,
       quality: rec.sleepQuality, tags: rec.sleepTags,
-      napMin: rec.napMin, napStart: rec.napStart, napEnd: rec.napEnd
+      naps: rec.naps, napMin: rec.napMin, napStart: rec.napStart, napEnd: rec.napEnd
     };
     await renderSleepSummary();
   }
@@ -9322,6 +10043,7 @@ async function renderSleepSummary() {
     main.classList.add('empty');
     sub.textContent = '點一下記錄';
   }
+  np2RenderRow(ds, log);
 }
 
 function slBuildTicks() {
@@ -9397,25 +10119,11 @@ function initSleepUI() {
     slRenderTags();
   });
 
-  $('#napAdd').addEventListener('click', slOpenNap);
-  $('#napMinus').addEventListener('click', function () { napUI.min = Math.max(5, napUI.min - 5); slRenderNapSheet(); });
-  $('#napPlus').addEventListener('click', function () { napUI.min = Math.min(180, napUI.min + 5); slRenderNapSheet(); });
-  $('#napStartSel').addEventListener('change', function () { napUI.start = parseInt(this.value, 10) || 0; slRenderNapSheet(); });
-  $('#napSaveBtn').addEventListener('click', function () {
-    sleepUI.napMin = napUI.min; sleepUI.napStart = napUI.start;
-    slRenderNap(); slCloseNap();
-  });
-  $('#napBackdrop').addEventListener('click', slCloseNap);
-  $('#napChip').addEventListener('click', function (e) {
-    if (e.target.closest('#napRemove')) {
-      sleepUI.napMin = 0; slRenderNap(); return;
-    }
-    slOpenNap();
-  });
+  np2Init();
 
   document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && np2UI.open) { np2Close(); return; }
     if (e.key === 'Escape' && sleepUI.open) { closeSleepModal(); return; }
-    if (e.key === 'Escape' && $('#napSheet').classList.contains('show')) slCloseNap();
   });
 }
 
@@ -10591,14 +11299,12 @@ async function saveLog() {
   const dayRecs = await ldb.records.where('ts').between(dayStart, dayStart + 86399999, true, true).toArray();
   const energyMode = dayRecs.length ? dayRecs[dayRecs.length - 1].energyMode : null;
   const now = Date.now();
-  await ldb.dailyLogs.put({
+  const _rec = {
     date: ds, note, sleepStart, sleepEnd, sleepHours,
     sleepMin: sl.min != null ? sl.min : (prevLog ? prevLog.sleepMin : undefined),
     sleepQuality: sl.quality != null ? sl.quality : (prevLog ? prevLog.sleepQuality : undefined),
     sleepTags: (sl.tags && sl.tags.length) ? sl.tags : (prevLog ? prevLog.sleepTags : undefined),
-    napMin: sl.napMin != null ? sl.napMin : (prevLog ? prevLog.napMin : undefined),
-    napStart: sl.napStart != null ? sl.napStart : (prevLog ? prevLog.napStart : undefined),
-    napEnd: sl.napEnd != null ? sl.napEnd : (prevLog ? prevLog.napEnd : undefined),
+    naps: logNaps(prevLog),          /* 午睡只能由抽屜改；這裡只補寫派生舊欄位（見下方 np2ApplyLegacy） */
     pressure, exercise, energyMode,
     /* 只有「今天」才把目前能量環寫進當日；補記保留原值 */
     energy: isToday ? state.energy : (prevLog ? prevLog.energy : undefined),
@@ -10610,7 +11316,9 @@ async function saveLog() {
     detailMoods, vitals, focus: state.focus || 4,
     pressure: vitals.stress >= 7 ? '高' : (vitals.stress >= 4 ? '中' : '低'),
     cloudId: prevLog ? prevLog.cloudId : undefined,
-  });
+  };
+  np2ApplyLegacy(_rec);
+  await ldb.dailyLogs.put(_rec);
   const allTags = stateTags.concat(activityTags);
   for (const name of allTags) {
     const type = stateTags.includes(name) && activityTags.includes(name)
@@ -11029,6 +11737,7 @@ async function renderReview() {
       '<button id="slpNextBtn" onclick="s2SleepShift(1)" title="下個月">›</button></div></div>' +
       '<div class="slp-wrap"><canvas id="slpChart"></canvas><div class="slp-empty" id="slpEmpty" style="display:none"></div></div>' +
       '<div class="slp-cmp" id="slpCmp"></div></div>' +
+    '<div class="np2-iv" id="napIvCard" hidden></div>' +
     '<div class="rv-card" id="whyReport"><div class="rv-h"><span class="ic-circle c-mauve-l"><i data-lucide="compass"></i></span><b>為了什麼</b>' +
       '<span class="rv-right">這週</span></div><div id="whyReportBody"></div></div>' +
     '';
@@ -11036,6 +11745,7 @@ async function renderReview() {
   Promise.resolve(s2RenderWheel(span, pr, seq)).catch(function (e) { console.warn('[s2] wheel', e); });
   Promise.resolve(s2RenderMoodMap(logs, monday, sunday)).catch(function (e) { console.warn('[s2] moodmap', e); });
   try { s2RenderWhyReport(records); } catch (e) { console.warn('[s2] whyReport', e); }
+  Promise.resolve(np2RenderIv()).catch(function (e) { console.warn('[np2] iv', e); });
   Promise.resolve(s2RenderReviewExtras(logs, records, days, monday)).catch(function (e) { console.warn('[s2] review extras', e); });
 }
 
@@ -14690,9 +15400,21 @@ async function exportCSV() {
   const records = await ldb.records.toArray();
   const lines = [];
   lines.push('【每日記錄】');
-  lines.push('日期,一句話記錄,睡眠(小時),工作壓力,運動,排便次數,排便質地,喝水量(杯),能量流向,狀態標籤,活動標籤,詳細情緒,專注(1-5),心情,飲品明細,經期');
+  lines.push('日期,一句話記錄,睡眠(小時),午睡(分),午睡明細,工作壓力,運動,排便次數,排便質地,喝水量(杯),能量流向,狀態標籤,活動標籤,詳細情緒,專注(1-5),心情,飲品明細,經期');
+  /* 午睡兩欄：總分鐘 + 明細（無午睡＝兩格空字串，不出現 0） */
+  const napCols = function (l) {
+    const naps = logNaps(l);
+    if (!naps.length) return ['', ''];
+    const tot = naps.reduce(function (a, n) { return a + n.min; }, 0);
+    const detail = naps.map(function (n) {
+      return n.start + ' ' + n.min + '分' + ((n.pre != null || n.post != null)
+        ? ' 精力' + (n.pre == null ? '—' : n.pre) + '→' + (n.post == null ? '—' : n.post) : '');
+    }).join('; ');
+    return [tot, csvCell(detail)];
+  };
   logs.sort((a, b) => a.date.localeCompare(b.date)).forEach(l => {
-    lines.push([l.date, csvCell(l.note || ''), l.sleepHours != null ? l.sleepHours : '', l.pressure || '',
+    const napC = napCols(l);
+    lines.push([l.date, csvCell(l.note || ''), l.sleepHours != null ? l.sleepHours : '', napC[0], napC[1], l.pressure || '',
       (function () { const w = logWorkout(l); if (!w) return l.exercise ? '有' : '無';
         const t = WORKOUT_TYPES[w.type] || WORKOUT_TYPES.other; return t.name + (w.min ? ' ' + w.min + '分' : ''); })(),
       l.bowelCount != null ? l.bowelCount : '', (l.bowelType && BOWEL_TX[l.bowelType] ? BOWEL_TX[l.bowelType].name : ''), l.waterCups != null ? l.waterCups : '', l.energyMode || '',
@@ -14782,6 +15504,8 @@ const HealthSync = (function () {
       const ds = String(day.date);
       let row = await ldb.dailyLogs.get(ds);
       row = row ? Object.assign({}, row) : { date: ds };
+      /* 這段只可補空白欄位；禁止寫 row.napMin / row.naps / delete row.naps，
+         否則會清掉手記午睡（小米手錶睡眠不含午睡，本輪不從 mifit 匯入午睡）。 */
       let dirty = false;
 
       if (day.sleep) {
@@ -16092,7 +16816,7 @@ function closeTopLayer() {
   if (c2Drag) { c2CancelDrag(); return true; }
   if (__layerOn('tarotRoot') && typeof window.tarotClose === 'function') { window.tarotClose(); return true; }
   if (__layerOn('focusOverlay')) { s2CloseFocus(); return true; }
-  if (__layerOn('napSheet')) { slCloseNap(); return true; }
+  if (__layerOn('napRoot')) { np2Close(); return true; }
   if (__layerOn('sleepRoot')) { closeSleepModal(); return true; }
   if (__layerOn('modalRoot')) {
     if (document.getElementById('pcTuneText') && typeof s2TuneBack === 'function' && pcResult) { s2TuneBack(); return true; }
@@ -19888,6 +20612,7 @@ function b3Route(raw) {
   else if (/小實驗|實驗|第幾天|打卡|挑戰/.test(q)) { intent = 'exp'; type = 'local'; }
   else if (/剩幾張|還有幾張|有幾張卡|卡庫|幾張卡|剩多少卡/.test(q)) { intent = 'cards'; type = 'local'; }
   else if (/待辦|要做什麼|還沒做|沒做|未完成|排了什麼|時間線|清單|剩什麼|逾期|截止/.test(q)) { intent = 'todo'; type = 'local'; }
+  else if (/午睡|午覺|睡午覺|小睡|打盹|補眠/.test(q)) { intent = 'nap'; type = 'local'; }
   else if (/睡眠|睡得|睡多久|幾點睡|入睡|熬夜|失眠|睡不好|睡得好/.test(q)) { intent = 'sleep'; type = 'local'; }
   else if (/喝水|喝多少|幾杯|水喝|飲料|咖啡|手搖|奶茶/.test(q)) { intent = 'water'; type = 'local'; }
   else if (/運動|跑步|健身|瑜伽|重訓|走路|單車|游泳|活動量/.test(q)) { intent = 'exercise'; type = 'local'; }
@@ -19946,7 +20671,8 @@ function b3DayRow(log, doneCount) {
   if (!log) {
     return { sleepStartMin: null, sleepDurMin: null, sleepQuality: null, waterCups: null, waterGoal: null,
       caffeine: null, coffee: null, workout: null, exerciseMin: null, stress: null, energy: null, focus: null,
-      moodPos: null, bowel: null, journal: null, doneCount: doneCount == null ? null : doneCount };
+      moodPos: null, bowel: null, journal: null, napMin: null, hasNap: null,
+      doneCount: doneCount == null ? null : doneCount };
   }
   var sm = null;
   try { if (typeof slLogMin === 'function') sm = slLogMin(log); } catch (e) {}
@@ -19963,6 +20689,8 @@ function b3DayRow(log, doneCount) {
   if (log.bowelLogged === true || Number(log.bowelCount) > 0) bowel = true;
   else if (log.bowelLogged === false || log.bowelCount === 0) bowel = false;
   var q = b3NumOrNull(log.sleepQuality);
+  var nm = 0;
+  try { nm = np2DayMin(log); } catch (e) { nm = 0; }
   return {
     sleepStartMin: b3SleepOff(log),
     sleepDurMin: sm != null ? Math.round(sm) : null,
@@ -19979,6 +20707,8 @@ function b3DayRow(log, doneCount) {
     moodPos: mood,
     bowel: bowel,
     journal: !!(log.note && String(log.note).trim()),
+    napMin: nm,
+    hasNap: nm > 0,
     doneCount: doneCount == null ? null : doneCount
   };
 }
@@ -20009,7 +20739,7 @@ function b3MiniHtml(m) {
     return '<span class="b3-bar' + (i === vals.length - 1 ? ' hi' : '') + '" style="--h:' + pct + '%"></span>';
   }).join('');
   var xs = (m.xs || []).map(function (c, i) { return '<span' + (i === vals.length - 1 ? ' class="t"' : '') + '>' + esc(c) + '</span>'; }).join('');
-  return '<div class="b3-mini"><div class="b3-mini-h"><span>' + esc(m.title || '') + '</span><span>' + esc(m.right || '') + '</span></div>' +
+  return '<div class="b3-mini' + (m.cls ? ' ' + esc(m.cls) : '') + '"><div class="b3-mini-h"><span>' + esc(m.title || '') + '</span><span>' + esc(m.right || '') + '</span></div>' +
     '<div class="b3-bars" role="img" aria-label="' + esc(m.aria || m.title || '') + '">' + bars + '</div>' +
     '<div class="b3-bars-x">' + xs + '</div></div>';
 }
@@ -20033,8 +20763,10 @@ function b3LocalHtml(m, key) {
     else acts += '<button class="b3-btn" type="button" data-b3act="' + esc(m.primary.act || 'local-exp') + '">' + esc(m.primary.label) + '</button>';
   }
   if (m.ai) {
-    if (s2Connected) acts += '<button class="b3-btn ai" type="button" data-b3act="local-ai" data-key="' + esc(key) + '"><i data-lucide="sparkles"></i>讓 AI 幫我想改善</button>';
-    else acts += '<button class="b3-btn ghost" type="button" data-b3act="local-ai" data-key="' + esc(key) + '"><i data-lucide="sparkles"></i>接上 AI 幫我想改善</button>';
+    var aiOn = m.aiLabel || '讓 AI 幫我想改善';
+    var aiOff = m.aiGhostLabel || '接上 AI 幫我想改善';
+    if (s2Connected) acts += '<button class="b3-btn ai" type="button" data-b3act="local-ai" data-key="' + esc(key) + '"><i data-lucide="sparkles"></i>' + esc(aiOn) + '</button>';
+    else acts += '<button class="b3-btn ghost" type="button" data-b3act="local-ai" data-key="' + esc(key) + '"><i data-lucide="sparkles"></i>' + esc(aiOff) + '</button>';
   }
   if (acts) h += '<div class="b3-acts">' + acts + '</div>';
   return h + '</section>';
@@ -20113,6 +20845,76 @@ async function b3LocalModel(intent) {
       mini: { title: '近 7 日喝水（杯）', right: avgCups != null ? ('平均 ' + b3Round1(avgCups) + ' 杯') : '', bars: barsW, xs: xsW, max: 6,
         aria: '近 7 日喝水' + (avgCups != null ? '，平均 ' + b3Round1(avgCups) + ' 杯' : '') },
       primary: { tab: 'review', label: '看完整復盤' } };
+  }
+
+  if (intent === 'nap') {
+    /* 28 天只用來判斷門檻（有沒有午睡）；近 7 日 / 上週 7 日仍取自 d(14 天) 的 rows */
+    var d28 = null;
+    try { d28 = await b3Load(28); } catch (e) { d28 = null; }
+    var napAny = false;
+    ((d28 && d28.logs) || []).forEach(function (l) { try { if (np2DayMin(l) > 0) napAny = true; } catch (e) {} });
+    if (!napAny) {
+      return { intent: 'nap', hint: true, title: '午睡資料還不夠',
+        obs: '先記一筆午睡，我就能算出時長和精力的關係。',
+        primary: { act: 'nap-add', label: '記一筆午睡' },
+        ai: true, aiLabel: '讓 AI 幫我看午睡', aiGhostLabel: '接上 AI 幫我看午睡' };
+    }
+    var n7 = [], p7 = [];
+    cD.forEach(function (dt) { var r = byDate[dt]; if (r && r.napMin > 0) n7.push(r); });
+    pD.forEach(function (dt) { var r = byDate[dt]; if (r && r.napMin > 0) p7.push(r); });
+    var durChain = n7.map(function (r) { return r.napMin; });
+    var avgDur = durChain.length ? Math.round(b3Mean(durChain)) : null;
+    var maxDur = durChain.length ? Math.max.apply(null, durChain) : null;
+    /* 醒後精力：只看 7 天窗口，pre + post 都有才算（資料在 log，不在 row） */
+    var diffs = [];
+    cD.forEach(function (dt) {
+      var lr = d.byDate[dt];
+      if (!lr) return;
+      logNaps(lr).forEach(function (n) { if (n.pre != null && n.post != null) diffs.push(n.post - n.pre); });
+    });
+    var cellsN = [
+      { l: '近 7 天', vHtml: n7.length + '<small>天</small>',
+        dlt: (n7.length === p7.length ? '持平' : '上週 ' + p7.length + ' 天') },
+      { l: '平均時長', vHtml: avgDur != null ? (avgDur + '<small>分</small>') : '—',
+        dlt: maxDur != null ? ('最長 ' + maxDur + ' 分') : '' },
+      { l: '醒後精力', vHtml: diffs.length >= 3 ? np2FmtDiff(b3Mean(diffs)) : '—',
+        dlt: diffs.length >= 3 ? ('樣本 ' + diffs.length + ' 筆') : '樣本不足' }
+    ];
+    var enN = [], enO = [], offN = [], offO = [];
+    cD.forEach(function (dt) {
+      var r = byDate[dt];
+      if (!r || r.napMin == null) return;
+      if (r.napMin > 0) {
+        if (r.energy != null) enN.push(r.energy);
+        if (r.sleepStartMin != null) offN.push(r.sleepStartMin);
+      } else {
+        if (r.energy != null) enO.push(r.energy);
+        if (r.sleepStartMin != null) offO.push(r.sleepStartMin);
+      }
+    });
+    var dEnergy = (enN.length >= 2 && enO.length >= 2) ? (b3Mean(enN) - b3Mean(enO)) : null;
+    var dOff = (offN.length >= 2 && offO.length >= 2) ? (b3Mean(offN) - b3Mean(offO)) : null;
+    var obsN = '';
+    if (n7.length >= 2 && (7 - n7.length) >= 2 && dEnergy != null && Math.abs(dEnergy) >= 0.5) {
+      obsN = '有午睡的日子，當天精力平均' + (dEnergy < 0 ? '低 ' : '高 ') +
+        '<span class="b3-hl">' + np2R1(Math.abs(dEnergy)) + '</span> 分。';
+    } else if (n7.length >= 2 && (7 - n7.length) >= 2 && dOff != null && Math.abs(dOff) >= 15) {
+      obsN = '有午睡的日子，當晚平均' + (dOff > 0 ? '晚 ' : '早 ') +
+        '<span class="b3-hl">' + Math.round(Math.abs(dOff)) + '</span> 分入睡。';
+    } else if (diffs.length >= 3) {
+      obsN = '午睡後精力平均 <span class="b3-hl">' + np2FmtDiff(b3Mean(diffs)) + '</span> 分。';
+    } else if (n7.length === 0) {
+      obsN = '最近 7 天沒有午睡紀錄。';
+    } else {
+      obsN = '多記幾次午睡，就能看出時長和精力的關係。';
+    }
+    return { intent: 'nap', title: '午睡', grid: cellsN, obs: obsN,
+      mini: { cls: 'np2-mini', title: '每天午睡分鐘數', right: '近 7 天',
+        bars: cD.map(function (dt) { var r = byDate[dt]; return (r && r.napMin > 0) ? r.napMin : null; }),
+        xs: cD.map(function (dt) { return B3_WD[parseDate(dt).getDay()]; }),
+        max: 0, aria: '近 7 日午睡分鐘數' },
+      primary: { act: 'nap-add', label: '記一筆午睡' },
+      ai: true, aiLabel: '讓 AI 幫我看午睡', aiGhostLabel: '接上 AI 幫我看午睡' };
   }
 
   if (intent === 'sleep') {
@@ -20378,7 +21180,17 @@ function b3RuleList() {
       flag: function (r) { return r.workout; }, val: function (r) { return r.nextEnergy; },
       sayUp: function (x) { return '有運動的日子，隔天能量高 ' + hl(x) + ' 分'; },
       sayDn: function (x) { return '有運動的日子，隔天能量低 ' + hl(x) + ' 分'; },
-      basis: function (nA) { return '最近 28 天 · ' + nA + ' 天有運動 · 本機統計'; } }
+      basis: function (nA) { return '最近 28 天 · ' + nA + ' 天有運動 · 本機統計'; } },
+    { id: 'nap-night', grp: 'nap', minA: 5, minB: 5, minTotal: 12, T: 20, fmt: 'min', good: 'down', expTpl: 'nap-20',
+      flag: function (r) { return r.hasNap; }, val: function (r) { return r.sleepStartMin; },
+      sayUp: function (x) { return '有午睡的日子，當晚平均晚 ' + hl(x) + ' 分入睡'; },
+      sayDn: function (x) { return '有午睡的日子，當晚平均早 ' + hl(x) + ' 分入睡'; },
+      basis: function (nA) { return '最近 28 天 · ' + nA + ' 天有午睡 · 本機統計'; } },
+    { id: 'nap-energy', grp: 'nap', minA: 5, minB: 5, T: 0.8, fmt: 'one', good: 'up', expTpl: 'nap-20',
+      flag: function (r) { return r.hasNap; }, val: function (r) { return r.energy; },
+      sayUp: function (x) { return '有午睡的日子，當天精力高 ' + hl(x) + ' 分'; },
+      sayDn: function (x) { return '有午睡的日子，當天精力低 ' + hl(x) + ' 分'; },
+      basis: function (nA) { return '最近 28 天 · ' + nA + ' 天有午睡 · 本機統計'; } }
   ];
 }
 function b3EvalRows(rows) {
@@ -20565,7 +21377,9 @@ function b3ExpTemplates() {
     { tplId: 'write-first', title: '睡前寫下明天第一件事', action: '睡前寫下明天要做的第一件事', metric: 'doneCountNext', metricLabel: '隔天完成', direction: 'higher', effMin: 1.2, unit: 'count', gain: '多完成', loss: '少完成' },
     { tplId: 'breathe-478', title: '睡前 4-7-8 呼吸 4 輪', action: '躺床後做 4 輪呼吸', metric: 'stress', metricLabel: '壓力', direction: 'lower', effMin: 0.8, unit: 'pt', gain: '壓力低', loss: '壓力高' },
     { tplId: 'journal-line', title: '睡前寫一句話', action: '睡前記一句今天', metric: 'moodPos', metricLabel: '心情', direction: 'higher', effMin: 12, unit: 'mood', gain: '心情好', loss: '心情低' },
-    { tplId: 'morning-water', title: '起床先喝一杯水', action: '起床後先喝水 1 杯', metric: 'bowelRate', metricLabel: '隔天排便', direction: 'higher', effMin: 20, unit: 'pct', gain: '排便日多', loss: '排便日少' }
+    { tplId: 'morning-water', title: '起床先喝一杯水', action: '起床後先喝水 1 杯', metric: 'bowelRate', metricLabel: '隔天排便', direction: 'higher', effMin: 20, unit: 'pct', gain: '排便日多', loss: '排便日少' },
+    { tplId: 'nap-20', title: '午睡不超過 20 分鐘', action: '午睡設定 20 分鐘鬧鐘', metric: 'sleepStartMin',
+      metricLabel: '入睡時間', direction: 'earlier', effMin: 15, unit: 'min', gain: '早睡', loss: '晚睡' }
   ];
 }
 function b3ExpTplById(id) {
@@ -20578,7 +21392,8 @@ function b3ExpTplForFinding(c) {
     'caffeine-sleep': 'caffeine-cut', 'caffeine-quality': 'caffeine-cut', 'coffee-sleep': 'screen-off',
     'workout-stress': 'walk-10', 'water-mood': 'water-4', 'water-energy': 'water-4', 'water-bowel': 'morning-water',
     'late-sleep-nextday': 'write-first', 'late-sleep-energy': 'screen-off', 'journal-mood': 'journal-line',
-    'sleep7-focus': 'write-first', 'sport-nextday-energy': 'walk-10'
+    'sleep7-focus': 'write-first', 'sport-nextday-energy': 'walk-10',
+    'nap-night': 'nap-20', 'nap-energy': 'nap-20'
   };
   /* 只有方向符合「變好」的候選（tplId 有值）才配模板；tplId === null 代表方向不符 → 走通用 custom 模板 */
   var fid = '';
@@ -20592,6 +21407,7 @@ function b3ExpTplForFinding(c) {
   if (grp === 'workout') return Object.assign({}, b3ExpTplById('walk-10'), { tplId: 'custom-exp', title: '每天動 10 分鐘' });
   if (grp === 'caffeine' || grp === 'coffee') return Object.assign({}, b3ExpTplById('caffeine-cut'), { tplId: 'custom-exp' });
   if (grp === 'journal') return Object.assign({}, b3ExpTplById('journal-line'), { tplId: 'custom-exp' });
+  if (grp === 'nap') return Object.assign({}, b3ExpTplById('nap-20'), { tplId: 'custom-exp' });
   return Object.assign({}, base, { tplId: 'custom-exp', title: '每天 23:20 收起手機' });
 }
 function b3ExpValOf(metric, date, byDate) {
@@ -21636,7 +22452,7 @@ async function b3DoLocal(r, q) {
   }
   var cnt = 0;
   try { cnt = await ldb.dailyLogs.count(); } catch (e) { cnt = 0; }
-  if (cnt < 3 && r.intent !== 'exp') {
+  if (cnt < 3 && r.intent !== 'exp' && r.intent !== 'nap') {
     model = { intent: r.intent, hint: true, ai: false, title: '先記 3 天，我就能幫你算',
       obs: '今天先記睡眠跟喝水就好，<span class="b3-hl">30 秒</span>。',
       primary: { tab: 'record', label: '去記錄' } };
@@ -21756,6 +22572,7 @@ function b3OnClick(e) {
   if (!scope) return;
   var key = t.getAttribute('data-key') || '';
   var idx = parseInt(t.getAttribute('data-i') || '0', 10);
+  if (act === 'nap-add') { Promise.resolve(np2Open({ date: todayStr(), index: null })).catch(function (e) { console.warn('[np2] open', e); }); return; }
   if (act === 'chip') { b3Chip(t.getAttribute('data-q') || ''); return; }
   if (act === 'local-go') { switchTab(t.getAttribute('data-tab') || 'today'); return; }
   if (act === 'local-ai') { b3ImproveFrom(key); return; }
