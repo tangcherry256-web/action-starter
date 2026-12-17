@@ -129,7 +129,7 @@ body { font-family:'Nunito',system-ui,sans-serif; background:var(--bg); color:va
 .draw3 .split svg { width:13px; height:13px; }
 
 /* ---------- 快速記錄三格：標籤在上、數字是主角，無圖標 ---------- */
-.quick { display:grid; grid-template-columns:repeat(3,1fr); background:var(--card); border-radius:16px; box-shadow:var(--sh); padding:2px 0; }
+.quick { display:grid; grid-template-columns:repeat(4,1fr); background:var(--card); border-radius:16px; box-shadow:var(--sh); padding:2px 0; }
 .q { position:relative; border:none; background:none; font-family:inherit; padding:13px 4px 12px;
   display:flex; flex-direction:column; align-items:center; gap:4px; cursor:pointer; -webkit-tap-highlight-color:transparent; }
 .q + .q::before { content:''; position:absolute; left:0; top:16px; bottom:16px; width:1px; background:var(--bd); }
@@ -2533,6 +2533,72 @@ body.c2-dragmode .tabbar{pointer-events:none}
 .np2-iv-empty{display:flex;align-items:flex-start;gap:7px;margin-top:10px;font-size:11px;font-weight:700;
   color:var(--muted);line-height:1.6}
 .np2-iv-empty svg{width:14px;height:14px;margin-top:2px;color:var(--primary-text);flex:0 0 auto}
+/* 11) 復盤：午睡併入「睡眠作息」卡（#napIvCard 由獨立卡 → 卡內次區塊） */
+.rv-card .np2-iv{background:transparent;border:none;border-radius:0;padding:0;
+  margin-top:20px;padding-top:16px;border-top:1px dashed var(--bd)}
+.rv-card .np2-iv-h{font-size:11.5px}
+.rv-card .np2-iv-h .ic-circle{width:20px;height:20px}
+.rv-card .np2-iv-h .ic-circle svg{width:12px;height:12px}
+.rv-card .np2-iv-grid{margin-top:12px}
+.rv-card .np2-iv-note{margin-top:14px;padding-top:12px;line-height:1.75}
+.rv-card .np2-iv-empty{margin-top:8px;line-height:1.75}
+
+/* 復盤午睡圖表：醒後精力刻度 + 有／沒午睡啞鈴對比 */
+.npc-sum{display:flex;flex-wrap:wrap;align-items:baseline;gap:5px 10px;margin-top:12px;font-size:10.5px;
+  font-weight:700;color:var(--muted);line-height:1.5}
+.npc-sum b{font-size:12px;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums}
+.npc-sum i{width:3px;height:3px;border-radius:50%;background:var(--bd);align-self:center}
+.npc-charts{display:flex;flex-direction:column;gap:12px;margin-top:12px}
+.npc-panel{background:var(--bg);border-radius:14px;padding:13px 14px 14px;min-width:0}
+.npc-pt{display:flex;align-items:center;gap:8px;min-width:0}
+.npc-lab{font-size:10.5px;font-weight:800;color:var(--ink);line-height:1.2;white-space:nowrap}
+.npc-sub{font-size:9.5px;font-weight:700;color:var(--muted);line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.npc-delta{margin-left:auto;font-size:12px;font-weight:800;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.npc-delta.up{color:var(--green)}
+.npc-delta.down{color:var(--primary-dark)}
+.npc-scale{position:relative;height:50px;margin:12px 8px 0}
+.npc-scale-line{position:absolute;left:0;right:0;top:14px;height:4px;border-radius:99px;background:var(--track)}
+.npc-en-link{position:absolute;top:14px;height:4px;border-radius:99px;background:var(--c-sky-ink);opacity:.5}
+.npc-en-dot{position:absolute;top:16px;width:13px;height:13px;margin:-6.5px 0 0 -6.5px;border-radius:50%}
+.npc-en-dot.pre{background:var(--card);box-shadow:inset 0 0 0 2px var(--np2-e1),0 0 0 2px var(--bg)}
+.npc-en-dot.post{background:var(--c-sky-ink);box-shadow:0 0 0 2px var(--bg)}
+.npc-tick{position:absolute;top:16px;width:1px;height:0}
+.npc-tick em{position:absolute;left:0;top:15px;transform:translateX(-50%);font-style:normal;font-size:9px;
+  font-weight:800;color:var(--muted);font-variant-numeric:tabular-nums;line-height:1}
+.npc-enleg{display:flex;align-items:center;gap:14px;margin-top:10px;font-size:9.5px;font-weight:700;color:var(--muted)}
+.npc-enleg span{display:inline-flex;align-items:center;gap:4px}
+.npc-enleg i{width:7px;height:7px;border-radius:50%;flex:0 0 auto}
+.npc-enleg i.pre{background:var(--card);box-shadow:inset 0 0 0 1.5px var(--np2-e1)}
+.npc-enleg i.post{background:var(--c-sky-ink)}
+.npc-enleg b{font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums}
+.npc-lg{display:inline-flex;align-items:center;gap:3px;font-size:9px;font-weight:800;color:var(--muted);white-space:nowrap}
+.npc-lg.a{margin-left:auto}
+.npc-lg i{width:6px;height:6px;border-radius:50%;flex:0 0 auto}
+.npc-lg i.a{background:var(--c-sky-ink)}
+.npc-lg i.b{background:var(--np2-e1)}
+.npc-row{display:grid;grid-template-columns:58px minmax(0,1fr) 66px;align-items:center;gap:10px;margin-top:14px}
+.npc-rk{min-width:0;display:flex;flex-direction:column;gap:1px}
+.npc-rk b{font-size:10px;font-weight:800;color:var(--ink);line-height:1.2;white-space:nowrap}
+.npc-rk em{font-style:normal;font-size:9px;font-weight:800;color:var(--muted);line-height:1.2;white-space:nowrap;font-variant-numeric:tabular-nums}
+.npc-rk em.up{color:var(--green)}
+.npc-rk em.down{color:var(--primary-dark)}
+.npc-track{position:relative;height:20px;min-width:0;background:linear-gradient(var(--bd),var(--bd)) center/100% 1.5px no-repeat}
+.npc-link{position:absolute;top:50%;height:4px;margin-top:-2px;border-radius:99px;background:var(--bd)}
+.npc-dot{position:absolute;top:50%;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;box-shadow:0 0 0 2px var(--bg)}
+.npc-dot.a{background:var(--c-sky-ink)}
+.npc-dot.b{background:var(--np2-e1)}
+.npc-rv{display:flex;flex-direction:column;align-items:flex-end;gap:1px;font-variant-numeric:tabular-nums;line-height:1.25}
+.npc-rv span{font-size:9px;font-weight:800;white-space:nowrap}
+.npc-rv .a{color:var(--c-sky-ink)}
+.npc-rv .b{color:var(--muted)}
+.npc-off-t{margin-top:10px;font-size:10px;font-weight:700;color:var(--muted);line-height:1.7}
+.npc-off-t b{font-weight:800;color:var(--ink)}
+@media (max-width:340px){
+  .npc-row{grid-template-columns:52px minmax(0,1fr) 60px;gap:8px}
+  .npc-rv span{font-size:8.5px}
+  .npc-panel{padding:12px 12px 13px}
+  .rv-card .np2-iv-note{line-height:1.7}
+}
 
 /* 6. 管家意圖卡：只換柱色（骨架用 b3） */
 .b3-mini.np2-mini .b3-bar{background:var(--np2-bar)}
@@ -4154,6 +4220,301 @@ html[data-theme="dark"]{
   #page-butler .ai-pg{gap:8px;padding-top:10px;padding-bottom:12px}
   #page-butler .b3-saved-wrap{padding:0}
 }
+
+/* ==================================================================
+   P-SNK：甜點零食覺察（Phase 1 視覺規範；全部 snk- 前綴）
+   ================================================================== */
+
+/* 1) token —— 淺 */
+:root{
+  --snk-today:#F7F5FC; --snk-base:#EFECF6; --snk-dash:#D8D5E8;
+  --snk-dot-off:#E2DEEE; --snk-dot-on:#5F63BE;
+  --snk-hold-ink:#8A6A1E; --snk-hold-star:#EFB045; --snk-hold-bg:#FBF1D8;
+  --snk-legend:#6F6880; --snk-axes:#8F89A0;
+  --snk-r-stress:#CDC1EC; --snk-r-tired:#F0C778; --snk-r-crave:#ABCEB6;
+  --snk-r-bored:#A9C5E6;  --snk-r-happy:#E7A6BC; --snk-r-other:#C6C0D6;
+}
+
+/* 2) 圖標：咬痕由 data-bite 控制（mask 內不補間，故不加 transition） */
+.snk-ic{display:block;overflow:visible}
+.snk-ic .b1,.snk-ic .b2,.snk-ic .b3,.snk-ic .b4{opacity:0}
+.snk-ic[data-bite="1"] .b1,
+.snk-ic[data-bite="2"] .b1,.snk-ic[data-bite="2"] .b2,
+.snk-ic[data-bite="3"] .b1,.snk-ic[data-bite="3"] .b2,.snk-ic[data-bite="3"] .b3,
+.snk-ic[data-bite="4"] .b1,.snk-ic[data-bite="4"] .b2,.snk-ic[data-bite="4"] .b3,.snk-ic[data-bite="4"] .b4{opacity:1}
+.snk-ic.done .snk-art{opacity:.36}
+.snk-star{display:block}
+
+/* 3) 記錄頁區塊 */
+.snk-sec .inner{margin-top:10px}
+.snk-bar{display:flex;align-items:center;gap:6px}
+.snk-row{flex:1 1 auto;min-width:0;display:flex;align-items:center;gap:2px;
+  overflow-x:auto;padding:1px 0 2px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.snk-row::-webkit-scrollbar{display:none}
+.snk-in{display:flex;align-items:center;gap:2px;width:max-content;margin:0 auto}
+.snk-item{flex:0 0 auto;position:relative;width:28px;height:28px;border:none;background:transparent;
+  border-radius:9px;display:grid;place-items:center;padding:0;cursor:pointer;
+  transition:transform .16s,background .16s;-webkit-touch-callout:none;user-select:none}
+.snk-item:active{transform:scale(.9)}
+.snk-item.press{background:var(--soft);transform:scale(1.08)}
+.snk-item.out{animation:snkOut .22s ease-in forwards}
+.snk-item.in{animation:snkPop .44s cubic-bezier(.34,1.56,.64,1) both}
+.snk-item.biting .snk-ic{animation:snkBite .22s ease-out}
+.snk-empty{flex:0 0 auto;font-size:10.5px;font-weight:700;color:var(--tab-ink);padding:6px 4px}
+.snk-add{flex:0 0 auto;width:26px;height:26px;margin-left:3px;border-radius:9px;
+  border:1.5px dashed var(--snk-dash);background:transparent;color:#9A94B0;
+  display:grid;place-items:center;cursor:pointer;padding:0;transition:.18s;
+  animation:addBreath 2.6s ease-in-out infinite}
+.snk-add svg{width:13px;height:13px}
+.snk-add.on{border-color:var(--primary-text);background:var(--soft);color:var(--primary-dark);transform:rotate(90deg)}
+.snk-hold{flex:0 0 auto;display:inline-flex;align-items:center;gap:3px;height:26px;
+  padding:0 9px 0 7px;border-radius:99px;border:1.5px solid var(--bd);background:var(--card);
+  color:var(--muted);font-family:inherit;font-size:10.5px;font-weight:800;cursor:pointer;
+  transition:background .16s,border-color .16s,color .16s,transform .16s;
+  -webkit-tap-highlight-color:transparent}
+.snk-hold .snk-star{color:var(--snk-hold-star);flex:0 0 auto}
+.snk-hold b{font-variant-numeric:tabular-nums;color:var(--snk-hold-ink)}
+.snk-hold:active{transform:scale(.95)}
+.snk-hold.on{background:var(--snk-hold-bg);border-color:transparent;color:var(--snk-hold-ink)}
+.snk-hold.on b{color:var(--snk-hold-ink)}
+.snk-hold.bump .snk-star{animation:snkStar .44s cubic-bezier(.34,1.56,.64,1)}
+.snk-hold.bump b{animation:snkNumPop .34s cubic-bezier(.34,1.56,.64,1)}
+.snk-sub{margin-top:8px;text-align:center;font-size:10.5px;font-weight:700;
+  color:var(--muted);line-height:1.5;min-height:16px}
+.snk-sub b{font-weight:800;color:var(--ink)}
+.snk-crumb{position:absolute;top:46%;width:2.5px;height:2.5px;border-radius:50%;
+  background:var(--snk-c,var(--snk-other));opacity:0;pointer-events:none;
+  animation:snkCrumb .5s cubic-bezier(.4,0,.9,.55) forwards}
+
+/* 4) 面板（底部抽屜，沿用 np2 骨架，z 88） */
+.snk-root{position:fixed;inset:0;z-index:88;visibility:hidden;pointer-events:none}
+.snk-root.show{visibility:visible;pointer-events:auto}
+.snk-scrim{position:absolute;inset:0;background:var(--np2-scrim);opacity:0;transition:opacity .24s}
+.snk-root.show .snk-scrim{opacity:1}
+.snk-sheet{position:absolute;left:50%;bottom:0;transform:translate(-50%,100%);
+  width:min(460px,100%);max-height:92vh;max-height:92dvh;background:var(--card);
+  border-radius:26px 26px 0 0;box-shadow:var(--np2-sh);display:flex;flex-direction:column;
+  overflow:hidden;transition:transform .3s cubic-bezier(.22,1,.36,1)}
+.snk-root.show .snk-sheet{transform:translate(-50%,0)}
+.snk-grab{width:38px;height:4px;border-radius:99px;background:var(--track);margin:8px auto 0;flex:0 0 auto}
+.snk-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;
+  padding:10px 16px 0;flex:0 0 auto}
+.snk-title{font-size:16px;font-weight:800;color:var(--ink);letter-spacing:-.01em}
+.snk-cap{font-size:10.5px;font-weight:800;color:var(--muted);margin-top:2px;font-variant-numeric:tabular-nums}
+.snk-x{width:32px;height:32px;border-radius:50%;border:none;background:var(--bg);color:var(--muted);
+  display:grid;place-items:center;cursor:pointer;flex:0 0 auto}
+.snk-x svg{width:16px;height:16px}
+.snk-body{flex:1 1 auto;min-height:0;overflow-y:auto;padding:10px 16px 8px;
+  display:flex;flex-direction:column;gap:14px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.snk-body::-webkit-scrollbar{display:none}
+.snk-block{min-width:0}
+.snk-lb{font-size:10.5px;font-weight:800;color:var(--muted);letter-spacing:.02em;margin-bottom:8px}
+.snk-lb .opt{font-weight:700;opacity:.7;margin-left:3px}
+.snk-types{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px}
+.snk-type{border:none;background:transparent;padding:5px 1px 4px;border-radius:14px;
+  display:flex;flex-direction:column;align-items:center;gap:5px;cursor:pointer;font-family:inherit;
+  transition:background .16s;-webkit-tap-highlight-color:transparent}
+.snk-type:active{background:var(--soft)}
+.snk-type .tb{width:44px;height:44px;border-radius:15px;display:grid;place-items:center;
+  background:var(--t,#F1EEF6);box-shadow:inset 0 0 0 1.5px transparent;
+  transition:box-shadow .16s,background .16s}
+.snk-type .tt{font-size:10.5px;font-weight:800;color:var(--muted);white-space:nowrap;line-height:1}
+.snk-type.on .tt{color:var(--ink)}
+.snk-type.on .tb{box-shadow:inset 0 0 0 1.6px var(--ti,#7C7396)}
+.snk-type[data-t="sweet"]{--t:#EDD0BA;--ti:#A76F4A}
+.snk-type[data-t="choco"]{--t:#E2CFC2;--ti:#6E4A38}
+.snk-type[data-t="snack"]{--t:#F0C4B3;--ti:#A44F3B}
+.snk-type[data-t="drink"]{--t:#EEC6D6;--ti:#AB5675}
+.snk-type[data-t="other"]{--t:#DAD2E8;--ti:#7C7396}
+.snk-ports{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.snk-port{border:1.5px solid var(--bd);background:var(--card);border-radius:13px;
+  min-height:42px;padding:10px 4px;display:flex;align-items:center;justify-content:center;
+  cursor:pointer;font-family:inherit;transition:border-color .16s,background .16s,transform .12s;
+  -webkit-tap-highlight-color:transparent}
+.snk-port .t{font-size:12px;font-weight:800;color:var(--muted);line-height:1}
+.snk-port:active{transform:scale(.97)}
+.snk-port.on{border-color:var(--primary-text);background:var(--soft)}
+.snk-port.on .t{color:var(--primary-dark)}
+.snk-chips{display:flex;flex-wrap:wrap;gap:6px}
+.snk-chip{height:30px;padding:0 11px;border-radius:99px;border:1.5px solid var(--bd);
+  background:var(--card);color:var(--muted);font-size:11px;font-weight:800;font-family:inherit;
+  cursor:pointer;white-space:nowrap;transition:background .16s,border-color .16s,color .16s,transform .16s;
+  -webkit-tap-highlight-color:transparent}
+.snk-chip:active{transform:scale(.95)}
+.snk-chip.on{background:var(--soft);border-color:var(--primary-text);color:var(--primary-dark)}
+.snk-foot{flex:0 0 auto;display:flex;align-items:center;gap:8px;
+  padding:10px 16px calc(14px + env(safe-area-inset-bottom));
+  border-top:1px solid var(--bd);background:var(--card)}
+.snk-foot .btn{flex:1;min-width:0}
+.snk-del{flex:0 0 auto;height:44px;padding:0 14px;border-radius:14px;border:1px solid var(--bd);
+  background:var(--card);color:var(--danger);font-family:inherit;font-size:12.5px;font-weight:800;
+  display:inline-flex;align-items:center;gap:5px;cursor:pointer}
+.snk-del svg{width:14px;height:14px}
+.snk-del[hidden]{display:none}
+
+/* 5) 快速記錄第四格 */
+.snk-qstar{position:absolute;top:7px;right:6px;display:inline-flex;align-items:center;gap:1px;
+  font-size:9px;font-weight:800;color:var(--snk-hold-ink);line-height:1;
+  font-variant-numeric:tabular-nums;pointer-events:none}
+.snk-qstar .snk-star{color:var(--snk-hold-star);flex:0 0 auto}
+.snk-qstar[hidden]{display:none}
+.snk-qstar.bump .snk-star{animation:snkStar .44s cubic-bezier(.34,1.56,.64,1)}
+
+/* 6) 復盤卡 */
+.snk-iv{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:18px 18px 16px;
+  animation:snkFade .3s cubic-bezier(.22,1,.36,1) both}
+.snk-iv-h{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:800;
+  color:var(--ink);letter-spacing:.01em}
+.snk-iv-h .ic-circle{width:22px;height:22px}
+.snk-iv-h .ic-circle svg{width:12px;height:12px}
+.snk-iv-h .r{margin-left:auto;font-size:10px;font-weight:800;color:var(--muted)}
+.snk-kpi{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:10px}
+.snk-kc{background:var(--bg);border-radius:12px;padding:8px 9px 9px;min-width:0}
+.snk-kc .l{display:block;font-size:10px;font-weight:800;color:var(--muted);line-height:1.2;letter-spacing:.01em;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.snk-kc .v{display:block;margin-top:3px;font-size:17px;font-weight:800;color:var(--ink);line-height:1.1;
+  letter-spacing:-.02em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.snk-kc .v small{font-size:10px;font-weight:800;color:var(--muted);margin-left:1px;letter-spacing:0}
+.snk-kc .s{display:block;margin-top:2px;font-size:9.5px;font-weight:800;color:var(--muted);line-height:1.2;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.snk-week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;margin-top:17px}
+.snk-day{border:none;background:transparent;font-family:inherit;padding:5px 0 4px;border-radius:11px;
+  display:flex;flex-direction:column;align-items:center;gap:5px;cursor:pointer;min-width:0;
+  position:relative;transition:background .16s;-webkit-tap-highlight-color:transparent}
+.snk-day.today{background:var(--snk-today)}
+.snk-day.on{box-shadow:inset 0 0 0 1.5px var(--primary-text)}
+.snk-day:active{background:var(--soft)}
+.snk-hs{height:11px;display:flex;align-items:center;gap:1px;font-size:9px;font-weight:800;
+  color:var(--snk-hold-ink);font-variant-numeric:tabular-nums;line-height:1;opacity:0}
+.snk-hs.on{opacity:1}
+.snk-hs .snk-star{color:var(--snk-hold-star);flex:0 0 auto}
+.snk-hs b{font-weight:800}
+.snk-col{width:100%;max-width:26px;height:64px;display:flex;flex-direction:column-reverse;
+  justify-content:flex-start;align-items:center;gap:1px}
+.snk-seg{width:100%;display:block;border-radius:3px}
+.snk-base{width:72%;height:3px;border-radius:2px;background:var(--snk-base);display:block}
+.snk-dw{font-size:9.5px;font-weight:800;color:var(--snk-axes);line-height:1}
+.snk-day.today .snk-dw{color:var(--ink)}
+.snk-leg{display:flex;flex-wrap:wrap;gap:6px 12px;margin-top:14px;padding-top:12px;border-top:1px solid var(--bd)}
+.snk-leg span{display:inline-flex;align-items:center;gap:4px;font-size:9.5px;font-weight:800;
+  color:var(--snk-legend);white-space:nowrap}
+.snk-leg i{width:6px;height:6px;border-radius:50%;flex:0 0 auto}
+.snk-note{margin-top:14px;padding-top:12px;border-top:1px dashed var(--bd);font-size:11px;
+  font-weight:700;color:var(--muted);line-height:1.75}
+.snk-note b{font-weight:800;color:var(--ink)}
+.snk-hint{display:flex;align-items:flex-start;gap:8px;margin-top:14px;font-size:11px;
+  font-weight:700;color:var(--muted);line-height:1.75}
+.snk-hint svg{width:14px;height:14px;margin-top:2px;color:var(--primary-text);flex:0 0 auto}
+.snk-hint b{font-weight:800;color:var(--ink)}
+/* 復盤甜點摘要：大字總數＋右側一列說明（取代三格 KPI，讓週帶當主角） */
+.snk-tally{display:flex;align-items:center;gap:12px;margin-top:15px;padding:0 1px}
+.snk-tally .t-big{display:flex;align-items:baseline;gap:2px;flex:0 0 auto}
+.snk-tally .t-big b{font-size:30px;font-weight:800;color:var(--ink);line-height:.95;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.snk-tally .t-big span{font-size:10.5px;font-weight:800;color:var(--muted)}
+.snk-tally .t-meta{flex:1;min-width:0;display:flex;flex-direction:column;gap:5px;padding-left:12px;border-left:1px solid var(--bd)}
+.snk-tally .t-row{display:flex;flex-wrap:wrap;align-items:center;gap:3px 6px;font-size:10px;font-weight:700;
+  color:var(--muted);line-height:1.45}
+.snk-tally .t-row b{font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums}
+.snk-tally .t-row .d{opacity:.55}
+.snk-tally .t-row .h{display:inline-flex;align-items:center;gap:3px;color:var(--snk-hold-ink)}
+.snk-tally .t-row .h .snk-star{color:var(--snk-hold-star)}
+.snk-tally .t-row .h b{color:var(--snk-hold-ink)}
+.snk-daylist{margin-top:12px;background:var(--bg);border-radius:12px;padding:11px 13px 7px;
+  animation:snkFade .18s ease-out both}
+.snk-daylist[hidden]{display:none}
+.snk-dl-h{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:4px}
+.snk-dl-h b{font-size:11px;font-weight:800;color:var(--ink)}
+.snk-dl-h span{font-size:9.5px;font-weight:800;color:var(--muted)}
+.snk-dl-r{display:flex;align-items:center;gap:8px;padding:7px 0}
+.snk-dl-r + .snk-dl-r{border-top:1px solid var(--bd)}
+.snk-dl-r .ic{width:20px;height:20px;display:grid;place-items:center;flex:0 0 auto}
+.snk-dl-r .tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.snk-dl-r .tx b{font-size:11px;font-weight:800;color:var(--ink);line-height:1.15}
+.snk-dl-tx{font-size:9.5px;font-weight:700;color:var(--muted);line-height:1.3;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* 7) keyframes */
+@keyframes snkOut{to{transform:scale(.25);opacity:0;width:0;margin-right:-4px}}
+@keyframes snkPop{0%{transform:scale(.35) translateY(8px);opacity:0}60%{transform:scale(1.14);opacity:1}100%{transform:scale(1)}}
+@keyframes snkBite{0%{transform:none}35%{transform:rotate(-7deg) scale(.94)}70%{transform:rotate(4deg) scale(1.02)}100%{transform:none}}
+@keyframes snkCrumb{0%{opacity:1;transform:translate(0,0) scale(1)}100%{opacity:0;transform:translate(calc(var(--dx,0)*1px),calc(var(--dy,10)*1px)) scale(.4)}}
+@keyframes snkStar{0%{transform:scale(1) rotate(0)}40%{transform:scale(1.38) rotate(12deg)}100%{transform:scale(1) rotate(0)}}
+@keyframes snkNumPop{0%{transform:scale(1)}45%{transform:scale(1.16)}100%{transform:scale(1)}}
+@keyframes snkFade{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+
+/* 8) 響應式 */
+@media (max-width:340px){
+  .quick .q{padding:12px 2px 11px}
+  .quick .q .l{font-size:10px}
+  .quick .q .v{font-size:16px}
+  .quick .q .v .u{font-size:9.5px;margin-left:1px}
+  .snk-qstar{top:6px;right:3px;font-size:8.5px}
+  .snk-head,.snk-body,.snk-foot{padding-left:14px;padding-right:14px}
+  .snk-type .tb{width:40px;height:40px;border-radius:14px}
+  .snk-type .tt{font-size:10px}
+  .snk-chip{height:29px;padding:0 9px;font-size:10.5px}
+  .snk-port{min-height:40px;padding:9px 2px}
+  .snk-port .t{font-size:11px}
+  .snk-iv{padding:16px 15px 14px}
+  .snk-kc{padding:7px 8px 8px}
+  .snk-kc .v{font-size:16px}
+  .snk-kc .l,.snk-kc .s{font-size:9px}
+  .snk-col{height:60px}
+  .snk-week{gap:4px}
+  .snk-note,.snk-hint{font-size:10.5px}
+  .snk-hold{padding:0 8px 0 6px;gap:2px}
+  .snk-hold span{display:none}
+}
+@media (min-width:430px){
+  .snk-iv{padding:20px 20px 18px}
+  .snk-kc{padding:9px 10px 10px}
+  .snk-kc .v{font-size:18px}
+  .snk-type .tb{width:48px;height:48px}
+  .snk-col{height:68px}
+}
+@media (min-width:720px){
+  .snk-week,.snk-leg{max-width:520px}
+  .snk-item:hover,.snk-day:hover{background:var(--soft)}
+}
+@media (hover:hover) and (pointer:fine){
+  .snk-type:hover .tb{box-shadow:inset 0 0 0 1.5px var(--bd)}
+  .snk-chip:hover{border-color:var(--primary-text)}
+  .snk-hold:hover{border-color:var(--bd)}
+  .snk-hold.on:hover{border-color:transparent}
+}
+
+/* 9) 深色 */
+html[data-theme="dark"]{
+  --snk-today:#282635; --snk-base:#302D3D; --snk-dash:#3D3949;
+  --snk-dot-off:#3A3648; --snk-dot-on:#A8ABF3;
+  --snk-hold-ink:#F0CC85; --snk-hold-star:#E8C173; --snk-hold-bg:#3B3220;
+  --snk-legend:#A6A0B6; --snk-axes:#8B85A0;
+  --snk-r-stress:#7B72BC; --snk-r-tired:#B39A4E; --snk-r-crave:#5F8C75;
+  --snk-r-bored:#587DA8;  --snk-r-happy:#A56C85; --snk-r-other:#6E6884;
+}
+html[data-theme="dark"] .snk-type[data-t="sweet"]{--t:#33291F;--ti:#E7B183}
+html[data-theme="dark"] .snk-type[data-t="choco"]{--t:#2E2521;--ti:#C79A83}
+html[data-theme="dark"] .snk-type[data-t="snack"]{--t:#37231D;--ti:#E5795F}
+html[data-theme="dark"] .snk-type[data-t="drink"]{--t:#36232B;--ti:#E79CB7}
+html[data-theme="dark"] .snk-type[data-t="other"]{--t:#2A2733;--ti:#B4ABC8}
+html[data-theme="dark"] .snk-add{color:#7C7690}
+html[data-theme="dark"] .snk-hold:not(.on){background:transparent}
+
+/* 10) reduced-motion */
+@media (prefers-reduced-motion: reduce){
+  .snk-item,.snk-add,.snk-hold,.snk-chip,.snk-port,.snk-type,.snk-day,.snk-x,
+  .snk-sheet,.snk-scrim{transition:none !important}
+  .snk-item.in,.snk-item.out,.snk-item.biting .snk-ic,.snk-crumb,
+  .snk-hold.bump .snk-star,.snk-hold.bump b,.snk-qstar.bump .snk-star,
+  .snk-iv,.snk-daylist,.snk-add{animation:none !important}
+  .snk-item:active,.snk-hold:active,.snk-chip:active,.snk-port:active,
+  .snk-type:active,.snk-day:active{transform:none !important}
+}
+
+/* ---- UX §7.2 補充：隊列命中區（垂直擴 6px，避免 28px 太難點）／長按必備屬性 ---- */
+.snk-item::after{content:'';position:absolute;left:0;right:0;top:-6px;bottom:-6px}
+.snk-item,.snk-hold{-webkit-touch-callout:none;user-select:none;touch-action:manipulation}
+
 /* ===== 管家 3.0（b3）CSS 結束 ===== */
 </style>
 </head>
@@ -4187,6 +4548,15 @@ html[data-theme="dark"]{
         <button type="button" class="q" id="qSleep"><span class="l">睡眠</span><span class="v is-empty" id="qSleepV">–</span></button>
         <button type="button" class="q" id="qWater"><span class="l">喝水</span><span class="v" id="qWaterV">0<i class="u">杯</i></span></button>
         <button type="button" class="q" id="qBowel"><span class="l">排便</span><span class="v is-empty" id="qBowelV">–</span></button>
+        <button type="button" class="q" id="qSnack" aria-label="今天的甜點零食">
+          <span class="l">甜點</span>
+          <span class="v" id="qSnackV">0<i class="u">份</i></span>
+          <span class="snk-qstar" id="qSnackH" hidden>
+            <svg class="snk-star" viewBox="0 0 24 24" width="7" height="7" aria-hidden="true">
+              <path d="M12 2.5 14.47 8.6 21.04 9.06 16 13.3 17.58 19.69 12 16.2 6.42 19.69 8 13.3 2.97 9.06 9.53 8.6Z" fill="currentColor" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>
+            <b>0</b>
+          </span>
+        </button>
       </div>
 
       <div id="drawEntry"></div>
@@ -4307,6 +4677,19 @@ html[data-theme="dark"]{
         <div class="acc-bd"><div class="acc-in"><div id="stateGroups"></div></div></div>
       </div>
       <div class="sec"><div class="sec-h"><span class="ic-circle c-mint"><i data-lucide="droplets"></i></span>今日飲品<small>每杯 400mL</small></div><div class="inner"><div class="drk-row" id="drinkRow"></div><div class="drk-sub" id="drinkSub"></div></div></div>
+      <div class="sec snk-sec" id="snackSec">
+        <div class="sec-h"><span class="ic-circle c-pink"><i data-lucide="utensils"></i></span>甜點零食<small id="snkHead">共 0 份</small></div>
+        <div class="inner">
+          <div class="snk-bar">
+            <div class="snk-row" id="snkRow" aria-label="這一天的甜點零食"></div>
+            <button class="snk-hold" id="snkHold" type="button" aria-label="忍住了，今天 0 次。長按或按 Delete 可取消一次。">
+              <svg class="snk-star" viewBox="0 0 24 24" width="11" height="11" aria-hidden="true"><path d="M12 2.5 14.47 8.6 21.04 9.06 16 13.3 17.58 19.69 12 16.2 6.42 19.69 8 13.3 2.97 9.06 9.53 8.6Z" fill="currentColor" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>
+              <span>忍住</span><b id="snkHoldN" aria-live="polite">0</b>
+            </button>
+          </div>
+          <div class="snk-sub" id="snkSub"></div>
+        </div>
+      </div>
       <div class="sec trk" id="wkCard">
         <div class="sec-h"><span class="ic-circle c-green"><i data-lucide="activity"></i></span>運動<small id="wkHead">近 7 天</small></div>
         <div class="inner">
@@ -4578,6 +4961,77 @@ html[data-theme="dark"]{
     <div class="np2-foot">
       <button class="np2-del" id="napDel" type="button" hidden aria-label="刪除這筆午睡"><i data-lucide="trash-2"></i>刪除</button>
       <button class="btn btn-primary btn-big" id="napSaveBtn" type="button"><i data-lucide="save"></i><span id="napSaveTxt">儲存午睡</span></button>
+    </div>
+  </div>
+</div>
+
+<!-- 甜點零食面板（z88，body 層） -->
+<div class="snk-root" id="snkRoot" aria-hidden="true">
+  <div class="snk-scrim" id="snkScrim"></div>
+  <div class="snk-sheet" role="dialog" aria-modal="true" aria-labelledby="snkSheetTitle">
+    <div class="snk-grab"></div>
+    <div class="snk-head">
+      <div>
+        <div class="snk-title" id="snkSheetTitle" tabindex="-1">吃了什麼</div>
+        <div class="snk-cap" id="snkSheetCap" aria-live="polite">今天 0 份</div>
+      </div>
+      <button class="snk-x" id="snkClose" type="button" aria-label="關閉"><i data-lucide="x"></i></button>
+    </div>
+    <div class="snk-body">
+      <div class="snk-block">
+        <div class="snk-lb">哪一類 <span class="opt">點一樣就記下來</span></div>
+        <div class="snk-types" role="radiogroup" aria-label="甜點零食類型" id="snkTypes">
+          <button class="snk-type" data-t="sweet" type="button" role="radio" aria-checked="false" aria-label="甜點：布丁、蛋糕、冰淇淋、派">
+            <span class="tb"></span><span class="tt">甜點</span></button>
+          <button class="snk-type" data-t="choco" type="button" role="radio" aria-checked="false" aria-label="巧克力：巧克力、糖果">
+            <span class="tb"></span><span class="tt">巧克力</span></button>
+          <button class="snk-type" data-t="snack" type="button" role="radio" aria-checked="false" aria-label="零食：餅乾、薯片、鹹零食、堅果">
+            <span class="tb"></span><span class="tt">零食</span></button>
+          <button class="snk-type" data-t="drink" type="button" role="radio" aria-checked="false" aria-label="甜飲：手搖、汽水、果汁">
+            <span class="tb"></span><span class="tt">甜飲</span></button>
+          <button class="snk-type" data-t="other" type="button" role="radio" aria-checked="false" aria-label="其他：果凍、優格、甜湯">
+            <span class="tb"></span><span class="tt">其他</span></button>
+        </div>
+      </div>
+      <div class="snk-block">
+        <div class="snk-lb">吃了多少</div>
+        <div class="snk-ports" id="snkPorts" role="radiogroup" aria-label="份量">
+          <button class="snk-port" data-p="bite" role="radio" aria-checked="false" type="button" aria-label="小口，一口">
+            <span class="t">小口</span></button>
+          <button class="snk-port" data-p="one" role="radio" aria-checked="false" type="button" aria-label="一份，三口">
+            <span class="t">一份</span></button>
+          <button class="snk-port" data-p="pack" role="radio" aria-checked="false" type="button" aria-label="整包，全部吃完">
+            <span class="t">整包</span></button>
+        </div>
+      </div>
+      <div class="snk-block">
+        <div class="snk-lb">為什麼現在吃 <span class="opt">可多選 · 選填</span></div>
+        <div class="snk-chips" id="snkWhy" role="group" aria-label="原因">
+          <button class="snk-chip" data-k="stress" type="button" aria-pressed="false">壓力</button>
+          <button class="snk-chip" data-k="tired"  type="button" aria-pressed="false">累了</button>
+          <button class="snk-chip" data-k="crave"  type="button" aria-pressed="false">嘴饞</button>
+          <button class="snk-chip" data-k="bored"  type="button" aria-pressed="false">無聊</button>
+          <button class="snk-chip" data-k="happy"  type="button" aria-pressed="false">開心</button>
+          <button class="snk-chip" data-k="reward" type="button" aria-pressed="false">獎勵自己</button>
+          <button class="snk-chip" data-k="after"  type="button" aria-pressed="false">飯後</button>
+          <button class="snk-chip" data-k="treat"  type="button" aria-pressed="false">有人請</button>
+          <button class="snk-chip" data-k="see"    type="button" aria-pressed="false">看到就想吃</button>
+        </div>
+      </div>
+      <div class="snk-block">
+        <div class="snk-lb">吃完的感覺 <span class="opt">選填</span></div>
+        <div class="snk-chips" id="snkFeel" role="group" aria-label="感覺">
+          <button class="snk-chip" data-k="happy"  type="button" aria-pressed="false">開心</button>
+          <button class="snk-chip" data-k="full"   type="button" aria-pressed="false">滿足</button>
+          <button class="snk-chip" data-k="ok"     type="button" aria-pressed="false">還好</button>
+          <button class="snk-chip" data-k="regret" type="button" aria-pressed="false">有點後悔</button>
+          <button class="snk-chip" data-k="more"   type="button" aria-pressed="false">更想吃</button>
+        </div>
+      </div>
+    </div>
+    <div class="snk-foot">
+      <button class="snk-del" id="snkDel" type="button" hidden><i data-lucide="trash-2"></i>刪除</button>
+      <button class="btn btn-primary btn-big" id="snkDone" type="button">完成</button>
     </div>
   </div>
 </div>
@@ -6309,6 +6763,8 @@ let state = {
   bowelType: null,          /* P45：normal / soft / loose */
   waterCups: 0,
   drinks: [],                /* P44 今日飲品 [{t,ml,ts}] */
+  snacks: [],                /* P-SNK 目前檢視日的甜點零食（logSnacks） */
+  snkHold: [],               /* P-SNK 目前檢視日的忍住紀錄（logHold） */
   workout: null,             /* P44 今日運動 {type,min} */
   mood: null,               /* 今日心情四象限 key（P22） */
   detailMoods: new Set(),    /* P29 詳細情緒 pill（可多選） */
@@ -8623,6 +9079,9 @@ async function renderRecord(date) {
   renderWorkout();
   renderBowel();
   renderWater();
+  state.snacks = logSnacks(log);
+  state.snkHold = logHold(log);
+  snkRenderRow();
   await renderSleepSummary();
   await renderCycle();
 
@@ -9799,9 +10258,9 @@ async function np2RenderIv() {
   var host = document.getElementById('napIvCard');
   if (!host) return;
 
-  var head = '<div class="np2-iv-h"><span class="ic-circle c-butter"><i data-lucide="bed"></i></span>午睡' +
-    '<span class="r">近 30 天</span></div>';
-  var napDays = 0, sumMin = 0, maxDayMin = 0, diffs = [];
+  var head = '<div class="np2-iv-h"><span class="ic-circle c-sky"><i data-lucide="bed"></i></span>午睡' +
+    '<span class="r" title="固定看最近 30 天，不隨上方月份切換">近 30 天</span></div>';
+  var napDays = 0, sumMin = 0, maxDayMin = 0, diffs = [], preA = [], postA = [];
   var aNight = 0, bNight = 0;          /* 有夜間資料的天數（比較句的樣本） */
   var A = { off: [], durH: [], energy: [] }, B = { off: [], durH: [], energy: [] };
   (logs || []).forEach(function (l) {
@@ -9810,7 +10269,7 @@ async function np2RenderIv() {
     var dayMin = 0;
     naps.forEach(function (n) {
       dayMin += n.min;
-      if (n.pre != null && n.post != null) diffs.push(n.post - n.pre);
+      if (n.pre != null && n.post != null) { diffs.push(n.post - n.pre); preA.push(n.pre); postA.push(n.post); }
     });
     var off = null;
     try { off = s2SleepOff(l.sleepStart); } catch (e) { off = null; }
@@ -9840,22 +10299,87 @@ async function np2RenderIv() {
   var avgDur = Math.round(sumMin / napDays);
   var nDiff = diffs.length;
   var meanDiff = nDiff ? b3Mean(diffs) : null;
-  var vPost = nDiff >= 3 ? (Math.abs(np2R1(meanDiff)) < 0.05 ? '持平' : np2FmtDiff(meanDiff)) : '—';
-  var sPost = nDiff >= 3 ? ('樣本 ' + nDiff + ' 筆') : '樣本不足';
+  var postOK = (nDiff >= 3 && meanDiff != null);
+  var vPost = postOK ? (Math.abs(np2R1(meanDiff)) < 0.05 ? '持平' : np2FmtDiff(meanDiff)) : '—';
 
-  var grid = '<div class="np2-iv-grid">' +
-    '<div class="np2-iv-c"><div class="l">午睡天數</div><div class="v">' + napDays + '<small>天</small></div>' +
-      '<div class="s">平均每週 ' + np2R1(napDays / 30 * 7) + ' 天</div></div>' +
-    '<div class="np2-iv-c"><div class="l">平均時長</div><div class="v">' + avgDur + '<small>分</small></div>' +
-      '<div class="s">最長 ' + maxDayMin + ' 分</div></div>' +
-    '<div class="np2-iv-c"><div class="l">醒後精力</div><div class="v">' + vPost + '</div>' +
-      '<div class="s">' + sPost + '</div></div>' +
-    '</div>';
+  var sum = '<div class="npc-sum"><span><b>' + napDays + '</b> 天午睡</span><i></i>'
+    + '<span>每週 <b>' + np2R1(napDays / 30 * 7) + '</b> 天</span><i></i>'
+    + '<span>平均 <b>' + avgDur + '</b> 分</span></div>';
 
+  /* 圖 1：醒後精力（睡前 → 醒後，1–5 刻度啞鈴） */
+  var enHtml = '';
+  if (postOK) {
+    var preM = b3TrimMean(preA), postM = b3TrimMean(postA);
+    var px = Math.max(0, Math.min(100, (preM - 1) / 4 * 100));
+    var qx = Math.max(0, Math.min(100, (postM - 1) / 4 * 100));
+    var lx = Math.min(px, qx), lw = Math.abs(qx - px);
+    var flat = Math.abs(np2R1(meanDiff)) < 0.05;
+    var postCls = flat ? '' : (meanDiff > 0 ? ' up' : ' down');
+    var ticks = '';
+    for (var ti = 1; ti <= 5; ti++) {
+      ticks += '<i class="npc-tick" style="left:' + ((ti - 1) / 4 * 100) + '%"><em>' + ti + '</em></i>';
+    }
+    enHtml = '<div class="npc-panel npc-en">'
+      + '<div class="npc-pt"><span class="npc-lab">醒後精力</span>'
+      + '<span class="npc-sub">睡前 → 醒後 · ' + nDiff + ' 筆</span>'
+      + '<b class="npc-delta' + postCls + '">' + vPost + '</b></div>'
+      + '<div class="npc-scale" aria-hidden="true">'
+      + '<div class="npc-scale-line"></div>'
+      + '<div class="npc-en-link" style="left:' + lx.toFixed(1) + '%;width:' + lw.toFixed(1) + '%"></div>'
+      + '<span class="npc-en-dot pre" style="left:' + px.toFixed(1) + '%"></span>'
+      + '<span class="npc-en-dot post" style="left:' + qx.toFixed(1) + '%"></span>'
+      + ticks + '</div>'
+      + '<div class="npc-enleg"><span><i class="pre"></i>睡前 <b>' + preM.toFixed(1) + '</b></span>'
+      + '<span><i class="post"></i>醒後 <b>' + postM.toFixed(1) + '</b></span></div>'
+      + '</div>';
+  } else {
+    enHtml = '<div class="npc-panel npc-en npc-off">'
+      + '<div class="npc-pt"><span class="npc-lab">醒後精力</span>'
+      + '<span class="npc-sub">睡前／醒後各記一筆就能看</span></div>'
+      + '<div class="npc-off-t">已記 <b>' + nDiff + '</b> 筆，滿 3 筆顯示平均變化。</div></div>';
+  }
+
+  /* 圖 2：有午睡 vs 沒午睡（三條啞鈴：入睡時間／夜間睡眠／整體精力） */
   function grpOK(a, b) { return a >= 5 && b >= 5 && (a + b) >= 12; }
   var offD = grpOK(A.off.length, B.off.length) ? (b3TrimMean(A.off) - b3TrimMean(B.off)) : null;
   var durD = grpOK(A.durH.length, B.durH.length) ? (b3TrimMean(A.durH) - b3TrimMean(B.durH)) : null;
   var energyD = grpOK(A.energy.length, B.energy.length) ? (b3TrimMean(A.energy) - b3TrimMean(B.energy)) : null;
+
+  var rows = [];
+  function npcRow(label, a, b, fmt, dom, deltaTxt, dir) {
+    var p1 = Math.max(0, Math.min(100, (a - dom[0]) / (dom[1] - dom[0]) * 100));
+    var p2 = Math.max(0, Math.min(100, (b - dom[0]) / (dom[1] - dom[0]) * 100));
+    var lo = Math.min(p1, p2), w = Math.abs(p1 - p2);
+    rows.push('<div class="npc-row">'
+      + '<div class="npc-rk"><b>' + label + '</b><em class="' + dir + '">' + deltaTxt + '</em></div>'
+      + '<div class="npc-track"><span class="npc-link" style="left:' + lo.toFixed(1) + '%;width:' + w.toFixed(1) + '%"></span>'
+      + '<i class="npc-dot a" style="left:' + p1.toFixed(1) + '%"></i>'
+      + '<i class="npc-dot b" style="left:' + p2.toFixed(1) + '%"></i></div>'
+      + '<div class="npc-rv"><span class="a">' + fmt(a) + '</span><span class="b">' + fmt(b) + '</span></div></div>');
+  }
+  if (offD != null) {
+    npcRow('入睡時間', b3TrimMean(A.off), b3TrimMean(B.off), function (v) { return s2FmtOff(v); }, [60, 420],
+      offD > 0 ? ('晚 ' + Math.round(offD) + ' 分') : ('早 ' + Math.round(Math.abs(offD)) + ' 分'), offD > 0 ? 'late' : 'early');
+  }
+  if (durD != null) {
+    npcRow('夜間睡眠', b3TrimMean(A.durH), b3TrimMean(B.durH), function (v) { return np2R1(v).toFixed(1) + 'h'; }, [4, 10],
+      (durD > 0 ? '多 ' : '少 ') + Math.abs(np2R1(durD)).toFixed(1) + ' h', durD > 0 ? 'up' : 'down');
+  }
+  if (energyD != null) {
+    npcRow('整體精力', b3TrimMean(A.energy), b3TrimMean(B.energy), function (v) { return np2R1(v).toFixed(1); }, [0, 10],
+      (energyD > 0 ? '高 ' : '低 ') + Math.abs(np2R1(energyD)).toFixed(1), energyD > 0 ? 'up' : 'down');
+  }
+  var cmpHtml;
+  if (rows.length) {
+    cmpHtml = '<div class="npc-panel npc-cmp">'
+      + '<div class="npc-pt"><span class="npc-lab">有午睡 vs 沒午睡</span>'
+      + '<span class="npc-lg a"><i class="a"></i>有午睡</span><span class="npc-lg b"><i class="b"></i>沒午睡</span></div>'
+      + rows.join('') + '</div>';
+  } else {
+    cmpHtml = '<div class="npc-panel npc-cmp npc-off">'
+      + '<div class="npc-pt"><span class="npc-lab">有午睡 vs 沒午睡</span></div>'
+      + '<div class="npc-off-t">兩邊各記滿 5 天（合計 12 天），就能比較入睡、夜間睡眠和精力。</div></div>';
+  }
 
   var notes = [];
   var offHit = (offD != null && Math.abs(offD) >= 15);
@@ -9889,7 +10413,8 @@ async function np2RenderIv() {
   else if (sA) notes.push(sA);
   else if (sC) notes.push(sC);
 
-  host.innerHTML = head + grid + notes.map(function (t) { return '<div class="np2-iv-note">' + t + '</div>'; }).join('');
+  host.innerHTML = head + sum + '<div class="npc-charts">' + enHtml + cmpHtml + '</div>'
+    + notes.map(function (t) { return '<div class="np2-iv-note">' + t + '</div>'; }).join('');
   host.hidden = false;
   if (window.lucide) lucide.createIcons(host);
 }
@@ -10122,6 +10647,7 @@ function initSleepUI() {
   np2Init();
 
   document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && snkUI.open) { snkClose(); return; }
     if (e.key === 'Escape' && np2UI.open) { np2Close(); return; }
     if (e.key === 'Escape' && sleepUI.open) { closeSleepModal(); return; }
   });
@@ -10330,6 +10856,729 @@ function closeDrinkPop() {
   if (add) add.classList.remove('on');
   _drinkPopAnchor = null;
 }
+
+
+/* ==================================================================
+   P-SNK：甜點零食覺察（視覺 visual-spec / 體驗 ux-spec；前綴 snk-）
+   資料：log.snacks[] / log.snkHold[]；唯一寫入 snkMut()（read-modify-write）
+   ================================================================== */
+const SNACK_TYPES = {
+  sweet: { name: '甜點',   ex: '布丁、蛋糕、冰淇淋、派',  c: '#F6C39E', ink: '#B27A55' },
+  choco: { name: '巧克力', ex: '巧克力、糖果',            c: '#9C6E57', ink: '#6E4A38' },
+  snack: { name: '零食',   ex: '餅乾、薯片、鹹零食、堅果', c: '#E2795F', ink: '#A44F3B' },
+  drink: { name: '甜飲',   ex: '手搖、汽水、果汁',        c: '#E08BA7', ink: '#AB5675' },
+  other: { name: '其他',   ex: '果凍、優格、甜湯',         c: '#B4ABC8', ink: '#7C7396' }
+};
+const SNACK_KEYS = ['sweet', 'choco', 'snack', 'drink', 'other'];
+const SNACK_PORTS = [
+  { k: 'bite', n: '小口', s: '一口',      bites: 1 },
+  { k: 'one',  n: '一份', s: '三口',      bites: 3 },
+  { k: 'pack', n: '整包', s: '全部吃完',  bites: 4 }
+];
+const SNK_BITE = { bite: 1, one: 3, pack: 4 };
+const SNK_WHY = [
+  ['stress', '壓力'], ['tired', '累了'], ['crave', '嘴饞'], ['bored', '無聊'], ['happy', '開心'],
+  ['reward', '獎勵自己'], ['after', '飯後'], ['treat', '有人請'], ['see', '看到就想吃']
+];
+const SNK_FEEL = [['happy', '開心'], ['full', '滿足'], ['ok', '還好'], ['regret', '有點後悔'], ['more', '更想吃']];
+const SNK_GROUP = { stress: 'stress', tired: 'tired', crave: 'crave', bored: 'bored',
+                    happy: 'happy', reward: 'happy', after: 'other', treat: 'other', see: 'other' };
+const SNK_WHY_NAME = {}; SNK_WHY.forEach(function (p) { SNK_WHY_NAME[p[0]] = p[1]; });
+const SNK_FEEL_NAME = {}; SNK_FEEL.forEach(function (p) { SNK_FEEL_NAME[p[0]] = p[1]; });
+const SNK_MAX = 20, SNK_HOLD_MAX = 20;
+const SNACK_BITES = {
+  sweet: [[15.4, 10.4, 2.9], [16.5, 13.4, 2.9], [16.8, 16.6, 2.9], [16.1, 19.6, 3.0]],
+  choco: [[17.5, 6.8, 3.0], [18.2, 10.4, 2.9], [18.2, 14.2, 2.9], [17.7, 17.6, 3.0]],
+  snack: [[15.2, 5.6, 3.1], [17.1, 9.8, 2.9], [17.5, 14.0, 2.9], [17.8, 17.8, 3.0]],
+  drink: [[15.9, 9.6, 2.9], [15.6, 12.9, 2.9], [15.4, 16.2, 2.9], [14.9, 19.2, 2.9]],
+  other: [[16.0, 11.2, 2.9], [17.1, 14.4, 2.9], [16.4, 16.9, 2.9], [14.5, 19.0, 2.8]]
+};
+/* 五類本體（§4.3；只放子節點，不可含 mask 屬性） */
+const SNACK_ART = {
+  sweet: "<path d=\"M8.05 9.4H15.95Q16.6 9.4 16.72 10.15L17.75 17.7Q18.15 20.4 15.7 20.4H8.3Q5.85 20.4 6.25 17.7L7.28 10.15Q7.4 9.4 8.05 9.4Z\" fill=\"#F6C39E\" stroke=\"#B27A55\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/> <path d=\"M8.05 10.3H15.95Q16.2 10.3 16.22 11.5L16.28 12.6Q16.3 14.15 15.55 14.15Q14.8 14.15 14.82 12.6H11.95Q11.93 14.55 10.75 14.55Q9.5 14.55 9.5 12.6H7.78L7.76 11.5Q7.78 10.3 8.05 10.3Z\" fill=\"#D98A4E\"/> <path d=\"M9.1 11.9Q9.6 11.35 10.5 11.3\" fill=\"none\" stroke=\"#EFA96C\" stroke-width=\"1\" stroke-linecap=\"round\"/> <path d=\"M8.55 17.2Q8.65 15.6 9.45 14.95\" fill=\"none\" stroke=\"#FFF6E9\" stroke-width=\"1.45\" stroke-linecap=\"round\" opacity=\".45\"/> <circle cx=\"12\" cy=\"7.15\" r=\"1.75\" fill=\"#DB6A62\" stroke=\"#A9504B\" stroke-width=\"1\"/> <path d=\"M12.3 5.55Q12.55 3.9 14.05 2.7\" fill=\"none\" stroke=\"#A08C64\" stroke-width=\"1.15\" stroke-linecap=\"round\"/> <path d=\"M13.55 3.65q1.15-.55 2.05-.05\" fill=\"none\" stroke=\"#8E9B62\" stroke-width=\"1\" stroke-linecap=\"round\"/> <ellipse cx=\"11.4\" cy=\"6.55\" rx=\".55\" ry=\".35\" fill=\"#FFD0C4\" opacity=\".78\" transform=\"rotate(-30 11.4 6.55)\"/>",
+  choco: "<path d=\"M11.9 6h5.1q2.2 0 2.2 2.2v8q0 2.2-2.2 2.2H6.8q-2.2 0-2.2-2.2v-4h5.1q2.2 0 2.2-2.2Z\" fill=\"#9C6E57\" stroke=\"#6E4A38\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/> <path d=\"M11.9 12.2v6.2M11.9 12.2h7.3\" stroke=\"#6E4A38\" stroke-width=\"1\" opacity=\".45\" stroke-linecap=\"round\"/> <rect x=\"5.1\" y=\"6.3\" width=\"5.2\" height=\"4.6\" rx=\"1.4\" fill=\"#9C6E57\" stroke=\"#6E4A38\" stroke-width=\"1.4\" transform=\"rotate(-14 7.7 8.6)\"/>",
+  snack: "<path d=\"M6.4 8.5h11.6l.9 9.3q.2 2-1.8 2H7.3q-2 0-1.8-2Z\" fill=\"#E2795F\" stroke=\"#A44F3B\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/> <path d=\"M6.5 8.5l.96-1.8.96 1.8.96-1.8.96 1.8.96-1.8.96 1.8.96-1.8.96 1.8.96-1.8.96 1.8.96-1.8.96 1.8\" fill=\"none\" stroke=\"#A44F3B\" stroke-width=\"1.3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/> <ellipse cx=\"12\" cy=\"14.4\" rx=\"3.6\" ry=\"2.7\" fill=\"#FFF3EA\" opacity=\".62\"/> <path d=\"M9.7 14.6q1.15-1.05 2.3 0t2.3 0\" fill=\"none\" stroke=\"#E2795F\" stroke-width=\"1.15\" stroke-linecap=\"round\"/>",
+  drink: "<path d=\"M15.6 3.2 13.7 8.6\" stroke=\"#AB5675\" stroke-width=\"3.6\" stroke-linecap=\"round\"/> <path d=\"M15.6 3.2 13.7 8.6\" stroke=\"#EFAFC4\" stroke-width=\"1.9\" stroke-linecap=\"round\"/> <path d=\"M7.7 9.1h9.2l-.7 9.3q-.1 1.8-1.9 1.8h-4q-1.8 0-1.9-1.8Z\" fill=\"#E08BA7\" stroke=\"#AB5675\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/> <path d=\"M6.9 9.1h10.8\" stroke=\"#AB5675\" stroke-width=\"1.5\" stroke-linecap=\"round\"/> <circle cx=\"10.6\" cy=\"17.6\" r=\"1.1\" fill=\"#fff\" opacity=\".5\"/> <circle cx=\"13.4\" cy=\"16.2\" r=\".85\" fill=\"#fff\" opacity=\".45\"/> <circle cx=\"12.9\" cy=\"18.5\" r=\".7\" fill=\"#fff\" opacity=\".4\"/>",
+  other: "<ellipse cx=\"12\" cy=\"12.6\" rx=\"6.2\" ry=\"2.35\" fill=\"#EFEAF8\" stroke=\"#7C7396\" stroke-width=\"1.4\"/> <path d=\"M5.8 12.8h12.4c0 4.3-2.6 7.5-6.2 7.5s-6.2-3.2-6.2-7.5Z\" fill=\"#B4ABC8\" stroke=\"#7C7396\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/> <path d=\"M17.1 4.4 14.6 10.3\" stroke=\"#7C7396\" stroke-width=\"3.4\" stroke-linecap=\"round\"/> <path d=\"M17.1 4.4 14.6 10.3\" stroke=\"#C6BCD9\" stroke-width=\"1.6\" stroke-linecap=\"round\"/> <ellipse cx=\"13.3\" cy=\"12.5\" rx=\"1.95\" ry=\"1.25\" fill=\"#EFEAF8\" stroke=\"#7C7396\" stroke-width=\"1.3\" transform=\"rotate(-40 13.3 12.5)\"/> <path d=\"M8.3 16.1c.6 1.5 1.6 2.5 3 3\" fill=\"none\" stroke=\"#E7E1F2\" stroke-width=\"1.35\" stroke-linecap=\"round\" opacity=\".55\"/>"
+};
+
+function snkPName(p) { for (var i = 0; i < SNACK_PORTS.length; i++) if (SNACK_PORTS[i].k === p) return SNACK_PORTS[i].n; return '一份'; }
+function snkBites(p) { return SNK_BITE[p] || 3; }
+const snkBiteCount = snkBites;                     /* 別名：p 只吃字串 bite/one/pack → 1/3/4 */
+function snkGroupOf(why) { if (!why || !why.length) return 'other'; return SNK_GROUP[why[0]] || 'other'; }
+
+/* 唯一讀取入口（不要直接讀 log.snacks） */
+function logSnacks(log) {
+  var a = (log && Array.isArray(log.snacks)) ? log.snacks : [];
+  var out = [];
+  for (var i = 0; i < a.length; i++) {
+    var s = a[i]; if (!s || typeof s !== 'object') continue;
+    var why = Array.isArray(s.why) ? s.why.filter(function (k) { return SNK_WHY_NAME[k]; }).slice(0, 3) : [];
+    out.push({
+      id: String(s.id || ('s' + i)),
+      t: SNACK_TYPES[s.t] ? s.t : 'other',
+      p: SNK_BITE[s.p] ? s.p : 'one',
+      why: why,
+      feel: SNK_FEEL_NAME[s.feel] ? s.feel : null,
+      ts: Number(s.ts) || 0
+    });
+  }
+  out.sort(function (x, y) { return (x.ts - y.ts); });
+  return out;
+}
+function logHold(log) {
+  var a = (log && Array.isArray(log.snkHold)) ? log.snkHold : [];
+  return a.filter(function (h) { return h && typeof h === 'object'; })
+          .map(function (h, i) { return { id: String(h.id || ('h' + i)), ts: Number(h.ts) || 0 }; })
+          .sort(function (x, y) { return x.ts - y.ts; });
+}
+function snkCount(log) { return logSnacks(log).length; }
+function snkHoldCount(log) { return logHold(log).length; }
+function ensureSnkId(pre, list) {
+  var id = '', n = 0;
+  do {
+    id = String(pre || 's') + Date.now().toString(36) + Math.floor(Math.random() * 900 + 100);
+    n++;
+  } while (n < 8 && (list || []).some(function (x) { return x && x.id === id; }));
+  return id;
+}
+
+/* ---------- 唯一寫入：read-modify-write（禁止用 state 組整筆） ---------- */
+async function snkMut(ds, fn, opt) {
+  ds = ds || todayStr();
+  var prev = null;
+  try { prev = await ldb.dailyLogs.get(ds); } catch (e) { prev = null; }
+  var rec = Object.assign({}, prev || {}, { date: ds });
+  var st = { snacks: logSnacks(rec), hold: logHold(rec) };
+  var out = fn(st) || st;
+  rec.snacks = (out.snacks || []).slice(0, SNK_MAX);
+  rec.snkHold = (out.hold || []).slice(-SNK_HOLD_MAX);
+  rec.updatedAt = Date.now();
+  await ldb.dailyLogs.put(rec);
+  if (ds === (state.recordDate || todayStr())) { state.snacks = rec.snacks; state.snkHold = rec.snkHold; }
+  try { Promise.resolve(renderQuick()).catch(function () {}); } catch (e) {}
+  if (state.tab === 'record') { try { snkRenderRow(); } catch (e) {} }
+  if (state.tab === 'review') { try { Promise.resolve(snkRenderIv()).catch(function () {}); } catch (e) {} }
+  try { CloudSync.notifyLocalChange('dailyLogs', ds); } catch (e) {}
+  try { identitySyncSoon(); } catch (e) {}
+  /* 管家同一意圖 60 秒去重會擋掉重算 → 解鎖一次（比照 np2Commit） */
+  if (typeof b3LocalLast !== 'undefined' && b3LocalLast && /^local-snack-/.test(b3LocalLast.key || '')) b3LocalLast = null;
+  return rec;
+}
+
+/* ---------- 圖標 / 星星 ---------- */
+let _snkUid = 0;
+function snkIcon(t, size, bites, cls) {
+  t = SNACK_TYPES[t] ? t : 'other';
+  var id = 'snkM' + (++_snkUid);
+  var bt = SNACK_BITES[t];
+  var dots = bt.map(function (b, i) {
+    return '<circle class="b' + (i + 1) + '" cx="' + b[0] + '" cy="' + b[1] + '" r="' + b[2] + '"/>';
+  }).join('');
+  var done = (Number(bites) || 0) >= 4;
+  return '<svg class="snk-ic' + (cls ? ' ' + cls : '') + (done ? ' done' : '') + '" data-bite="' + (bites || 0) +
+    '" viewBox="0 0 24 24" width="' + size + '" height="' + size + '" aria-hidden="true">' +
+    '<defs><mask id="' + id + '" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">' +
+      '<rect width="24" height="24" fill="#fff"/><g fill="#000">' + dots + '</g></mask></defs>' +
+    '<g class="snk-art" mask="url(#' + id + ')">' + SNACK_ART[t] + '</g>' +
+  '</svg>';
+}
+function snkStarSvg(size) {
+  return '<svg class="snk-star" viewBox="0 0 24 24" width="' + size + '" height="' + size + '" aria-hidden="true">' +
+    '<path d="M12 2.5 14.47 8.6 21.04 9.06 16 13.3 17.58 19.69 12 16.2 6.42 19.69 8 13.3 2.97 9.06 9.53 8.6Z" ' +
+    'fill="currentColor" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>';
+}
+
+/* ---------- 記錄頁：隊列 ---------- */
+function snkAriaItem(s) {
+  return SNACK_TYPES[s.t].name + '，' + snkPName(s.p) + (s.p === 'pack' ? '，全部吃完' : '')
+    + (s.why.length ? '，' + s.why.map(function (k) { return SNK_WHY_NAME[k]; }).join('、') : '')
+    + (s.feel ? '，吃完' + SNK_FEEL_NAME[s.feel] : '');
+}
+function snkSubHtml(list, hold) {
+  var n = list.length, h = hold.length;
+  if (!n) return '';
+  var tagged = list.some(function (s) { return s.why.length || s.feel; });
+  if (!tagged) return '共 <b>' + n + '</b> 份 · 點圖標可以補原因';
+  var pc = { bite: 0, one: 0, pack: 0 };
+  list.forEach(function (s) { pc[s.p]++; });
+  var bits = SNACK_PORTS.filter(function (p) { return pc[p.k]; }).map(function (p) { return p.n + ' ' + pc[p.k]; });
+  return '共 <b>' + n + '</b> 份' + (bits.length > 1 ? '（' + bits.join(' · ') + '）' : '')
+    + (h ? ' · 忍住了 <b>' + h + '</b> 次' : '');
+}
+function snkRenderRow(animateId) {
+  var host = $('#snkRow'); if (!host) return;
+  var ds = state.recordDate || todayStr();
+  var list = state.snacks || [], hold = state.snkHold || [];
+  var h = '';
+  if (!list.length) h += '<span class="snk-empty" id="snkEmpty">' + (ds === todayStr() ? '今天' : '這天') + '還沒吃甜點</span>';
+  list.forEach(function (s, i) {
+    h += '<button class="snk-item' + (animateId && s.id === animateId ? ' in' : '') + '" data-i="' + i + '" data-t="' + s.t +
+      '" type="button" title="編輯" aria-label="' + esc(snkAriaItem(s)) + '" style="--snk-c:' + SNACK_TYPES[s.t].c + '">' +
+      snkIcon(s.t, 19, snkBites(s.p)) + '</button>';
+  });
+  h += '<button class="snk-add" id="snkAdd" type="button" aria-label="新增一份甜點零食"><i data-lucide="plus"></i></button>';
+  host.innerHTML = '<div class="snk-in">' + h + '</div>';
+  if (window.lucide) lucide.createIcons(host);
+  if (animateId && host.scrollWidth > host.clientWidth) {
+    requestAnimationFrame(function () { host.scrollTo({ left: host.scrollWidth, behavior: 'smooth' }); });
+  }
+  var head = $('#snkHead'); if (head) head.textContent = '共 ' + list.length + ' 份';
+  var sub = $('#snkSub'); if (sub) sub.innerHTML = snkSubHtml(list, hold);
+  var hb = $('#snkHold'), hn = $('#snkHoldN');
+  if (hb) {
+    hb.classList.toggle('on', hold.length > 0);
+    hb.setAttribute('aria-label', '忍住了，' + (ds === todayStr() ? '今天' : '這天') + ' ' + hold.length + ' 次。長按或按 Delete 可取消一次。');
+  }
+  if (hn) hn.textContent = String(hold.length);
+}
+
+/* ---------- 忍住：單點 +1 / 長按 520ms −1 / Delete −1 ---------- */
+var snkHoldPressT = null, snkHoldPressed = false;
+function snkHoldApply(delta) {
+  var ds = state.recordDate || todayStr();
+  var cur = (state.snkHold || []).length;
+  if (delta > 0 && cur >= SNK_HOLD_MAX) { toast('今天已經忍住 ' + SNK_HOLD_MAX + ' 次了'); return; }
+  if (delta < 0 && cur <= 0) return;
+  Promise.resolve(snkMut(ds, function (st) {
+    if (delta > 0) st.hold.push({ id: ensureSnkId('h', st.hold), ts: Date.now() });
+    else st.hold.pop();
+    return st;
+  })).then(function () {
+    var hb = $('#snkHold');
+    if (hb && delta > 0) { hb.classList.remove('bump'); void hb.offsetWidth; hb.classList.add('bump'); }
+    toast(delta > 0 ? ('忍住了，今天 ' + (state.snkHold || []).length + ' 次')
+                    : ('取消 1 次，剩 ' + (state.snkHold || []).length + ' 次'));
+  }).catch(function () {});
+}
+function snkBindHold() {
+  var hb = $('#snkHold'); if (!hb) return;
+  hb.addEventListener('pointerdown', function (e) {
+    if (e.button != null && e.button !== 0) return;
+    snkHoldPressed = false;
+    clearTimeout(snkHoldPressT);
+    snkHoldPressT = setTimeout(function () { snkHoldPressed = true; snkHoldApply(-1); }, 520);
+  });
+  ['pointerup', 'pointercancel', 'pointerleave'].forEach(function (ev) {
+    hb.addEventListener(ev, function () { clearTimeout(snkHoldPressT); });
+  });
+  hb.addEventListener('click', function () {
+    if (snkHoldPressed) { snkHoldPressed = false; return; }   /* 長按已 −1，忽略隨後的 click */
+    snkHoldApply(1);
+  });
+  hb.addEventListener('keydown', function (e) {
+    if (e.key === 'Delete' || e.key === 'Backspace' || e.key === 'ArrowDown') { e.preventDefault(); snkHoldApply(-1); }
+  });
+}
+
+/* ---------- 動效 ---------- */
+const SNK_REDUCE = '(prefers-reduced-motion: reduce)';
+function snkReduce() { return !!(window.matchMedia && window.matchMedia(SNK_REDUCE).matches); }
+function snkCrumbs(el, n) {
+  if (snkReduce()) return;
+  for (var i = 0; i < n; i++) {
+    var c = document.createElement('i');
+    c.className = 'snk-crumb';
+    c.style.left = (46 + Math.random() * 20).toFixed(0) + '%';
+    c.style.setProperty('--dx', (4 + Math.random() * 13).toFixed(1));
+    c.style.setProperty('--dy', (9 + Math.random() * 11).toFixed(1));
+    el.appendChild(c);
+    setTimeout(function (node) { return function () { node.remove(); }; }(c), 640);
+  }
+}
+/* 逐口咬：不靠 CSS transition（mask 內不補間），改逐次寫 data-bite */
+function snkPlayBites(el, type, bites) {
+  if (!el) return;
+  var ic = el.querySelector('.snk-ic');
+  if (!ic) return;
+  bites = Math.max(0, Math.min(4, Number(bites) || 0));
+  ic.setAttribute('data-bite', '0');
+  if (snkReduce()) {
+    ic.setAttribute('data-bite', String(bites));
+    if (bites >= 4) ic.classList.add('done');
+    return;
+  }
+  for (var i = 1; i <= bites; i++) {
+    (function (k) {
+      setTimeout(function () {
+        ic.setAttribute('data-bite', String(k));
+        if (k >= 4) ic.classList.add('done');
+        el.classList.add('biting');
+        setTimeout(function () { el.classList.remove('biting'); }, 230);
+        snkCrumbs(el, 3);
+      }, k * 170);
+    })(i);
+  }
+}
+function flySnkIcon(t, fromRect, bites) {
+  if (!fromRect || snkReduce()) return;
+  try {
+    var host = $('#snkRow'); if (!host) return;
+    var items = host.querySelectorAll('.snk-item');
+    var last = items.length ? items[items.length - 1] : null;
+    if (!last || last.offsetParent === null) return;   /* 記錄頁不在畫面上就不飛 */
+    if (host.scrollWidth > host.clientWidth) host.scrollLeft = host.scrollWidth;   /* 先捲再取 rect */
+    var to = last.getBoundingClientRect();
+    var el = document.createElement('div');
+    el.style.cssText = 'position:fixed;z-index:89;pointer-events:none;left:0;top:0;width:20px;height:20px;';
+    el.innerHTML = snkIcon(t, 20, bites);
+    document.body.appendChild(el);
+    var fx = fromRect.left + fromRect.width / 2 - 10, fy = fromRect.top + fromRect.height / 2 - 10;
+    var tx = to.left + to.width / 2 - 10, ty = to.top + to.height / 2 - 10;
+    var a = el.animate([
+      { transform: 'translate(' + fx + 'px,' + fy + 'px) scale(1)', opacity: 1 },
+      { transform: 'translate(' + (fx + (tx - fx) * .55) + 'px,' + (fy + (ty - fy) * .55 - 14) + 'px) scale(1.15)', opacity: 1, offset: .55 },
+      { transform: 'translate(' + tx + 'px,' + ty + 'px) scale(.85)', opacity: 0 }
+    ], { duration: 380, easing: 'cubic-bezier(.32,.9,.4,1)' });
+    a.onfinish = function () { el.remove(); };
+  } catch (e) { /* 動畫失敗不影響記錄 */ }
+}
+
+/* ---------- 面板（底部抽屜，z88） ---------- */
+var snkUI = { open: false, date: null, id: null, t: null, p: 'one', why: [], feel: null,
+              lastFocus: null, locked: false, created: false, dirty: false, gone: false,
+              atMax: false, _count: 0, _pPicked: false, _fromRect: null };
+
+function snkCapText() {
+  var d = parseDate(snkUI.date);
+  return (snkUI.date === todayStr() ? '今天' : mdStr(d)) + ' · ' + (snkUI._count || 0) + ' 份';
+}
+function snkCountSync(rec) {
+  if (rec && rec.date === snkUI.date) {
+    snkUI._count = (rec.snacks || []).length;
+    if (snkUI.open) snkRenderSheet();
+  }
+}
+/* 只改 class / aria / 文字 / data-bite，不重建 DOM（保 focus、mask id 不增生） */
+function snkRenderSheet() {
+  var tEl = $('#snkSheetTitle'), cEl = $('#snkSheetCap');
+  var t = snkUI.t;
+  if (tEl) tEl.textContent = (t && SNACK_TYPES[t]) ? (SNACK_TYPES[t].name + ' · ' + snkPName(snkUI.p)) : '吃了什麼';
+  if (cEl) cEl.textContent = snkCapText();
+
+  var showB = 0;
+  if (snkUI.id) showB = snkBites(snkUI.p);
+  else if (snkUI._pPicked) showB = snkBites(snkUI.p);
+  var tiles = document.querySelectorAll('#snkTypes .snk-type');
+  for (var i = 0; i < tiles.length; i++) {
+    var tb = tiles[i], key = tb.getAttribute('data-t');
+    var on = (snkUI.t === key);
+    tb.classList.toggle('on', on);
+    tb.setAttribute('aria-checked', on ? 'true' : 'false');
+    var ic = tb.querySelector('.snk-ic');
+    if (ic) {
+      var b = (showB && (!snkUI.t || on)) ? showB : 0;
+      ic.setAttribute('data-bite', String(b));
+      ic.classList.toggle('done', b >= 4);
+    }
+  }
+  var ports = document.querySelectorAll('#snkPorts .snk-port');
+  for (var j = 0; j < ports.length; j++) {
+    var po = ports[j], pon = (po.getAttribute('data-p') === snkUI.p);
+    po.classList.toggle('on', pon);
+    po.setAttribute('aria-checked', pon ? 'true' : 'false');
+  }
+  var whys = document.querySelectorAll('#snkWhy .snk-chip');
+  for (var k = 0; k < whys.length; k++) {
+    var won = snkUI.why.indexOf(whys[k].getAttribute('data-k')) >= 0;
+    whys[k].classList.toggle('on', won);
+    whys[k].setAttribute('aria-pressed', won ? 'true' : 'false');
+  }
+  var feels = document.querySelectorAll('#snkFeel .snk-chip');
+  for (var m = 0; m < feels.length; m++) {
+    var fon = (snkUI.feel === feels[m].getAttribute('data-k'));
+    feels[m].classList.toggle('on', fon);
+    feels[m].setAttribute('aria-pressed', fon ? 'true' : 'false');
+  }
+  var del = $('#snkDel'); if (del) del.hidden = !snkUI.id;
+  var done = $('#snkDone'); if (done) done.textContent = '完成';
+}
+
+function snkPatch(fn) {
+  if (!snkUI.id) return;
+  snkUI.dirty = true;
+  Promise.resolve(snkMut(snkUI.date, function (st) {
+    var it = st.snacks.filter(function (x) { return x.id === snkUI.id; })[0];
+    if (it) fn(it);
+    return st;
+  })).then(snkCountSync).catch(function () {});
+}
+function snkCommit(fn) { return snkPatch(fn); }   /* 別名：面板內即時寫入 */
+
+function snkPickType(t) {
+  if (!SNACK_TYPES[t]) return;
+  if (!snkUI.id) {
+    if (snkUI.atMax) return;
+    var id = ensureSnkId('s', null);
+    var item = { id: id, t: t, p: snkUI.p, why: snkUI.why.slice(0, 3), feel: snkUI.feel, ts: Date.now() };
+    snkUI.id = id; snkUI.t = t; snkUI.created = true; snkUI.dirty = true;
+    Promise.resolve(snkMut(snkUI.date, function (st) { st.snacks.push(item); return st; }))
+      .then(snkCountSync).catch(function () {});
+  } else {
+    if (snkUI.t === t) return;
+    snkUI.t = t; snkUI.dirty = true;
+    Promise.resolve(snkMut(snkUI.date, function (st) {
+      var it = st.snacks.filter(function (x) { return x.id === snkUI.id; })[0];
+      if (it) it.t = t;
+      return st;
+    })).then(snkCountSync).catch(function () {});
+  }
+  snkRenderSheet();
+}
+function snkPickPort(p) {
+  if (!SNK_BITE[p]) return;
+  snkUI.p = p; snkUI._pPicked = true;
+  snkPatch(function (it) { it.p = p; });
+  snkRenderSheet();
+}
+function snkToggleWhy(k) {
+  if (!SNK_WHY_NAME[k]) return;
+  var i = snkUI.why.indexOf(k);
+  if (i >= 0) snkUI.why.splice(i, 1);
+  else { if (snkUI.why.length >= 3) return; snkUI.why.push(k); }   /* 第 4 個點不進去 */
+  var why = snkUI.why.slice(0, 3);
+  snkPatch(function (it) { it.why = why.slice(); });
+  snkRenderSheet();
+}
+function snkPickFeel(k) {
+  if (!SNK_FEEL_NAME[k]) return;
+  snkUI.feel = (snkUI.feel === k) ? null : k;
+  snkPatch(function (it) { it.feel = snkUI.feel; });
+  snkRenderSheet();
+}
+function snkDeleteCur() {
+  if (!snkUI.id) return;
+  var id = snkUI.id;
+  snkUI.gone = true; snkUI.id = null; snkUI.t = null;
+  Promise.resolve(snkMut(snkUI.date, function (st) {
+    st.snacks = st.snacks.filter(function (x) { return x.id !== id; });
+    return st;
+  })).then(function (rec) { snkCountSync(rec); snkClose(); }).catch(function () { snkClose(); });
+}
+
+async function snkOpen(opt) {
+  opt = opt || {};
+  var ds = opt.date || state.recordDate || todayStr();
+  var rec = null; try { rec = await ldb.dailyLogs.get(ds); } catch (e) { rec = null; }
+  var list = logSnacks(rec), cur = null;
+  if (opt.id) {
+    cur = list.filter(function (x) { return x.id === opt.id; })[0];
+    if (!cur) {
+      toast('這筆已經不在了');
+      if (state.tab === 'record' && ds === (state.recordDate || todayStr())) { state.snacks = list; snkRenderRow(); }
+      return;
+    }
+  } else if (list.length >= SNK_MAX) { toast('今天已記 ' + SNK_MAX + ' 份了'); return; }
+
+  snkUI.date = ds; snkUI.id = cur ? cur.id : null;
+  snkUI.t = cur ? cur.t : null; snkUI.p = cur ? cur.p : 'one';
+  snkUI.why = cur ? cur.why.slice() : []; snkUI.feel = cur ? cur.feel : null;
+  snkUI.created = false; snkUI.dirty = false; snkUI.gone = false;
+  snkUI.atMax = (!cur && list.length >= SNK_MAX);
+  snkUI._count = list.length; snkUI._pPicked = !!cur;
+  snkUI.lastFocus = document.activeElement || null;
+  snkUI._fromRect = opt.fromRect || null;
+
+  if (!snkUI.open) {
+    snkUI.locked = (document.body.style.overflow === 'hidden');
+    document.body.style.overflow = 'hidden';
+    var root = $('#snkRoot');
+    if (root) { root.classList.add('show'); root.setAttribute('aria-hidden', 'false'); }
+    snkUI.open = true;
+  }
+  snkRenderSheet();
+  if (window.lucide) lucide.createIcons($('#snkRoot'));
+  var tEl = $('#snkSheetTitle');
+  if (tEl && tEl.focus) { try { tEl.focus({ preventScroll: true }); } catch (e) { try { tEl.focus(); } catch (e2) {} } }
+}
+function snkClose() {
+  if (!snkUI.open) return;
+  snkUI.open = false;
+  var root = $('#snkRoot');
+  if (root) { root.classList.remove('show'); root.setAttribute('aria-hidden', 'true'); }
+  /* 上層（睡眠彈窗等）還鎖著時不可還原成 '' */
+  document.body.style.overflow = snkUI.locked ? 'hidden' : '';
+  snkUI.locked = false;
+  setTimeout(snkFocusBack, 0);
+  if (snkUI.gone) { toast('已刪除這筆'); return; }
+  if (snkUI.created) {
+    var i = -1;
+    (state.snacks || []).forEach(function (x, idx) { if (x && x.id === snkUI.id) i = idx; });
+    var same = (snkUI.date === (state.recordDate || todayStr()));
+    var el = (i >= 0 && same) ? document.querySelector('#snkRow .snk-item[data-i="' + i + '"]') : null;
+    if (el && el.offsetParent === null) el = null;   /* 頁面沒顯示就不播落位動效 */
+    if (el) { flySnkIcon(snkUI.t, snkUI._fromRect, snkBites(snkUI.p)); snkPlayBites(el, snkUI.t, snkBites(snkUI.p)); }
+    toast('記下了 · ' + (SNACK_TYPES[snkUI.t] || SNACK_TYPES.other).name + ' ' + snkPName(snkUI.p));
+  } else if (snkUI.dirty) { toast('已更新這筆'); }
+}
+function snkFocusBack() {
+  var cands = [snkUI.lastFocus, $('#snkAdd'), $('#qSnack'),
+    document.querySelector('.tabbar .tab[data-tab="record"]')];
+  for (var i = 0; i < cands.length; i++) {
+    var el = cands[i];
+    if (!el || typeof el.focus !== 'function') continue;
+    if (!document.body.contains(el)) continue;
+    if (el.offsetParent === null) continue;
+    try { el.focus({ preventScroll: true }); return; } catch (e) { try { el.focus(); return; } catch (e2) {} }
+  }
+}
+function snkKeydown(e) {
+  if (!snkUI.open) return;
+  var sheet = document.querySelector('#snkRoot .snk-sheet'); if (!sheet) return;
+  if (e.key === 'Tab') {
+    var nodes = sheet.querySelectorAll('button, [href], input, select');
+    var list = [];
+    for (var i = 0; i < nodes.length; i++) {
+      var el = nodes[i];
+      if (el.disabled || el.hidden) continue;
+      if (el.closest('[hidden]')) continue;
+      if (el.offsetParent === null) continue;
+      list.push(el);
+    }
+    if (!list.length) return;
+    var first = list[0], last = list[list.length - 1];
+    var ae = document.activeElement;
+    if (!sheet.contains(ae)) { e.preventDefault(); try { first.focus(); } catch (x) {} return; }
+    if (e.shiftKey && ae === first) { e.preventDefault(); try { last.focus(); } catch (x) {} return; }
+    if (!e.shiftKey && ae === last) { e.preventDefault(); try { first.focus(); } catch (x) {} }
+    return;
+  }
+  if (e.key === 'ArrowLeft' || e.key === 'ArrowRight' || e.key === 'Home' || e.key === 'End') {
+    var r = (e.target && e.target.closest) ? e.target.closest('.snk-type, .snk-port') : null;
+    if (!r) return;
+    var box = r.closest('.snk-types, .snk-ports');
+    if (!box) return;
+    var isType = box.classList.contains('snk-types');
+    var bn = box.querySelectorAll(isType ? '.snk-type' : '.snk-port');
+    var arr = [];
+    for (var q = 0; q < bn.length; q++) if (bn[q].offsetParent !== null) arr.push(bn[q]);
+    if (!arr.length) return;
+    var ci = arr.indexOf(r); if (ci < 0) ci = 0;
+    var ni = ci;
+    if (e.key === 'ArrowLeft') ni = (ci - 1 + arr.length) % arr.length;
+    else if (e.key === 'ArrowRight') ni = (ci + 1) % arr.length;
+    else if (e.key === 'Home') ni = 0;
+    else ni = arr.length - 1;
+    e.preventDefault();
+    var nb = arr[ni]; if (!nb) return;
+    try { nb.focus(); } catch (x) {}
+    if (isType) snkPickType(nb.getAttribute('data-t')); else snkPickPort(nb.getAttribute('data-p'));
+  }
+}
+function snkInit() {
+  var root = $('#snkRoot'); if (!root) return;
+  /* 5 類 tile 的 SVG 只產一次（之後只改 data-bite） */
+  var tiles = document.querySelectorAll('#snkTypes .snk-type');
+  for (var i = 0; i < tiles.length; i++) {
+    var key = tiles[i].getAttribute('data-t');
+    var tb = tiles[i].querySelector('.tb');
+    if (tb && SNACK_TYPES[key]) tb.innerHTML = snkIcon(key, 28, 0);
+  }
+  /* 記錄頁：＋＝新增、單點圖標＝編輯 */
+  document.addEventListener('click', function (e) {
+    var t = e.target && e.target.closest ? e.target : null; if (!t) return;
+    var add = t.closest('#snkAdd');
+    if (add) {
+      Promise.resolve(snkOpen({ date: state.recordDate || todayStr(), fromRect: add.getBoundingClientRect() }))
+        .catch(function (er) { console.warn('[snk] open', er); });
+      return;
+    }
+    var it = t.closest('.snk-item');
+    if (it && it.closest('#snkRow')) {
+      var s = (state.snacks || [])[parseInt(it.getAttribute('data-i'), 10) || 0];
+      if (s) Promise.resolve(snkOpen({ date: state.recordDate || todayStr(), id: s.id, fromRect: it.getBoundingClientRect() }))
+        .catch(function (er) { console.warn('[snk] open', er); });
+      return;
+    }
+  });
+  /* 面板內部（scope 限 #snkRoot） */
+  root.addEventListener('click', function (e) {
+    var t = e.target && e.target.closest ? e.target : null; if (!t) return;
+    if (t.closest('.snk-scrim') || t.closest('#snkClose') || t.closest('#snkDone')) { snkClose(); return; }
+    if (t.closest('#snkDel')) { snkDeleteCur(); return; }
+    var ty = t.closest('.snk-type'); if (ty) { snkPickType(ty.getAttribute('data-t')); return; }
+    var po = t.closest('.snk-port'); if (po) { snkPickPort(po.getAttribute('data-p')); return; }
+    var ch = t.closest('.snk-chip');
+    if (ch) {
+      if (ch.closest('#snkWhy')) snkToggleWhy(ch.getAttribute('data-k'));
+      else if (ch.closest('#snkFeel')) snkPickFeel(ch.getAttribute('data-k'));
+      return;
+    }
+  });
+  document.addEventListener('keydown', snkKeydown);
+  snkBindHold();
+  /* 復盤：點某一天展開明細 */
+  document.addEventListener('click', function (e) {
+    var b = (e.target && e.target.closest) ? e.target.closest('#snkWeek .snk-day') : null;
+    if (b) snkExpandDay(b.getAttribute('data-d'), b);
+  });
+  snkRenderRow();
+}
+
+/* ---------- 復盤：甜點覺察 ---------- */
+var snkIvState = null;
+function snkWeekDays(logMap, endDs) {
+  var out = [];
+  for (var i = 6; i >= 0; i--) {
+    var ds = dateStr(addDays(parseDate(endDs), -i));
+    var log = logMap[ds] || null;
+    var list = logSnacks(log), hold = logHold(log);
+    var d = { d: ds, today: ds === endDs, n: list.length, holds: hold.length, list: list,
+              by: { stress: 0, tired: 0, crave: 0, bored: 0, happy: 0, other: 0 },
+              feel: {}, stress: (function () { var s = null; try { s = s2AssocStress(log); } catch (e) {} return s; })() };
+    list.forEach(function (s) { d.by[snkGroupOf(s.why)]++; if (s.feel) d.feel[s.feel] = (d.feel[s.feel] || 0) + 1; });
+    var dt = parseDate(ds);
+    d.md = mdStr(dt);
+    d.dw = '日一二三四五六'.charAt(dt.getDay());
+    out.push(d);
+  }
+  return out;
+}
+function snkWeekHtml(days) {
+  var maxN = Math.max(1, days.reduce(function (a, d) { return Math.max(a, d.n); }, 0));
+  var unit = 50 / Math.max(3, maxN);
+  var ORDER = ['stress', 'tired', 'crave', 'bored', 'happy', 'other'];
+  return days.map(function (d) {
+    var segs = ORDER.filter(function (k) { return d.by[k]; }).map(function (k) {
+      var hh = Math.max(4, Math.round(d.by[k] * unit));
+      return '<i class="snk-seg" style="height:' + hh + 'px;background:var(--snk-r-' + k + ')"></i>';
+    }).join('');
+    return '<button class="snk-day' + (d.today ? ' today' : '') + '" data-d="' + d.d + '" type="button"' +
+      ' aria-controls="snkDayList" aria-expanded="false"' +
+      ' aria-label="' + (d.today ? '今天，' : '') + d.md + '，' + d.n + ' 份' + (d.holds ? '，忍住了 ' + d.holds + ' 次' : '') + '">' +
+      '<span class="snk-hs' + (d.holds ? ' on' : '') + '">' + snkStarSvg(7) + '<b>' + d.holds + '</b></span>' +
+      '<span class="snk-col"><i class="snk-base"></i>' + segs + '</span>' +
+      '<span class="snk-dw">' + d.dw + '</span></button>';
+  }).join('');
+}
+function snkLegHtml(days) {
+  var ORDER = [['stress', '壓力'], ['tired', '累了'], ['crave', '嘴饞'], ['bored', '無聊'], ['happy', '開心・獎勵'], ['other', '其他']];
+  var sum = {};
+  days.forEach(function (d) { for (var k in d.by) sum[k] = (sum[k] || 0) + d.by[k]; });
+  var parts = ORDER.filter(function (p) { return (sum[p[0]] || 0) > 0; }).map(function (p) {
+    return '<span><i style="background:var(--snk-r-' + p[0] + ')"></i>' + p[1] + '</span>';
+  });
+  if (!parts.length) return '';
+  return '<div class="snk-leg" id="snkLeg">' + parts.join('') + '</div>';
+}
+function snkTopReason(days) {
+  var ORDER = ['stress', 'tired', 'crave', 'bored', 'happy'];
+  var sum = {}; days.forEach(function (d) { for (var k in d.by) sum[k] = (sum[k] || 0) + d.by[k]; });
+  var top = '', n = 0;
+  ORDER.forEach(function (k) { if ((sum[k] || 0) > n) { n = sum[k]; top = k; } });
+  return top ? { k: top, n: n } : null;
+}
+function snkIvNote(days) {
+  var total = 0, hold7 = 0;
+  days.forEach(function (d) { total += d.n; hold7 += d.holds; });
+  /* 1 壓力高低 */
+  var hi = [], lo = [];
+  days.forEach(function (d) { if (d.stress == null) return; (d.stress >= 7 ? hi : lo).push(d); });
+  if (hi.length >= 2 && lo.length >= 2) {
+    var a1 = hi.reduce(function (a, d) { return a + d.n; }, 0) / hi.length;
+    var a2 = lo.reduce(function (a, d) { return a + d.n; }, 0) / lo.length;
+    if (Math.abs(a1 - a2) >= 0.5) {
+      return '壓力高的日子，平均吃了 <b>' + a1.toFixed(1) + '</b> 份，其他日子 <b>' + a2.toFixed(1) + '</b> 份。';
+    }
+  }
+  /* 2 最常理由（why[0]，不含 other 群） */
+  var whyCnt = {};
+  days.forEach(function (d) { d.list.forEach(function (s) { if (s.why.length) whyCnt[s.why[0]] = (whyCnt[s.why[0]] || 0) + 1; }); });
+  var topK = '', topN = 0;
+  ['stress', 'tired', 'crave', 'bored', 'happy'].forEach(function (k) { if ((whyCnt[k] || 0) > topN) { topN = whyCnt[k]; topK = k; } });
+  if (total >= 3 && topN >= 2 && (topN / total) >= 0.4) {
+    return '最常出現的理由是「' + SNK_WHY_NAME[topK] + '」，<b>' + topN + '</b> 份（<b>' + Math.round(topN / total * 100) + '%</b>）。';
+  }
+  /* 3 感覺 */
+  var feelCnt = {}, feelTot = 0;
+  days.forEach(function (d) { d.list.forEach(function (s) { if (s.feel) { feelCnt[s.feel] = (feelCnt[s.feel] || 0) + 1; feelTot++; } }); });
+  var fK = '', fN = 0;
+  ['happy', 'full', 'ok', 'regret', 'more'].forEach(function (k) { if ((feelCnt[k] || 0) > fN) { fN = feelCnt[k]; fK = k; } });
+  if (feelTot >= 3 && fN / feelTot >= 0.4) {
+    return '吃完選「' + SNK_FEEL_NAME[fK] + '」的有 <b>' + fN + '</b> 份，佔 <b>' + Math.round(fN / feelTot * 100) + '%</b>。';
+  }
+  /* 4 忍住 */
+  if (hold7 >= 1) return '這週忍住了 <b>' + hold7 + '</b> 次。';
+  /* 5 fallback */
+  return '這週 <b>' + total + '</b> 份。再記幾天，會更像你平常的樣子。';
+}
+function snkDayDetailHtml(d) {
+  if (!d) return '';
+  var head = '<div class="snk-dl-h"><b>' + mdStr(parseDate(d.d)) + (d.today ? ' · 今天' : '') + '</b><span>'
+    + (d.n + ' 份' + (d.holds ? ' · 忍住了 ' + d.holds + ' 次' : '')) + '</span></div>';
+  if (!d.n && !d.holds) return head + '<div class="snk-dl-r"><span class="tx"><span class="snk-dl-tx">這天沒有紀錄</span></span></div>';
+  if (!d.n) return head + '<div class="snk-dl-r"><span class="tx"><span class="snk-dl-tx">忍住了 ' + d.holds + ' 次</span></span></div>';
+  var rows = d.list.map(function (s) {
+    var meta = [];
+    if (s.why.length) meta.push(s.why.map(function (k) { return SNK_WHY_NAME[k]; }).join('、'));
+    if (s.feel) meta.push(SNK_FEEL_NAME[s.feel]);
+    return '<div class="snk-dl-r"><span class="ic">' + snkIcon(s.t, 19, snkBites(s.p)) + '</span>'
+      + '<span class="tx"><b>' + SNACK_TYPES[s.t].name + ' · ' + snkPName(s.p) + '</b>'
+      + '<span class="snk-dl-tx">' + (meta.length ? meta.join(' · ') : '沒有寫原因和感覺') + '</span></span></div>';
+  }).join('');
+  return head + rows;
+}
+function snkExpandDay(ds, btn) {
+  var host = document.getElementById('snkDayList'); if (!host || !snkIvState) return;
+  var same = (snkIvState.open === ds);
+  var all = document.querySelectorAll('#snkWeek .snk-day');
+  for (var i = 0; i < all.length; i++) { all[i].classList.remove('on'); all[i].setAttribute('aria-expanded', 'false'); }
+  if (same) { host.hidden = true; host.innerHTML = ''; snkIvState.open = null; return; }
+  snkIvState.open = ds;
+  if (btn) { btn.classList.add('on'); btn.setAttribute('aria-expanded', 'true'); }
+  var d = snkIvState.days.filter(function (x) { return x.d === ds; })[0];
+  host.innerHTML = snkDayDetailHtml(d);
+  host.hidden = false;
+  if (window.lucide) lucide.createIcons(host);
+}
+async function snkRenderIv() {
+  var host = document.getElementById('snkIvCard') || document.getElementById('snkIv'); if (!host) return;
+  var endDs = todayStr(), startDs = dateStr(addDays(parseDate(endDs), -6));
+  var logs = [];
+  try { logs = await ldb.dailyLogs.where('date').between(startDs, endDs, true, true).toArray(); } catch (e) { logs = []; }
+  host = document.getElementById('snkIvCard') || document.getElementById('snkIv'); if (!host) return;
+  var map = {}; (logs || []).forEach(function (l) { if (l && l.date) map[l.date] = l; });
+  var days = snkWeekDays(map, endDs);
+  var total = 0, hold7 = 0, maxDay = 0, daysWithSnack = 0, daysActive = 0;
+  days.forEach(function (d) {
+    total += d.n; hold7 += d.holds;
+    if (d.n > maxDay) maxDay = d.n;
+    if (d.n > 0) daysWithSnack++;
+    if (d.n > 0 || d.holds > 0) daysActive++;
+  });
+  if (!daysActive) { host.hidden = true; host.innerHTML = ''; snkIvState = null; return; }
+  var avg = Math.round(total / 7 * 10) / 10;
+  var top = snkTopReason(days);
+  var head = '<div class="snk-iv-h"><span class="ic-circle c-pink"><i data-lucide="utensils"></i></span>'
+    + '<b>甜點覺察</b><span class="r">近 7 天</span></div>';
+  var tally = '<div class="snk-tally">'
+    + '<div class="t-big"><b>' + total + '</b><span>份</span></div>'
+    + '<div class="t-meta">'
+    + '<div class="t-row"><span><b>' + daysWithSnack + '</b> 天有吃</span><span class="d">·</span>'
+      + '<span>平均 <b>' + avg.toFixed(1) + '</b> 份/天</span>'
+      + (maxDay > 0 ? '<span class="d">·</span><span>最多 <b>' + maxDay + '</b> 份</span>' : '') + '</div>'
+    + '<div class="t-row"><span class="h">' + snkStarSvg(9) + ' 忍住 <b>' + hold7 + '</b> 次</span>'
+      + (top ? '<span class="d">·</span><span>最常 <b>' + SNK_WHY_NAME[top.k] + '</b></span>' : '') + '</div>'
+    + '</div></div>';
+  var body = '';
+  if (daysActive < 3) {
+    body = '<div class="snk-hint"><i data-lucide="sparkles"></i><div>再記 <b>' + (3 - daysActive)
+      + '</b> 天，就能看出原因和感覺的規律。</div></div>';
+    snkIvState = null;
+  } else {
+    body = '<div class="snk-week" id="snkWeek" role="group" aria-label="近 7 天甜點零食份數與忍住次數">' + snkWeekHtml(days) + '</div>'
+      + snkLegHtml(days)
+      + '<div class="snk-note" id="snkNote">' + snkIvNote(days) + '</div>'
+      + '<div class="snk-daylist" id="snkDayList" hidden></div>';
+    snkIvState = { days: days, open: null };
+  }
+  host.innerHTML = head + tally + body;
+  host.hidden = false;
+  if (window.lucide) lucide.createIcons(host);
+}
+/* 別名（任務書／視覺 §13.2 命名） */
+var snkOpenSheet = function (opt) { return snkOpen(opt); };
+var snkCloseSheet = function () { return snkClose(); };
 
 /* ===== P45：腸道（便秘 / 腹瀉追蹤） =====
    0 次＝當天沒排便，記為「便秘」；和「未記錄」是兩件事。
@@ -11266,6 +12515,20 @@ async function renderQuick() {
     el.classList.toggle('is-empty', !bs.logged);
     popVal(el);
   }
+  if ($('#qSnackV')) {
+    var logS = logSnacks(log), holdS = logHold(log);
+    var elS = $('#qSnackV');
+    elS.innerHTML = logS.length + '<i class="u">份</i>';   /* 0 也顯示「0份」，不用 is-empty */
+    popVal(elS);
+    var hEl = $('#qSnackH');
+    if (hEl) {
+      hEl.hidden = !holdS.length;
+      var hb = hEl.querySelector('b'); if (hb) hb.textContent = String(holdS.length);
+      hEl.classList.remove('bump'); void hEl.offsetWidth; if (holdS.length) hEl.classList.add('bump');
+    }
+    var cellS = $('#qSnack');
+    if (cellS) cellS.setAttribute('aria-label', '今天甜點零食 ' + logS.length + ' 份' + (holdS.length ? '，忍住了 ' + holdS.length + ' 次' : ''));
+  }
 }
 async function quickAddBowel(delta) {
   const log = await ldb.dailyLogs.get(todayStr());
@@ -11314,6 +12577,8 @@ async function saveLog() {
     periodSymptoms: prevLog && Array.isArray(prevLog.periodSymptoms) ? prevLog.periodSymptoms : undefined,
     stateTags, activityTags, mood: state.mood || null, updatedAt: now,
     detailMoods, vitals, focus: state.focus || 4,
+    snacks: prevLog && Array.isArray(prevLog.snacks) ? prevLog.snacks : undefined,
+    snkHold: prevLog && Array.isArray(prevLog.snkHold) ? prevLog.snkHold : undefined,
     pressure: vitals.stress >= 7 ? '高' : (vitals.stress >= 4 ? '中' : '低'),
     cloudId: prevLog ? prevLog.cloudId : undefined,
   };
@@ -11736,8 +13001,10 @@ async function renderReview() {
       '<div class="slp-nav"><button onclick="s2SleepShift(-1)" title="上個月">‹</button><span id="slpTitle">—</span>' +
       '<button id="slpNextBtn" onclick="s2SleepShift(1)" title="下個月">›</button></div></div>' +
       '<div class="slp-wrap"><canvas id="slpChart"></canvas><div class="slp-empty" id="slpEmpty" style="display:none"></div></div>' +
-      '<div class="slp-cmp" id="slpCmp"></div></div>' +
-    '<div class="np2-iv" id="napIvCard" hidden></div>' +
+      '<div class="slp-cmp" id="slpCmp"></div>' +
+      '<div class="np2-iv" id="napIvCard" hidden></div>' +
+    '</div>' +
+    '<div class="snk-iv" id="snkIvCard" hidden></div>' +
     '<div class="rv-card" id="whyReport"><div class="rv-h"><span class="ic-circle c-mauve-l"><i data-lucide="compass"></i></span><b>為了什麼</b>' +
       '<span class="rv-right">這週</span></div><div id="whyReportBody"></div></div>' +
     '';
@@ -11746,6 +13013,7 @@ async function renderReview() {
   Promise.resolve(s2RenderMoodMap(logs, monday, sunday)).catch(function (e) { console.warn('[s2] moodmap', e); });
   try { s2RenderWhyReport(records); } catch (e) { console.warn('[s2] whyReport', e); }
   Promise.resolve(np2RenderIv()).catch(function (e) { console.warn('[np2] iv', e); });
+  Promise.resolve(snkRenderIv()).catch(function (e) { console.warn('[snk] iv', e); });
   Promise.resolve(s2RenderReviewExtras(logs, records, days, monday)).catch(function (e) { console.warn('[s2] review extras', e); });
 }
 
@@ -15400,7 +16668,7 @@ async function exportCSV() {
   const records = await ldb.records.toArray();
   const lines = [];
   lines.push('【每日記錄】');
-  lines.push('日期,一句話記錄,睡眠(小時),午睡(分),午睡明細,工作壓力,運動,排便次數,排便質地,喝水量(杯),能量流向,狀態標籤,活動標籤,詳細情緒,專注(1-5),心情,飲品明細,經期');
+  lines.push('日期,一句話記錄,睡眠(小時),午睡(分),午睡明細,工作壓力,運動,排便次數,排便質地,喝水量(杯),能量流向,狀態標籤,活動標籤,詳細情緒,專注(1-5),心情,飲品明細,甜點零食(份),甜點明細,忍住了(次),經期');
   /* 午睡兩欄：總分鐘 + 明細（無午睡＝兩格空字串，不出現 0） */
   const napCols = function (l) {
     const naps = logNaps(l);
@@ -15412,8 +16680,21 @@ async function exportCSV() {
     }).join('; ');
     return [tot, csvCell(detail)];
   };
+  /* 甜點零食三欄：份數 + 明細 + 忍住（無資料＝空字串，與午睡同規則） */
+  const snackCols = function (l) {
+    const list = logSnacks(l), hold = logHold(l);
+    if (!list.length) return ['', '', hold.length ? hold.length : ''];
+    const detail = list.map(function (s) {
+      const bits = [SNACK_TYPES[s.t].name, snkPName(s.p)];
+      if (s.why.length) bits.push(s.why.map(function (k) { return SNK_WHY_NAME[k]; }).join('、'));
+      if (s.feel) bits.push(SNK_FEEL_NAME[s.feel]);
+      return bits.join(' ');
+    }).join('; ');
+    return [list.length, csvCell(detail), hold.length ? hold.length : ''];
+  };
   logs.sort((a, b) => a.date.localeCompare(b.date)).forEach(l => {
     const napC = napCols(l);
+    const snkC = snackCols(l);
     lines.push([l.date, csvCell(l.note || ''), l.sleepHours != null ? l.sleepHours : '', napC[0], napC[1], l.pressure || '',
       (function () { const w = logWorkout(l); if (!w) return l.exercise ? '有' : '無';
         const t = WORKOUT_TYPES[w.type] || WORKOUT_TYPES.other; return t.name + (w.min ? ' ' + w.min + '分' : ''); })(),
@@ -15421,6 +16702,7 @@ async function exportCSV() {
       (l.stateTags || []).join('、'), (l.activityTags || []).join('、'), (l.detailMoods || []).join('、'),
       l.focus != null ? l.focus : '', (function(){var k=normMood(l.mood);return k?MOODS[k].name:'';})(),
       logDrinks(l).map(function (d) { return DRINK_TYPES[d.t].name; }).join('、'),
+      snkC[0], snkC[1], snkC[2],
       (l.periodFlow && CYCLE_FLOW[l.periodFlow] ? (CYCLE_FLOW[l.periodFlow].n + '量' + (cySymptomNames(l.periodSymptoms).length ? '·' + cySymptomNames(l.periodSymptoms).join('、') : '')) : '')].join(','));
   });
   lines.push('');
@@ -16029,6 +17311,7 @@ function bindEvents() {
 
   initSleepUI();
   initCycleUI();
+  snkInit();
 
   $('#bowelSeg').addEventListener('click', async e => {
     const b = e.target.closest('button[data-v]');
@@ -16104,6 +17387,9 @@ function bindEvents() {
   });
   $('#qBowel').addEventListener('click', () => quickAddBowel(1));
   $('#qSleep').addEventListener('click', () => openSleepModal(todayStr()));
+  $('#qSnack').addEventListener('click', () => {
+    Promise.resolve(snkOpen({ date: todayStr() })).catch(function (e) { console.warn('[snk] open', e); });
+  });
 
   /* 記錄頁：日期切換（補記） */
   $('#recPrev').addEventListener('click', () => shiftRecordDay(-1));
@@ -16816,6 +18102,7 @@ function closeTopLayer() {
   if (c2Drag) { c2CancelDrag(); return true; }
   if (__layerOn('tarotRoot') && typeof window.tarotClose === 'function') { window.tarotClose(); return true; }
   if (__layerOn('focusOverlay')) { s2CloseFocus(); return true; }
+  if (__layerOn('snkRoot')) { snkClose(); return true; }
   if (__layerOn('napRoot')) { np2Close(); return true; }
   if (__layerOn('sleepRoot')) { closeSleepModal(); return true; }
   if (__layerOn('modalRoot')) {
@@ -20615,6 +21902,7 @@ function b3Route(raw) {
   else if (/午睡|午覺|睡午覺|小睡|打盹|補眠/.test(q)) { intent = 'nap'; type = 'local'; }
   else if (/睡眠|睡得|睡多久|幾點睡|入睡|熬夜|失眠|睡不好|睡得好/.test(q)) { intent = 'sleep'; type = 'local'; }
   else if (/喝水|喝多少|幾杯|水喝|飲料|咖啡|手搖|奶茶/.test(q)) { intent = 'water'; type = 'local'; }
+  else if (/甜點|甜食|甜品|零食|嘴饞|吃甜|忍住|糖|巧克力|蛋糕|餅乾|冰淇淋|飲料甜/.test(q)) { intent = 'snack'; type = 'local'; }
   else if (/運動|跑步|健身|瑜伽|重訓|走路|單車|游泳|活動量/.test(q)) { intent = 'exercise'; type = 'local'; }
   else if (/專注|完成|做完|做了幾|幾件|進度|效率/.test(q)) { intent = 'focus'; type = 'local'; }
   else if (/這週|本週|這一週|一週|七天|最近一週|這禮拜/.test(q)) { intent = 'week'; type = 'local'; }
@@ -20672,6 +21960,7 @@ function b3DayRow(log, doneCount) {
     return { sleepStartMin: null, sleepDurMin: null, sleepQuality: null, waterCups: null, waterGoal: null,
       caffeine: null, coffee: null, workout: null, exerciseMin: null, stress: null, energy: null, focus: null,
       moodPos: null, bowel: null, journal: null, napMin: null, hasNap: null,
+      snkCount: null, snkHold: null, hasSnack: null,
       doneCount: doneCount == null ? null : doneCount };
   }
   var sm = null;
@@ -20691,6 +21980,8 @@ function b3DayRow(log, doneCount) {
   var q = b3NumOrNull(log.sleepQuality);
   var nm = 0;
   try { nm = np2DayMin(log); } catch (e) { nm = 0; }
+  var snkL = [], snkH = [];
+  try { snkL = logSnacks(log); snkH = logHold(log); } catch (e) {}
   return {
     sleepStartMin: b3SleepOff(log),
     sleepDurMin: sm != null ? Math.round(sm) : null,
@@ -20709,6 +22000,9 @@ function b3DayRow(log, doneCount) {
     journal: !!(log.note && String(log.note).trim()),
     napMin: nm,
     hasNap: nm > 0,
+    snkCount: snkL.length,          /* 0 是「記了、但沒吃」→ 有效樣本 */
+    snkHold: snkH.length,
+    hasSnack: snkL.length > 0,
     doneCount: doneCount == null ? null : doneCount
   };
 }
@@ -20915,6 +22209,48 @@ async function b3LocalModel(intent) {
         max: 0, aria: '近 7 日午睡分鐘數' },
       primary: { act: 'nap-add', label: '記一筆午睡' },
       ai: true, aiLabel: '讓 AI 幫我看午睡', aiGhostLabel: '接上 AI 幫我看午睡' };
+  }
+
+  if (intent === 'snack') {
+    /* 28 天只用來判斷門檻；近 7 日 / 上週 7 日取自 d（14 天）的 rows */
+    var d28s = null;
+    try { d28s = await b3Load(28); } catch (e) { d28s = null; }
+    var snkAny = false;
+    ((d28s && d28s.logs) || []).forEach(function (l) { if (snkCount(l) > 0 || snkHoldCount(l) > 0) snkAny = true; });
+    if (!snkAny) {
+      return { intent: 'snack', hint: true, title: '甜點零食還不夠',
+        obs: '記一筆就會出現在這裡，不用填原因。',
+        primary: { act: 'snk-add', label: '記一份' },
+        ai: true, aiLabel: '讓 AI 幫我看甜點零食', aiGhostLabel: '接上 AI 幫我看甜點零食' };
+    }
+    var snkN7 = 0, snkHold7 = 0, snkHoldP = 0, snkDays7 = 0, snkWhyCnt = {};
+    cD.forEach(function (dt) {
+      var r = byDate[dt]; var n = (r && r.snkCount) || 0;
+      snkN7 += n; if (n > 0) snkDays7++;
+      snkHold7 += (r && r.snkHold) || 0;
+      var l = d.byDate[dt];
+      if (l) logSnacks(l).forEach(function (s) { if (s.why.length) snkWhyCnt[s.why[0]] = (snkWhyCnt[s.why[0]] || 0) + 1; });
+    });
+    pD.forEach(function (dt) { var r = byDate[dt]; snkHoldP += (r && r.snkHold) || 0; });
+    var topKs = '', topNs = 0;
+    ['stress', 'tired', 'crave', 'bored', 'happy'].forEach(function (k) { if ((snkWhyCnt[k] || 0) > topNs) { topNs = snkWhyCnt[k]; topKs = k; } });
+    var cellsSnk = [
+      { l: '近 7 天', vHtml: snkN7 + '<small>份</small>', dlt: snkDays7 + ' 天有吃' },
+      { l: '忍住了', vHtml: snkHold7 + '<small>次</small>', dlt: (snkHold7 || snkHoldP) ? ('上週 ' + snkHoldP + ' 次') : '' },
+      { l: '最常理由', vHtml: topKs ? SNK_WHY_NAME[topKs] : '—', dlt: topKs ? (topNs + ' 份') : '' }
+    ];
+    var obsSnk = '';
+    if (!snkN7 && !snkHold7) obsSnk = '最近 7 天沒有甜點零食紀錄。';
+    else if (topKs && snkN7 >= 3 && topNs / snkN7 >= 0.5) obsSnk = '這 7 天的理由，多是「' + SNK_WHY_NAME[topKs] + '」，<span class="b3-hl">' + topNs + '</span> 份。';
+    else if (snkHold7 >= 2) obsSnk = '這 7 天忍住了 <span class="b3-hl">' + snkHold7 + '</span> 次。';
+    else if (snkN7) obsSnk = '這 7 天共 <span class="b3-hl">' + snkN7 + '</span> 份，<span class="b3-hl">' + snkDays7 + '</span> 天有吃。';
+    return { intent: 'snack', title: '甜點零食', grid: cellsSnk, obs: obsSnk,
+      mini: { title: '每天甜點零食（份）', right: '近 7 天',
+        bars: cD.map(function (dt) { var r = byDate[dt]; return (r && r.snkCount) ? r.snkCount : null; }),
+        xs: cD.map(function (dt) { return B3_WD[parseDate(dt).getDay()]; }),
+        max: 0, aria: '近 7 日甜點零食份數' },
+      primary: { act: 'snk-add', label: '記一份' },
+      ai: true, aiLabel: '讓 AI 幫我看甜點零食', aiGhostLabel: '接上 AI 幫我看甜點零食' };
   }
 
   if (intent === 'sleep') {
@@ -21190,7 +22526,17 @@ function b3RuleList() {
       flag: function (r) { return r.hasNap; }, val: function (r) { return r.energy; },
       sayUp: function (x) { return '有午睡的日子，當天精力高 ' + hl(x) + ' 分'; },
       sayDn: function (x) { return '有午睡的日子，當天精力低 ' + hl(x) + ' 分'; },
-      basis: function (nA) { return '最近 28 天 · ' + nA + ' 天有午睡 · 本機統計'; } }
+      basis: function (nA) { return '最近 28 天 · ' + nA + ' 天有午睡 · 本機統計'; } },
+    { id: 'snack-stress', grp: 'snack', minA: 5, minB: 5, minTotal: 12, T: 0.5, fmt: 'one', good: 'down', expTpl: 'snack-pause',
+      flag: function (r) { return r.stressHigh; }, val: function (r) { return r.snkCount; },
+      sayUp: function (x) { return '壓力高的日子，平均多吃 ' + hl(x) + ' 份甜點零食'; },
+      sayDn: function (x) { return '壓力高的日子，平均少吃 ' + hl(x) + ' 份甜點零食'; },
+      basis: function (nA) { return '最近 28 天 · ' + nA + ' 天壓力高 · 本機統計'; } },
+    { id: 'snack-mood', grp: 'snack', minA: 5, minB: 5, minTotal: 12, T: 12, fmt: 'int', good: 'up', expTpl: 'snack-tidy',
+      flag: function (r) { return r.hasSnack; }, val: function (r) { return r.moodPos; },
+      sayUp: function (x) { return '有吃甜點零食的日子，心情好 ' + hl(x) + ' 分'; },
+      sayDn: function (x) { return '有吃甜點零食的日子，心情低 ' + hl(x) + ' 分'; },
+      basis: function (nA) { return '最近 28 天 · ' + nA + ' 天有吃 · 本機統計'; } }
   ];
 }
 function b3EvalRows(rows) {
@@ -21202,6 +22548,7 @@ function b3EvalRows(rows) {
     r.nextDone = (i + 1 < rows.length) ? rows[i + 1].doneCount : null;
     r.nextEnergy = (i + 1 < rows.length) ? rows[i + 1].energy : null;
     r.nextBowel = (i + 1 < rows.length) ? (rows[i + 1].bowel == null ? null : (rows[i + 1].bowel ? 1 : 0)) : null;
+    r.stressHigh = (r.stress == null) ? null : (r.stress >= 7);   /* 對齊 saveLog 的「高」= vitals.stress >= 7 */
   });
   var best = {};
   b3RuleList().forEach(function (rule) {
@@ -21379,7 +22726,13 @@ function b3ExpTemplates() {
     { tplId: 'journal-line', title: '睡前寫一句話', action: '睡前記一句今天', metric: 'moodPos', metricLabel: '心情', direction: 'higher', effMin: 12, unit: 'mood', gain: '心情好', loss: '心情低' },
     { tplId: 'morning-water', title: '起床先喝一杯水', action: '起床後先喝水 1 杯', metric: 'bowelRate', metricLabel: '隔天排便', direction: 'higher', effMin: 20, unit: 'pct', gain: '排便日多', loss: '排便日少' },
     { tplId: 'nap-20', title: '午睡不超過 20 分鐘', action: '午睡設定 20 分鐘鬧鐘', metric: 'sleepStartMin',
-      metricLabel: '入睡時間', direction: 'earlier', effMin: 15, unit: 'min', gain: '早睡', loss: '晚睡' }
+      metricLabel: '入睡時間', direction: 'earlier', effMin: 15, unit: 'min', gain: '早睡', loss: '晚睡' },
+    { tplId: 'snack-pause', title: '想吃的時候先等 10 分鐘', action: '想吃時先喝一杯水，等 10 分鐘再決定',
+      metric: 'snackCnt', metricLabel: '每天份數', direction: 'lower', effMin: 0.5, unit: 'serv', gain: '少一點', loss: '多一點' },
+    { tplId: 'snack-tidy', title: '甜點零食收進櫃子', action: '把甜點零食收進看不到的抽屜，桌上只留水',
+      metric: 'snackCnt', metricLabel: '每天份數', direction: 'lower', effMin: 0.5, unit: 'serv', gain: '少一點', loss: '多一點' },
+    { tplId: 'snack-one', title: '一天只留一份', action: '一天只吃一份，坐下來慢慢吃',
+      metric: 'snackCnt', metricLabel: '每天份數', direction: 'lower', effMin: 0.5, unit: 'serv', gain: '少一點', loss: '多一點' }
   ];
 }
 function b3ExpTplById(id) {
@@ -21393,7 +22746,8 @@ function b3ExpTplForFinding(c) {
     'workout-stress': 'walk-10', 'water-mood': 'water-4', 'water-energy': 'water-4', 'water-bowel': 'morning-water',
     'late-sleep-nextday': 'write-first', 'late-sleep-energy': 'screen-off', 'journal-mood': 'journal-line',
     'sleep7-focus': 'write-first', 'sport-nextday-energy': 'walk-10',
-    'nap-night': 'nap-20', 'nap-energy': 'nap-20'
+    'nap-night': 'nap-20', 'nap-energy': 'nap-20',
+    'snack-stress': 'snack-pause', 'snack-mood': 'snack-tidy'
   };
   /* 只有方向符合「變好」的候選（tplId 有值）才配模板；tplId === null 代表方向不符 → 走通用 custom 模板 */
   var fid = '';
@@ -21408,6 +22762,7 @@ function b3ExpTplForFinding(c) {
   if (grp === 'caffeine' || grp === 'coffee') return Object.assign({}, b3ExpTplById('caffeine-cut'), { tplId: 'custom-exp' });
   if (grp === 'journal') return Object.assign({}, b3ExpTplById('journal-line'), { tplId: 'custom-exp' });
   if (grp === 'nap') return Object.assign({}, b3ExpTplById('nap-20'), { tplId: 'custom-exp' });
+  if (grp === 'snack') return Object.assign({}, b3ExpTplById('snack-pause'), { tplId: 'custom-exp' });
   return Object.assign({}, base, { tplId: 'custom-exp', title: '每天 23:20 收起手機' });
 }
 function b3ExpValOf(metric, date, byDate) {
@@ -21419,6 +22774,7 @@ function b3ExpValOf(metric, date, byDate) {
     return nx.bowel == null ? null : (nx.bowel ? 100 : 0);
   }
   if (!r) return null;
+  if (metric === 'snackCnt') return r.snkCount;
   if (metric === 'sleepStartMin') return r.sleepStartMin;
   if (metric === 'energy') return r.energy;
   if (metric === 'stress') return r.stress;
@@ -21450,6 +22806,7 @@ function b3ExpChipVal(a, mag) {
   if (a.unit === 'pct') return Math.round(mag) + '%';
   if (a.unit === 'count') return String(Math.round(mag * 10) / 10) + ' 件';
   if (a.unit === 'mood') return Math.round(mag) + ' 分';
+  if (a.unit === 'serv') return String(Math.round(mag * 10) / 10) + ' 份';
   return String(Math.round(mag * 10) / 10) + ' 分';
 }
 function b3ExpObs(reason, elapsed, doneN, baseAvg, perAvg) {
@@ -22452,7 +23809,7 @@ async function b3DoLocal(r, q) {
   }
   var cnt = 0;
   try { cnt = await ldb.dailyLogs.count(); } catch (e) { cnt = 0; }
-  if (cnt < 3 && r.intent !== 'exp' && r.intent !== 'nap') {
+  if (cnt < 3 && r.intent !== 'exp' && r.intent !== 'nap' && r.intent !== 'snack') {
     model = { intent: r.intent, hint: true, ai: false, title: '先記 3 天，我就能幫你算',
       obs: '今天先記睡眠跟喝水就好，<span class="b3-hl">30 秒</span>。',
       primary: { tab: 'record', label: '去記錄' } };
@@ -22477,7 +23834,7 @@ async function b3DoAi(r, q) {
   return b3RunRx('prescribe', q);
 }
 async function b3DoHelp() {
-  await b3Say('我可以直接答：今天、這週、睡眠、喝水、運動、完成、待辦、剩幾張卡。接了 AI 還能幫你想今晚做什麼、拆一件事。');
+  await b3Say('我可以直接答：今天、這週、睡眠、喝水、甜點零食、運動、完成、待辦、剩幾張卡。接了 AI 還能幫你想今晚做什麼、拆一件事。');
   b3PushChips('help', [['這週復盤 · 本機', '這週復盤'], ['今晚做什麼', '今晚做什麼'], ['拆一件事', '拆一件事']]);
   b3SavedAdd(1);
 }
@@ -22573,6 +23930,7 @@ function b3OnClick(e) {
   var key = t.getAttribute('data-key') || '';
   var idx = parseInt(t.getAttribute('data-i') || '0', 10);
   if (act === 'nap-add') { Promise.resolve(np2Open({ date: todayStr(), index: null })).catch(function (e) { console.warn('[np2] open', e); }); return; }
+  if (act === 'snk-add') { Promise.resolve(snkOpen({ date: todayStr() })).catch(function (e) { console.warn('[snk] open', e); }); return; }
   if (act === 'chip') { b3Chip(t.getAttribute('data-q') || ''); return; }
   if (act === 'local-go') { switchTab(t.getAttribute('data-tab') || 'today'); return; }
   if (act === 'local-ai') { b3ImproveFrom(key); return; }
